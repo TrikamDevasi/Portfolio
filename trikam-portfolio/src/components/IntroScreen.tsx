@@ -119,7 +119,7 @@ export const IntroScreen = ({ onComplete }: IntroScreenProps) => {
       </motion.div>
 
       {/* CENTER / RIGHT: Hero Name with Mask Reveal */}
-      <div className="relative z-10 my-auto w-full max-w-6xl mx-auto flex flex-col justify-center sm:items-end sm:text-right py-4">
+      <div className="relative z-10 my-auto w-full max-w-[1400px] mx-auto flex flex-col justify-center sm:items-end sm:text-right py-4">
         {/* Line 1: TRIKAM */}
         <div className="overflow-hidden leading-[0.88]">
           <motion.div

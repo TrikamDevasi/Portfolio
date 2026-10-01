@@ -130,6 +130,22 @@ html.theme-transitioning *::after {
 
   p { line-height: 1.65; }
 
+  /* Global Interactive Typography Hover Effects */
+  h1, h2, h3, h4 {
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+  }
+  h1:hover, h2:hover, h3:hover, h4:hover {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+
+  .text-muted-foreground {
+    transition: color 0.3s ease;
+  }
+  .text-muted-foreground:hover {
+    color: hsl(var(--foreground));
+  }
+
   :focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--primary));

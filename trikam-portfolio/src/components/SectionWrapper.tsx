@@ -45,16 +45,16 @@ const SectionWrapper = ({ id, title, subtitle, children, sectionIndex }: Section
       {/* ── SUBTLE CONTINUITY GRID & AMBIENT SECTION GLOW ── */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
         {hasGrid && (
-          <div className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:44px_44px] text-foreground/[0.015] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+          <div className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:44px_44px] text-foreground/[0.04] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_70%,transparent_100%)]" />
         )}
         {isEmeraldAmbient ? (
-          <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[550px] h-[350px] rounded-full bg-emerald-500/[0.035] blur-[120px]" />
+          <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[800px] h-[600px] rounded-full bg-emerald-500/[0.08] blur-[140px]" />
         ) : (
-          <div className="absolute top-0 right-1/4 translate-x-1/2 w-[450px] h-[300px] rounded-full bg-surface-elevated/35 blur-[100px]" />
+          <div className="absolute top-0 right-1/4 translate-x-1/2 w-[700px] h-[500px] rounded-full bg-indigo-500/[0.05] blur-[120px]" />
         )}
       </div>
 
-      <div className="container mx-auto max-w-6xl relative z-10">
+      <div className="w-full mx-auto max-w-[1400px] relative z-10">
         <div className="mb-8 md:mb-10">
           {/* Section label with animated entry */}
           <div className="flex items-center gap-2.5 mb-2.5">

@@ -28,7 +28,7 @@ const timeline = [
 const AboutSection = () => {
   return (
     <SectionWrapper id="about" title="About" subtitle="Background and engineering focus">
-      <div className="space-y-10 md:space-y-12 max-w-6xl mx-auto">
+      <div className="space-y-10 md:space-y-12 max-w-[1400px] mx-auto">
 
         {/* ── Bio ── */}
         <div className="grid md:grid-cols-12 gap-8">

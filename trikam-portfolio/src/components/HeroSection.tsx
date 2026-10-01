@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { ChevronRight, FileText } from "lucide-react";
+import { ChevronRight, FileText, Terminal, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { EASING, DURATION } from "@/lib/motion";
 import ResumeModal from "./ResumeModal";
 import MagneticButton from "./MagneticButton";
+import HeroStatsStrip from "./HeroStatsStrip";
+import { playClickSound } from "@/lib/audio";
 
 const HeroSection = () => {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -28,27 +30,32 @@ const HeroSection = () => {
     },
   });
 
+  const handleOpenTerminal = () => {
+    playClickSound(600, 0.05);
+    window.dispatchEvent(new CustomEvent("trikam-open-terminal"));
+  };
+
   return (
-    <section className="relative pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pt-24 lg:pb-20 px-6 md:px-12 overflow-hidden">
+    <section className="relative pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-12 px-6 md:px-12 overflow-hidden">
       {/* ── BACKGROUND TYPOGRAPHIC DEPTH LAYER ── */}
       <motion.div
         style={shouldReduceMotion ? {} : { y: bgTypoParallaxY }}
         aria-hidden="true"
-        className="absolute -top-10 left-[-4%] text-[130px] sm:text-[180px] lg:text-[230px] xl:text-[280px] font-black tracking-tighter text-foreground/[0.022] select-none pointer-events-none uppercase whitespace-nowrap -z-10 leading-none"
+        className="absolute -top-16 left-[-2%] text-[150px] sm:text-[200px] lg:text-[280px] xl:text-[360px] font-black tracking-tighter text-foreground/[0.04] select-none pointer-events-none uppercase whitespace-nowrap -z-10 leading-none"
       >
         FULL-STACK
       </motion.div>
 
       {/* ── AMBIENT BACKGROUND & TECHNICAL GRID ── */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-        {/* Ambient Subtle Moving Emerald Light (5-8% opacity) */}
+        {/* Ambient Subtle Moving Emerald Light */}
         <motion.div
           animate={
             shouldReduceMotion
               ? {}
               : {
-                  x: [0, 25, -15, 0],
-                  y: [0, -20, 15, 0],
+                  x: [0, 40, -25, 0],
+                  y: [0, -30, 25, 0],
                 }
           }
           transition={{
@@ -56,7 +63,7 @@ const HeroSection = () => {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute -top-32 -left-20 w-[500px] h-[500px] sm:w-[680px] sm:h-[680px] rounded-full bg-emerald-500/[0.06] blur-[120px] pointer-events-none"
+          className="absolute -top-32 -left-20 w-[600px] h-[600px] sm:w-[880px] sm:h-[880px] rounded-full bg-emerald-500/[0.12] blur-[150px] pointer-events-none"
         />
 
         {/* Secondary Soft Neutral Light Orb */}
@@ -65,8 +72,8 @@ const HeroSection = () => {
             shouldReduceMotion
               ? {}
               : {
-                  x: [0, -20, 20, 0],
-                  y: [0, 25, -15, 0],
+                  x: [0, -30, 30, 0],
+                  y: [0, 35, -25, 0],
                 }
           }
           transition={{
@@ -74,13 +81,13 @@ const HeroSection = () => {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute top-1/2 -right-32 w-[460px] h-[460px] rounded-full bg-surface-elevated/40 blur-[100px] pointer-events-none"
+          className="absolute top-1/2 -right-32 w-[600px] h-[600px] rounded-full bg-indigo-500/[0.08] blur-[130px] pointer-events-none"
         />
 
-        {/* Technical Grid (1px lines at 0.028 opacity) with subtle scroll drift */}
+        {/* Technical Grid (1px lines at 0.08 opacity) with subtle scroll drift */}
         <motion.div
           style={shouldReduceMotion ? {} : { y: gridParallaxY }}
-          className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:44px_44px] text-foreground/[0.028] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_70%,transparent_100%)] pointer-events-none"
+          className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:44px_44px] text-foreground/[0.08] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_40%,#000_70%,transparent_100%)] pointer-events-none"
         />
 
         {/* Subtle Film Grain / Noise Overlay */}
@@ -108,7 +115,7 @@ const HeroSection = () => {
         </motion.div>
       </div>
 
-      <div className="w-full max-w-6xl mx-auto relative z-10">
+      <div className="w-full max-w-[1400px] mx-auto relative z-10 mb-10 sm:mb-12">
         <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-10 lg:gap-12">
 
           {/* ── Left Column: Editorial Identity & Oversized Typography (~58%) ── */}
@@ -116,17 +123,17 @@ const HeroSection = () => {
             style={shouldReduceMotion ? {} : { y: typoParallaxY }}
             className="flex flex-col items-start text-left md:col-span-7 max-w-[640px]"
           >
-            {/* Signature Technical Label */}
+            {/* Signature Technical Label with Status Pill */}
             <motion.div
               {...getEntrance(0.05)}
-              className="flex items-center gap-2.5 mb-3 text-muted-foreground"
+              className="flex flex-wrap items-center gap-2.5 mb-3"
             >
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
-              <span className="text-xs font-mono tracking-wider uppercase text-muted-foreground">
-                FULL-STACK · AI · REAL-TIME
-              </span>
-              <span className="text-border text-xs">/</span>
-              <span className="text-xs font-mono text-muted-foreground/80">2026</span>
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-mono font-semibold">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                <span>Available for Internships · Summer/Fall 2026</span>
+              </div>
+              <span className="text-border text-xs hidden sm:inline">/</span>
+              <span className="text-xs font-mono text-muted-foreground/80 hidden sm:inline">Ahmedabad, IN</span>
             </motion.div>
 
             {/* Oversized Solid Typographic Centerpiece with Staggered Offset */}
@@ -141,10 +148,16 @@ const HeroSection = () => {
                 }}
                 className="flex flex-col"
               >
-                <h1 className="text-5xl sm:text-7xl lg:text-8xl xl:text-[102px] font-extrabold tracking-tight text-foreground leading-[0.92] uppercase">
+                <h1
+                  data-cursor="text"
+                  className="text-6xl sm:text-8xl lg:text-9xl xl:text-[130px] font-extrabold tracking-tight text-foreground leading-[0.92] uppercase transition-all duration-300 hover:text-primary hover:drop-shadow-[0_0_30px_rgba(16,185,129,0.4)] cursor-default"
+                >
                   TRIKAM
                 </h1>
-                <h1 className="text-5xl sm:text-7xl lg:text-8xl xl:text-[102px] font-extrabold tracking-tight text-foreground leading-[0.92] uppercase sm:pl-10 lg:pl-16">
+                <h1
+                  data-cursor="text"
+                  className="text-6xl sm:text-8xl lg:text-9xl xl:text-[130px] font-extrabold tracking-tight text-foreground leading-[0.92] uppercase sm:pl-10 lg:pl-16 transition-all duration-300 hover:text-indigo-400 hover:drop-shadow-[0_0_30px_rgba(99,102,241,0.4)] cursor-default"
+                >
                   DEVASI
                 </h1>
               </motion.div>
@@ -153,7 +166,7 @@ const HeroSection = () => {
             {/* Role Subtitle */}
             <motion.p
               {...getEntrance(0.22)}
-              className="text-base sm:text-lg font-semibold text-muted-foreground mb-3 tracking-tight"
+              className="text-base sm:text-lg font-semibold text-muted-foreground mb-3 tracking-tight transition-colors duration-300 hover:text-foreground cursor-default"
             >
               Full-Stack Developer &amp; B.Tech CSE Student
             </motion.p>
@@ -164,7 +177,7 @@ const HeroSection = () => {
               className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4 max-w-lg"
             >
               I build practical, resilient web software connecting well-crafted React interfaces
-              with scalable Node.js backends and real-time event engines.
+              with scalable Node.js backends, Redis queues, and real-time event engines.
             </motion.p>
 
             {/* Separated Tech Stack Row */}
@@ -173,6 +186,8 @@ const HeroSection = () => {
               className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground/90 mb-6"
             >
               <span>React</span>
+              <span className="text-border" aria-hidden="true">·</span>
+              <span>Next.js</span>
               <span className="text-border" aria-hidden="true">·</span>
               <span>Node.js</span>
               <span className="text-border" aria-hidden="true">·</span>
@@ -193,6 +208,7 @@ const HeroSection = () => {
               <MagneticButton distance={0.25} maxOffset={8}>
                 <Link
                   to="/projects"
+                  onClick={() => playClickSound(1000, 0.03)}
                   className="group btn-primary active:scale-[0.98] shadow-sm inline-flex items-center gap-2"
                 >
                   <span>View Projects</span>
@@ -202,9 +218,13 @@ const HeroSection = () => {
                   />
                 </Link>
               </MagneticButton>
+
               <MagneticButton distance={0.25} maxOffset={8}>
                 <button
-                  onClick={() => setIsResumeOpen(true)}
+                  onClick={() => {
+                    playClickSound(1000, 0.04);
+                    setIsResumeOpen(true);
+                  }}
                   className="group btn-secondary active:scale-[0.98] inline-flex items-center gap-2"
                 >
                   <FileText
@@ -212,6 +232,17 @@ const HeroSection = () => {
                     className="transition-transform duration-200 group-hover:-translate-y-0.5"
                   />
                   <span>Resume</span>
+                </button>
+              </MagneticButton>
+
+              <MagneticButton distance={0.25} maxOffset={8}>
+                <button
+                  onClick={handleOpenTerminal}
+                  className="group btn-secondary active:scale-[0.98] inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-emerald-400"
+                  title="Launch Interactive Terminal (~)"
+                >
+                  <Terminal size={14} className="text-emerald-400" />
+                  <span>Dev CLI</span>
                 </button>
               </MagneticButton>
             </motion.div>
@@ -226,6 +257,7 @@ const HeroSection = () => {
                   href="https://github.com/TrikamDevasi"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => playClickSound(950, 0.02)}
                   className="hover:text-foreground transition-all duration-200 hover:-translate-y-[3px] hover:scale-105 active:scale-95 font-medium inline-block"
                   aria-label="GitHub Profile"
                 >
@@ -233,9 +265,21 @@ const HeroSection = () => {
                 </a>
                 <span className="text-border" aria-hidden="true">·</span>
                 <a
-                  href="https://www.linkedin.com/in/trikam-devasi-3975573a2/"
+                  href="https://leetcode.com/u/TrikamDevasi/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => playClickSound(950, 0.02)}
+                  className="hover:text-foreground transition-all duration-200 hover:-translate-y-[3px] hover:scale-105 active:scale-95 font-medium inline-block"
+                  aria-label="LeetCode Profile"
+                >
+                  LeetCode
+                </a>
+                <span className="text-border" aria-hidden="true">·</span>
+                <a
+                  href="https://www.linkedin.com/in/trikam-devasi/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playClickSound(950, 0.02)}
                   className="hover:text-foreground transition-all duration-200 hover:-translate-y-[3px] hover:scale-105 active:scale-95 font-medium inline-block"
                   aria-label="LinkedIn Profile"
                 >
@@ -246,6 +290,7 @@ const HeroSection = () => {
                   href="https://x.com/TrikamDevasi16"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => playClickSound(950, 0.02)}
                   className="hover:text-foreground transition-all duration-200 hover:-translate-y-[3px] hover:scale-105 active:scale-95 font-medium inline-block"
                   aria-label="Twitter / X Profile"
                 >
@@ -287,19 +332,28 @@ const HeroSection = () => {
               <motion.div
                 whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
-                className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-[310px] lg:h-[310px] xl:w-[330px] xl:h-[330px] rounded-xl overflow-hidden border border-border hover:border-border-hover bg-surface shadow-xl cursor-pointer"
+                className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-[380px] lg:h-[380px] xl:w-[440px] xl:h-[440px] rounded-xl overflow-hidden border border-border hover:border-border-hover bg-surface shadow-2xl cursor-pointer"
               >
                 <img
                   src="/trikam-devasi-profile.jpg"
-                  alt="Trikam Devasi — Full-Stack Developer"
+                  alt="Trikam Devasi"
                   width={400}
                   height={400}
                   loading="eager"
                   decoding="async"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 ease-out group-hover:scale-105 group-hover:opacity-0"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = "https://github.com/TrikamDevasi.png?size=400";
                   }}
+                />
+                <img
+                  src="/profile-hover.png"
+                  alt="Trikam Devasi Hover"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 ease-out opacity-0 scale-95 group-hover:scale-105 group-hover:opacity-100"
                 />
               </motion.div>
               {/* Layer 4: Micro-metadata tag badge */}
@@ -310,7 +364,7 @@ const HeroSection = () => {
             </div>
 
             {/* University & Degree Details */}
-            <div className="mt-5 flex items-center justify-between text-[11px] font-mono text-muted-foreground/80 w-56 sm:w-64 lg:w-[310px] xl:w-[330px] px-1">
+            <div className="mt-6 flex items-center justify-between text-xs font-mono text-muted-foreground/80 w-64 sm:w-72 lg:w-[380px] xl:w-[440px] px-1">
               <span>Swaminarayan University</span>
               <span>B.Tech CSE · 2025–2029</span>
             </div>
@@ -318,6 +372,9 @@ const HeroSection = () => {
 
         </div>
       </div>
+
+      {/* ── Impact Stats Strip ── */}
+      <HeroStatsStrip />
 
       {/* ── Vertical Editorial Scroll Indicator (Right Edge) ── */}
       <motion.div

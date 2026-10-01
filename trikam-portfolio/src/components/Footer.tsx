@@ -2,7 +2,7 @@ import { Github, Linkedin, Youtube, Twitter, Code2, Mail } from "lucide-react";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/TrikamDevasi", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/trikam-devasi-3975573a2/", label: "LinkedIn" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/trikam-devasi/", label: "LinkedIn" },
   { icon: Code2, href: "https://leetcode.com/u/TrikamDevasi/", label: "LeetCode" },
   { icon: Twitter, href: "https://x.com/TrikamDevasi16", label: "Twitter" },
   { icon: Youtube, href: "https://youtube.com/@trikamdevasi16?si=erOHjEcrcvh1mS6Z", label: "YouTube" },
@@ -11,7 +11,7 @@ const socialLinks = [
 
 const Footer = () => (
   <footer className="pt-8 pb-6 px-6 bg-surface border-t border-border">
-    <div className="container mx-auto max-w-6xl">
+    <div className="w-full mx-auto max-w-[1400px]">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-6">
         <div className="text-center sm:text-left">
           <p className="text-sm font-bold text-foreground tracking-tight">

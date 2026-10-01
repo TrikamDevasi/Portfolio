@@ -329,7 +329,7 @@ const CertificationsSection = () => {
       title="Certifications"
       subtitle="Hackathon awards, national competitions, and technical coursework"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         {/* Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 mb-6">
           <button

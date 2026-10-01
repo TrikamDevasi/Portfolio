@@ -1,17 +1,50 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Github, Linkedin, Youtube, Mail, Twitter, Code2, CheckCircle2, AlertCircle, Loader2, MapPin, Clock } from "lucide-react";
+import {
+  Send,
+  Github,
+  Linkedin,
+  Youtube,
+  Mail,
+  Twitter,
+  Code2,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  MapPin,
+  Clock,
+  Copy,
+  Sparkles,
+  Check,
+} from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import MagneticButton from "./MagneticButton";
 import emailjs from "@emailjs/browser";
+import { toast } from "sonner";
+import { playClickSound } from "@/lib/audio";
 
 const socials = [
   { icon: Github, href: "https://github.com/TrikamDevasi", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/trikam-devasi-3975573a2/", label: "LinkedIn" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/trikam-devasi/", label: "LinkedIn" },
   { icon: Twitter, href: "https://x.com/TrikamDevasi16", label: "X (Twitter)" },
   { icon: Code2, href: "https://leetcode.com/u/TrikamDevasi/", label: "LeetCode" },
   { icon: Youtube, href: "https://youtube.com/@trikamdevasi16?si=erOHjEcrcvh1mS6Z", label: "YouTube" },
   { icon: Mail, href: "mailto:trikam.devasi.cg@gmail.com", label: "Email" },
+];
+
+const PRESETS = [
+  {
+    label: "💼 Internship Offer",
+    text: "Hi Trikam, I came across your portfolio and would like to discuss a Software Engineering internship opportunity with our engineering team.",
+  },
+  {
+    label: "🚀 Project Collab",
+    text: "Hi Trikam, I was impressed by SkillSense AI and Game Hub. I would love to collaborate on a full-stack web project.",
+  },
+  {
+    label: "☕ Quick Tech Chat",
+    text: "Hi Trikam, love your work in React, WebSockets, and real-time systems! Would love to connect for a quick tech chat.",
+  },
 ];
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -20,11 +53,31 @@ const ContactSection = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    playClickSound(1100, 0.04);
+    navigator.clipboard.writeText("trikam.devasi.cg@gmail.com");
+    setCopied(true);
+    toast.success("Email copied to clipboard!", {
+      description: "trikam.devasi.cg@gmail.com",
+    });
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleApplyPreset = (presetText: string) => {
+    playClickSound(950, 0.03);
+    setForm((prev) => ({
+      ...prev,
+      message: presetText,
+    }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (form.message.trim().length < 10) return;
 
+    playClickSound(1000, 0.04);
     setStatus("loading");
 
     try {
@@ -75,14 +128,24 @@ const ContactSection = () => {
                 <Clock size={15} className="text-muted-foreground shrink-0" />
                 <span className="text-sm text-muted-foreground">IST (UTC+5:30)</span>
               </div>
-              <div className="flex items-center gap-3 pt-2 border-t border-border/40">
-                <Mail size={15} className="text-primary shrink-0" />
-                <a
-                  href="mailto:trikam.devasi.cg@gmail.com"
-                  className="text-foreground hover:text-primary transition-colors font-mono text-xs sm:text-sm font-semibold truncate"
+              <div className="flex items-center justify-between gap-3 pt-3 border-t border-border/40">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Mail size={15} className="text-primary shrink-0" />
+                  <a
+                    href="mailto:trikam.devasi.cg@gmail.com"
+                    className="text-foreground hover:text-primary transition-colors font-mono text-xs font-semibold truncate"
+                  >
+                    trikam.devasi.cg@gmail.com
+                  </a>
+                </div>
+                <button
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  title="Copy email to clipboard"
+                  className="p-1.5 rounded-md hover:bg-surface-elevated text-muted-foreground hover:text-foreground transition-colors shrink-0"
                 >
-                  trikam.devasi.cg@gmail.com
-                </a>
+                  {copied ? <Check size={14} className="text-primary" /> : <Copy size={14} />}
+                </button>
               </div>
             </div>
           </div>
@@ -113,6 +176,25 @@ const ContactSection = () => {
 
         {/* Right column: Interactive Contact Form */}
         <div className="md:col-span-7 glass-card p-6 sm:p-7 rounded-xl border border-border shadow-sm">
+          {/* Quick Starter Templates */}
+          <div className="mb-5">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-2 font-semibold flex items-center gap-1.5">
+              <Sparkles size={11} className="text-primary" /> Quick Starter Templates
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {PRESETS.map((p) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  onClick={() => handleApplyPreset(p.text)}
+                  className="text-[11px] font-mono px-2.5 py-1 rounded-md border border-border bg-surface-elevated/70 text-muted-foreground hover:text-foreground hover:border-border-hover transition-colors active:scale-95"
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Success / Error Alerts */}
           <AnimatePresence>
             {status === "success" && (
@@ -184,9 +266,14 @@ const ContactSection = () => {
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-foreground/80 mb-1.5">
-                Message <span className="text-primary">*</span>
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                  Message <span className="text-primary">*</span>
+                </label>
+                <span className="text-[10px] font-mono text-muted-foreground">
+                  {form.message.length} chars (min 10)
+                </span>
+              </div>
               <textarea
                 id="message"
                 name="message"

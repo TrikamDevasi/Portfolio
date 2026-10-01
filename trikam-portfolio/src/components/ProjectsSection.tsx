@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { Search, X, Sparkles, Filter } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import ProjectCard, { type Project } from "./ProjectCard";
+import { playClickSound } from "@/lib/audio";
 
 const projects: Project[] = [
   /* ─── TIER 1: Deep Technical Projects ─── */
@@ -25,10 +27,11 @@ const projects: Project[] = [
       "Asynchronous background task processing via Redis queue architecture",
       "Dynamic prompt engineering with structured JSON schema outputs",
       "JWT-based secure session management and profile progress tracking",
-      "Awarded 3rd Place at SU Hackathon 2026",
+      "Awarded 3rd Place at SU Hackathon 2026 (50+ teams)",
     ],
     tech: ["Next.js", "Node.js", "Express", "MongoDB", "Redis", "OpenAI API", "TypeScript"],
     status: "Active Development · Hackathon Winner",
+    live: "https://skillsense-ai-seven.vercel.app/",
     github: "https://github.com/TrikamDevasi/SkillSense_AI",
   },
   {
@@ -151,12 +154,56 @@ const categories = [
 
 type CategoryId = typeof categories[number]["id"];
 
+const POPULAR_TECHS = ["React", "Next.js", "Node.js", "Redis", "Socket.io", "MongoDB", "PostgreSQL", "Docker"];
+
 const ProjectsSection = () => {
   const [activeFilter, setActiveFilter] = useState<CategoryId>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedTech, setSelectedTech] = useState<string | null>(null);
 
-  const filteredProjects = projects.filter(
-    (p) => activeFilter === "all" || p.category === activeFilter
-  );
+  const filteredProjects = useMemo(() => {
+    return projects.filter((p) => {
+      // Category check
+      const matchesCategory = activeFilter === "all" || p.category === activeFilter;
+      if (!matchesCategory) return false;
+
+      // Tech pill filter
+      if (selectedTech && !p.tech.includes(selectedTech)) {
+        return false;
+      }
+
+      // Search query filter
+      if (searchQuery.trim()) {
+        const query = searchQuery.toLowerCase().trim();
+        const matchesName = p.name.toLowerCase().includes(query);
+        const matchesTagline = p.tagline?.toLowerCase().includes(query);
+        const matchesDesc = p.description.toLowerCase().includes(query);
+        const matchesTech = p.tech.some((t) => t.toLowerCase().includes(query));
+        return matchesName || matchesTagline || matchesDesc || matchesTech;
+      }
+
+      return true;
+    });
+  }, [activeFilter, selectedTech, searchQuery]);
+
+  const handleCategoryClick = (id: CategoryId) => {
+    playClickSound(900, 0.03);
+    setActiveFilter(id);
+  };
+
+  const handleTechClick = (tech: string) => {
+    playClickSound(1050, 0.03);
+    setSelectedTech((prev) => (prev === tech ? null : tech));
+  };
+
+  const handleClearFilters = () => {
+    playClickSound(800, 0.03);
+    setActiveFilter("all");
+    setSearchQuery("");
+    setSelectedTech(null);
+  };
+
+  const isFiltering = activeFilter !== "all" || searchQuery.trim() !== "" || selectedTech !== null;
 
   return (
     <SectionWrapper
@@ -177,6 +224,27 @@ const ProjectsSection = () => {
             </p>
           </div>
 
+          {/* Interactive Search Bar */}
+          <div className="w-full relative">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects by tech, name..."
+              className="w-full pl-9 pr-8 py-2 rounded-lg bg-surface border border-border text-xs placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all font-mono"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5"
+                aria-label="Clear search"
+              >
+                <X size={13} />
+              </button>
+            )}
+          </div>
+
           {/* Interactive Category Filter Pills */}
           <div className="flex flex-wrap lg:flex-col gap-2 w-full">
             {categories.map((cat) => {
@@ -189,7 +257,7 @@ const ProjectsSection = () => {
               return (
                 <button
                   key={cat.id}
-                  onClick={() => setActiveFilter(cat.id)}
+                  onClick={() => handleCategoryClick(cat.id)}
                   aria-pressed={isActive}
                   className={`flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-mono transition-all duration-200 active:scale-[0.98] ${
                     isActive
@@ -212,9 +280,48 @@ const ProjectsSection = () => {
             })}
           </div>
 
+          {/* Quick Technology Filter Pills */}
+          <div className="w-full pt-4 border-t border-border/40">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-2 font-semibold">
+              Filter by Technology
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {POPULAR_TECHS.map((tech) => {
+                const isSelected = selectedTech === tech;
+                return (
+                  <button
+                    key={tech}
+                    onClick={() => handleTechClick(tech)}
+                    className={`text-[10px] font-mono px-2.5 py-1 rounded-md border transition-all active:scale-95 ${
+                      isSelected
+                        ? "bg-primary text-primary-foreground border-primary font-bold shadow-sm"
+                        : "bg-surface border-border text-muted-foreground hover:text-foreground hover:border-border-hover"
+                    }`}
+                  >
+                    {tech}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Clear Filters Reset Button if active */}
+          {isFiltering && (
+            <button
+              onClick={handleClearFilters}
+              className="text-xs font-mono text-primary hover:underline flex items-center gap-1.5"
+            >
+              <X size={12} />
+              Reset all filters
+            </button>
+          )}
+
           {/* Factual Supporting Stat */}
           <div className="hidden lg:block pt-4 border-t border-border/40 w-full text-xs font-mono text-muted-foreground/80 space-y-1">
-            <p>Production Builds: 6 Deployed</p>
+            <p className="flex items-center gap-1.5">
+              <Sparkles size={12} className="text-primary" />
+              <span>Production Builds: 6 Deployed</span>
+            </p>
             <p>Stack: Next.js · Node · Redis · MongoDB</p>
           </div>
         </aside>
@@ -224,7 +331,7 @@ const ProjectsSection = () => {
           <LayoutGroup>
             <AnimatePresence mode="popLayout">
               {filteredProjects.length > 0 ? (
-                activeFilter === "all" ? (
+                activeFilter === "all" && !searchQuery.trim() && !selectedTech ? (
                   <div className="space-y-8 w-full">
                     {/* Featured Case Study 01 (SkillSense AI) */}
                     <div>
@@ -299,11 +406,21 @@ const ProjectsSection = () => {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="py-16 text-center w-full bg-surface-elevated/30 rounded-xl border border-border"
+                  className="py-16 text-center w-full bg-surface-elevated/30 rounded-xl border border-border p-6"
                 >
-                  <p className="text-muted-foreground font-mono text-sm">
-                    No projects found in this category.
+                  <p className="text-foreground font-semibold text-sm mb-1">
+                    No matching projects found
                   </p>
+                  <p className="text-muted-foreground font-mono text-xs mb-4">
+                    Try clearing your search term or selecting another category.
+                  </p>
+                  <button
+                    onClick={handleClearFilters}
+                    className="px-4 py-2 rounded-lg bg-surface border border-border text-xs font-mono text-primary hover:border-border-hover transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <Filter size={12} />
+                    Reset All Filters
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { getAudioMuted, toggleAudioMute } from "../lib/audio";
 
 interface Project {
   name: string;
@@ -16,6 +17,7 @@ const projects: Project[] = [
     name: "SkillSense AI",
     category: "full-stack",
     tech: ["Next.js", "Node.js", "Express", "MongoDB", "Redis", "OpenAI API", "TypeScript"],
+    live: "https://skillsense-ai-seven.vercel.app/",
     github: "https://github.com/TrikamDevasi/SkillSense_AI",
   },
   {
@@ -84,6 +86,11 @@ describe("Portfolio Project Suite & Data Integrity", () => {
     });
   });
 
+  it("should have a valid live demo deployment URL for SkillSense AI", () => {
+    const skillSense = projects.find((p) => p.name === "SkillSense AI");
+    expect(skillSense?.live).toBe("https://skillsense-ai-seven.vercel.app/");
+  });
+
   it("should correctly filter projects by category", () => {
     const fullStackProjects = projects.filter((p) => p.category === "full-stack");
     expect(fullStackProjects.length).toBe(3);
@@ -95,6 +102,17 @@ describe("Portfolio Project Suite & Data Integrity", () => {
     const frontendProjects = projects.filter((p) => p.category === "frontend");
     expect(frontendProjects.length).toBe(1);
     expect(frontendProjects[0].name).toBe("Cinephiles Watch");
+  });
+});
+
+describe("Audio State & Toggle Logic", () => {
+  it("should toggle audio mute state correctly", () => {
+    const initial = getAudioMuted();
+    const toggled = toggleAudioMute();
+    expect(toggled).toBe(!initial);
+    // restore
+    const restored = toggleAudioMute();
+    expect(restored).toBe(initial);
   });
 });
 

@@ -15,6 +15,10 @@ import FigmaSection from "@/components/FigmaSection";
 import GitHubStatsSection from "@/components/GitHubStatsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import CommandPalette from "@/components/CommandPalette";
+import InteractiveTerminal from "@/components/InteractiveTerminal";
+import BackToTop from "@/components/BackToTop";
+import ResumeModal from "@/components/ResumeModal";
 
 const Index = () => {
   const { pathname } = useLocation();
@@ -27,6 +31,9 @@ const Index = () => {
     }
   });
 
+  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+
   // Prevent background scroll while the intro is visible
   useEffect(() => {
     if (showIntro) {
@@ -38,6 +45,34 @@ const Index = () => {
       document.body.style.overflow = "";
     };
   }, [showIntro]);
+
+  // Global listeners for Terminal & Resume
+  useEffect(() => {
+    const handleOpenTerminal = () => setIsTerminalOpen(true);
+    const handleOpenResume = () => setIsResumeOpen(true);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Toggle terminal on grave accent / tilde key if not inside an input
+      if (
+        (e.key === "`" || e.key === "~") &&
+        document.activeElement?.tagName !== "INPUT" &&
+        document.activeElement?.tagName !== "TEXTAREA"
+      ) {
+        e.preventDefault();
+        setIsTerminalOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener("trikam-open-terminal", handleOpenTerminal);
+    window.addEventListener("trikam-open-resume", handleOpenResume);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("trikam-open-terminal", handleOpenTerminal);
+      window.removeEventListener("trikam-open-resume", handleOpenResume);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     // Wait until intro is dismissed before scrolling to targets
@@ -86,6 +121,22 @@ const Index = () => {
         <ContactSection />
       </main>
       <Footer />
+
+      {/* Floating Utilities & Dialogs */}
+      <BackToTop />
+      <CommandPalette
+        onOpenResume={() => setIsResumeOpen(true)}
+        onOpenTerminal={() => setIsTerminalOpen(true)}
+      />
+      <InteractiveTerminal
+        isOpen={isTerminalOpen}
+        onClose={() => setIsTerminalOpen(false)}
+        onOpenResume={() => setIsResumeOpen(true)}
+      />
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+      />
     </div>
   );
 };
