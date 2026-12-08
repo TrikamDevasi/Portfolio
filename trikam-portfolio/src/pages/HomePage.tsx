@@ -96,14 +96,17 @@ const HomePage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CHAPTERS.map((ch) => (
-              <SpotlightCard key={ch.to} className="editorial-card">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 groww-bento-grid">
+            {CHAPTERS.map((ch, idx) => (
+              <SpotlightCard
+                key={ch.to}
+                className={`editorial-card groww-bento-${idx}`}
+              >
                 <Link
                   to={ch.to}
                   data-cursor="open"
                   onClick={() => playClickSound(1000, 0.03)}
-                  className="p-6 flex flex-col justify-between group h-full"
+                  className="p-6 flex flex-col justify-between group h-full relative"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -114,7 +117,7 @@ const HomePage = () => {
                         {ch.meta}
                       </span>
                     </div>
-                    <h3 className="text-xl font-tight font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                    <h3 className="text-xl sm:text-2xl font-tight font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                       {ch.title}{" "}
                       <span className="font-serif italic font-normal text-primary">
                         {ch.italic}
@@ -125,12 +128,14 @@ const HomePage = () => {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-border/60 font-mono text-xs uppercase tracking-wider text-foreground">
-                    <span>Launch Experience</span>
-                    <ArrowUpRight
-                      size={15}
-                      className="text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
+                  <div className="pt-4 border-t border-border/60">
+                    <div className="flex items-center justify-between font-mono text-xs uppercase tracking-wider text-foreground">
+                      <span>Launch Experience</span>
+                      <span className="groww-arrow-slide inline-flex items-center justify-center w-8 h-8 rounded-full border border-border bg-surface-elevated group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
+                        <ArrowUpRight size={15} />
+                      </span>
+                    </div>
+                    <div className="groww-clip-wipe h-[2px] bg-primary mt-3 rounded-full" />
                   </div>
                 </Link>
               </SpotlightCard>

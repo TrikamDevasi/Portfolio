@@ -92,10 +92,9 @@ const HeroSection = () => {
 
   return (
     <section className="relative pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16 px-6 md:px-12 overflow-hidden">
-      {/* ── ARCHIVAL GRAPH GRID + WARM TOP GLOW ── */}
+      {/* ── ARCHIVAL GRAPH GRID (NO EXCESSIVE GLOW) ── */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
-        <div className="absolute -top-40 left-1/4 w-[680px] h-[520px] rounded-full bg-primary/[0.08] blur-[140px]" />
-        <div className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:48px_48px] text-foreground/[0.045] [mask-image:radial-gradient(ellipse_85%_70%_at_50%_35%,#000_65%,transparent_100%)]" />
+        <div className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:48px_48px] text-foreground/[0.04] [mask-image:radial-gradient(ellipse_85%_70%_at_50%_35%,#000_65%,transparent_100%)]" />
       </div>
 
       <div className="w-full max-w-[1400px] mx-auto relative z-10 mb-12 sm:mb-16">
@@ -131,7 +130,7 @@ const HeroSection = () => {
                   delay: shouldReduceMotion ? 0 : 0.1,
                 }}
               >
-                <h1 className="text-[3.2rem] sm:text-[4.8rem] lg:text-[5.8rem] xl:text-[6.8rem] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
+                <h1 className="char-blur-in text-[3.2rem] sm:text-[4.8rem] lg:text-[5.8rem] xl:text-[6.8rem] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
                   TRIKAM
                   <span className="block font-serif italic font-normal normal-case tracking-[-0.02em] text-primary sm:pl-10 lg:pl-14 mt-1">
                     Devasi.
@@ -140,10 +139,20 @@ const HeroSection = () => {
               </motion.div>
             </div>
 
-            {/* Main Statement & Supporting Copy */}
+            {/* Main Statement (Groww Staggered Word Blur-Focus) & Supporting Copy */}
             <motion.div {...getEntrance(0.18)} className="mb-5 space-y-1.5 max-w-xl">
               <p className="text-lg sm:text-xl font-serif italic text-foreground leading-snug">
-                &ldquo;I turn complex problems into simple, functional software.&rdquo;
+                {["I", "turn", "complex", "problems", "into", "simple,", "functional", "software."].map(
+                  (word, idx) => (
+                    <span
+                      key={idx}
+                      className="groww-word mr-1.5"
+                      style={{ animationDelay: `${idx * 0.14}s` }}
+                    >
+                      {word}
+                    </span>
+                  )
+                )}
               </p>
               <p className="text-xs sm:text-sm text-muted-foreground">
                 Exploring the intersection of engineering, creativity, and technology.
@@ -238,7 +247,7 @@ const HeroSection = () => {
                   onClick={() => playClickSound(1000, 0.03)}
                   className="btn-secondary group"
                 >
-                  <span>Get In Touch</span>
+                  <span>Let&apos;s Connect</span>
                 </Link>
               </MagneticButton>
 
@@ -326,18 +335,28 @@ const HeroSection = () => {
           >
             <motion.div
               ref={cardRef}
+              role="button"
+              tabIndex={0}
+              aria-label="Toggle studio portrait"
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
               onClick={() => {
                 playClickSound(1100, 0.035);
                 setAltPortrait((prev) => !prev);
               }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  playClickSound(1100, 0.035);
+                  setAltPortrait((prev) => !prev);
+                }
+              }}
               style={
                 shouldReduceMotion
                   ? {}
                   : { rotateX, rotateY, transformStyle: "preserve-3d", perspective: 1000 }
               }
-              className="relative group cursor-pointer select-none"
+              className="relative group cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
               data-cursor="image"
               title="Hover to tilt · Click to switch portrait"
             >
@@ -387,7 +406,7 @@ const HeroSection = () => {
                 </div>
 
                 {/* Bottom Signature Bar */}
-                <div className="absolute bottom-0 left-0 right-0 px-4 py-2.5 bg-surface/92 backdrop-blur-sm border-t border-border flex items-center justify-between">
+                <div className="absolute bottom-0 left-0 right-0 px-4 py-2.5 bg-surface/90 backdrop-blur-sm border-t border-border flex items-center justify-between">
                   <span className="font-script text-xl text-foreground leading-none">
                     Trikam Devasi
                   </span>
@@ -409,6 +428,52 @@ const HeroSection = () => {
 
       {/* ── Architectural Impact Ledger ── */}
       <HeroStatsStrip />
+
+      {/* ── Groww-Inspired Live Telemetry Ticker ── */}
+      <div className="w-full max-w-[1400px] mx-auto mt-6">
+        <div className="flex items-center rounded-xl border border-border bg-surface/90 overflow-hidden">
+          <div className="shrink-0 px-4 py-3 bg-surface-elevated border-r border-border font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-primary flex items-center gap-2 z-10">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="hidden sm:inline">LIVE TELEMETRY</span>
+            <span className="sm:hidden">LIVE</span>
+          </div>
+
+          <div className="relative flex-1 overflow-hidden py-3">
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-surface to-transparent z-10" />
+            <div className="groww-ticker-track font-mono text-xs text-muted-foreground">
+              {[0, 1].map((dup) => (
+                <div key={dup} className="inline-flex items-center">
+                  <Link to="/projects" className="groww-ticker-link hover:text-foreground px-4">
+                    SkillSense AI · Next.js + Redis Queue + OpenAI
+                  </Link>
+                  <span className="text-primary">·</span>
+                  <Link to="/projects" className="groww-ticker-link hover:text-foreground px-4">
+                    Game Hub · Socket.io Multiplayer Rooms
+                  </Link>
+                  <span className="text-primary">·</span>
+                  <Link to="/hackathons" className="groww-ticker-link hover:text-foreground px-4">
+                    SU Hackathon 2026 · 3rd Place Overall (50+ Teams)
+                  </Link>
+                  <span className="text-primary">·</span>
+                  <Link to="/api-lab" className="groww-ticker-link hover:text-foreground px-4">
+                    Interactive API Lab · Live Vercel Endpoints
+                  </Link>
+                  <span className="text-primary">·</span>
+                  <a
+                    href="https://leetcode.com/u/TrikamDevasi/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="groww-ticker-link hover:text-foreground px-4"
+                  >
+                    LeetCode · 250+ Problems Solved in C++
+                  </a>
+                  <span className="text-primary">·</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
 
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </section>
