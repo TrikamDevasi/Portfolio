@@ -8,11 +8,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import CustomCursor from "@/components/CustomCursor";
 import InteractiveSpotlight from "@/components/InteractiveSpotlight";
+import AmbientCanvas from "@/components/AmbientCanvas";
 import StampRipple from "@/components/StampRipple";
 import ScrollProgress from "@/components/ScrollProgress";
 import IntroScreen from "@/components/IntroScreen";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MobileDock from "@/components/MobileDock";
 import BackToTop from "@/components/BackToTop";
 import CommandPalette from "@/components/CommandPalette";
 import InteractiveTerminal from "@/components/InteractiveTerminal";
@@ -24,6 +26,12 @@ import HackathonsPage from "./pages/HackathonsPage";
 import CertificationsPage from "./pages/CertificationsPage";
 import GithubPage from "./pages/GithubPage";
 import ContactPage from "./pages/ContactPage";
+import ApiLabPage from "./pages/ApiLabPage";
+import IncidentRoomPage from "./pages/IncidentRoomPage";
+import WorkspacePage from "./pages/WorkspacePage";
+import DecisionEnginePage from "./pages/DecisionEnginePage";
+import RecruiterPage from "./pages/RecruiterPage";
+import AdminStudioPage from "./pages/AdminStudioPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -73,6 +81,7 @@ const AppShell = () => {
 
   return (
     <div className="cinema-grain min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-foreground flex flex-col">
+      <AmbientCanvas />
       <InteractiveSpotlight />
       <StampRipple />
       <ScrollProgress />
@@ -85,12 +94,17 @@ const AppShell = () => {
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
+        <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/skills" element={<AboutPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/api-lab" element={<ApiLabPage />} />
+            <Route path="/incidents" element={<IncidentRoomPage />} />
+            <Route path="/workspace" element={<WorkspacePage />} />
+            <Route path="/decisions" element={<DecisionEnginePage />} />
+            <Route path="/recruiter" element={<RecruiterPage />} />
+            <Route path="/admin" element={<AdminStudioPage />} />
             <Route path="/hackathons" element={<HackathonsPage />} />
             <Route path="/achievements" element={<HackathonsPage />} />
             <Route path="/certifications" element={<CertificationsPage />} />
@@ -99,10 +113,10 @@ const AppShell = () => {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </AnimatePresence>
       </main>
 
       <Footer />
+      <MobileDock />
       <BackToTop />
       <CommandPalette
         onOpenResume={() => setIsResumeOpen(true)}

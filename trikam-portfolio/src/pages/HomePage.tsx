@@ -4,56 +4,57 @@ import HeroSection from "@/components/HeroSection";
 import KineticMarquee from "@/components/KineticMarquee";
 import PageTransition from "@/components/PageTransition";
 import PagePager from "@/components/PagePager";
+import SpotlightCard from "@/components/SpotlightCard";
 import { playClickSound } from "@/lib/audio";
 
 const CHAPTERS = [
   {
     num: "01",
-    title: "About & Capabilities",
-    italic: "Story",
-    desc: "Engineering background, chronology, and interactive tech stack playground.",
-    to: "/about",
-    meta: "PROFILE · STACK",
+    title: "Project",
+    italic: "X-Ray",
+    desc: "Inspect 7 verified software systems with interactive architecture diagrams, animated request tracing, and engineering decisions.",
+    to: "/projects",
+    meta: "ARCHITECTURE · REQUEST TRACE",
   },
   {
     num: "02",
-    title: "Selected Work",
-    italic: "Chambers",
-    desc: "Explore 7 full-stack, real-time WebSocket, and AI systems with interactive architecture pipelines.",
-    to: "/projects",
-    meta: "7 SYSTEMS · LIVE DEMOS",
+    title: "Interactive",
+    italic: "API Lab",
+    desc: "Postman-style endpoint tester with validation, rate-limiting, response timing, and live GitHub API integration.",
+    to: "/api-lab",
+    meta: "REST SANDBOX · LIVE API",
   },
   {
     num: "03",
-    title: "Hackathons &",
-    italic: "Milestones",
-    desc: "3rd Place at SU Hackathon 2026, 250+ LeetCode problems solved, and event gallery.",
-    to: "/hackathons",
-    meta: "AWARDS · PROOF",
+    title: "Engineering",
+    italic: "Incident Room",
+    desc: "Real debugging postmortems covering Redis async queues, WebSocket state desync, and SPA routing fixes.",
+    to: "/incidents",
+    meta: "ROOT CAUSE · CODE DIFFS",
   },
   {
     num: "04",
-    title: "Credentials &",
-    italic: "UI/UX Lab",
-    desc: "IIT Bombay, IISc Bangalore & verified certificates alongside Figma prototypes.",
-    to: "/certifications",
-    meta: "CERTIFICATES · FIGMA",
+    title: "My Digital",
+    italic: "Workspace",
+    desc: "Developer workstation featuring the Tech Stack Explorer, Project Terminal, Developer Journal, and GitHub Explorer.",
+    to: "/workspace",
+    meta: "WORKSTATION · 4 APPS",
   },
   {
     num: "05",
-    title: "Engineering",
-    italic: "Telemetry",
-    desc: "Live GitHub commit velocity, repository breakdown, and coding activity.",
-    to: "/github",
-    meta: "GITHUB · STATS",
+    title: "Decision",
+    italic: "Engine",
+    desc: "Interactive trade-off simulator comparing MongoDB vs PostgreSQL, Session vs JWT, and Monolith vs Microservices.",
+    to: "/decisions",
+    meta: "SYSTEM DESIGN SIMULATOR",
   },
   {
     num: "06",
-    title: "Start a",
-    italic: "Conversation",
-    desc: "Open to Software Engineering internships, collaborations, and technical chats.",
-    to: "/contact",
-    meta: "DIRECT MESSAGE",
+    title: "Behind",
+    italic: "The Code",
+    desc: "B.Tech CSE journey, SU Hackathon 2026 (3rd Place), 250+ LeetCode solved, certifications, and direct contact.",
+    to: "/about",
+    meta: "STORY · MILESTONES",
   },
 ];
 
@@ -63,7 +64,7 @@ const HomePage = () => {
       <HeroSection />
       <KineticMarquee />
 
-      {/* ── Chapter Directory Portal ── */}
+      {/* ── Engineering Universe Directory ── */}
       <section className="section-padding border-b border-border/60">
         <div className="w-full max-w-[1400px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-10 border-b border-border">
@@ -71,57 +72,68 @@ const HomePage = () => {
               <div className="flex items-center gap-3 mb-2">
                 <div className="section-accent-line" />
                 <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-primary">
-                  PORTFOLIO CHAPTERS
+                  TRIKAM.DEV // INTERACTIVE LABORATORIES
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-tight font-extrabold tracking-tight text-foreground">
-                Choose a{" "}
+                Explore the{" "}
                 <span className="font-serif italic font-normal text-primary">
-                  Chapter
+                  Engineering Universe
                 </span>
               </h2>
             </div>
-            <p className="text-sm font-serif italic text-muted-foreground max-w-md md:text-right">
-              Navigate page by page through projects, competitive sprints, and engineering telemetry.
-            </p>
+            <div className="flex flex-col md:items-end gap-2">
+              <p className="text-sm font-serif italic text-muted-foreground max-w-md md:text-right">
+                Building ideas into systems. Turning problems into products.
+              </p>
+              <Link
+                to="/recruiter"
+                onClick={() => playClickSound(1000, 0.03)}
+                className="font-mono text-[11px] uppercase tracking-wider text-primary hover:underline"
+              >
+                Short on time? Open 60-Second Recruiter Mode →
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {CHAPTERS.map((ch) => (
-              <Link
-                key={ch.to}
-                to={ch.to}
-                onClick={() => playClickSound(1000, 0.03)}
-                className="editorial-card p-6 flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-primary">
-                      {ch.num}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      {ch.meta}
-                    </span>
+              <SpotlightCard key={ch.to} className="editorial-card">
+                <Link
+                  to={ch.to}
+                  data-cursor="open"
+                  onClick={() => playClickSound(1000, 0.03)}
+                  className="p-6 flex flex-col justify-between group h-full"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="font-mono text-xs font-bold text-primary">
+                        {ch.num}
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        {ch.meta}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-tight font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                      {ch.title}{" "}
+                      <span className="font-serif italic font-normal text-primary">
+                        {ch.italic}
+                      </span>
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
+                      {ch.desc}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-tight font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                    {ch.title}{" "}
-                    <span className="font-serif italic font-normal text-primary">
-                      {ch.italic}
-                    </span>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
-                    {ch.desc}
-                  </p>
-                </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-border/60 font-mono text-xs uppercase tracking-wider text-foreground">
-                  <span>Open Page</span>
-                  <ArrowUpRight
-                    size={15}
-                    className="text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </div>
-              </Link>
+                  <div className="flex items-center justify-between pt-4 border-t border-border/60 font-mono text-xs uppercase tracking-wider text-foreground">
+                    <span>Launch Experience</span>
+                    <ArrowUpRight
+                      size={15}
+                      className="text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </div>
+                </Link>
+              </SpotlightCard>
             ))}
           </div>
         </div>

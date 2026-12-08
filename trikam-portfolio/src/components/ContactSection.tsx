@@ -51,9 +51,10 @@ type Status = "idle" | "loading" | "success" | "error";
 
 const ContactSection = () => {
   const formRef = useRef<HTMLFormElement>(null);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [copied, setCopied] = useState(false);
+  const lastSubmitRef = useRef<number>(0);
 
   const handleCopyEmail = () => {
     playClickSound(1100, 0.04);
@@ -75,7 +76,16 @@ const ContactSection = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Honeypot spam guard
+    if (form.website.trim().length > 0) return;
     if (form.message.trim().length < 10) return;
+
+    // Client-side rate limit (15s cooldown)
+    const now = Date.now();
+    if (now - lastSubmitRef.current < 15000) {
+      toast.error("Please wait 15 seconds before sending another transmission.");
+      return;
+    }
 
     playClickSound(1000, 0.04);
     setStatus("loading");
@@ -91,9 +101,10 @@ const ContactSection = () => {
 
       await emailjs.sendForm(serviceId, templateId, formRef.current!, publicKey);
 
+      lastSubmitRef.current = Date.now();
       setStatus("success");
-      setForm({ name: "", email: "", message: "" });
-      setTimeout(() => setStatus("idle"), 5000);
+      setForm({ name: "", email: "", subject: "", message: "", website: "" });
+      setTimeout(() => setStatus("idle"), 6000);
     } catch (error) {
       console.error("EmailJS Error:", error);
       setStatus("error");
@@ -204,10 +215,17 @@ const ContactSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
-                className="mb-6 p-4 rounded-lg bg-accent-soft border border-accent-border flex items-center gap-3 text-primary text-sm"
+                className="mb-6 p-4 rounded-xl bg-primary/15 border border-primary/40 flex items-start gap-3 text-primary text-sm"
               >
-                <CheckCircle2 size={16} className="shrink-0" />
-                <span>Message sent. I will get back to you within 24 hours.</span>
+                <CheckCircle2 size={18} className="shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-mono font-bold uppercase tracking-widest block text-xs">
+                    TRANSMISSION RECEIVED.
+                  </span>
+                  <span className="text-xs text-foreground/90">
+                    Thank you for reaching out. I will respond within 24 hours.
+                  </span>
+                </div>
               </motion.div>
             )}
             {status === "error" && (
@@ -231,6 +249,17 @@ const ContactSection = () => {
           </AnimatePresence>
 
           <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+            {/* Hidden Honeypot */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+              className="hidden"
+              aria-hidden="true"
+            />
             <div>
               <label htmlFor="from_name" className="block text-xs font-semibold uppercase tracking-wider text-foreground/80 mb-1.5">
                 Name <span className="text-primary">*</span>
@@ -262,6 +291,22 @@ const ContactSection = () => {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className="w-full px-4 py-2.5 rounded-lg bg-surface border border-border text-foreground placeholder:text-subtle-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-200 disabled:opacity-50 text-sm"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="subject" className="block text-xs font-semibold uppercase tracking-wider text-foreground/80 mb-1.5">
+                Subject
+              </label>
+              <input
+                id="subject"
+                type="text"
+                name="subject"
+                placeholder="Internship / Collaboration / Technical Inquiry"
+                disabled={status === "loading"}
+                value={form.subject}
+                onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                className="w-full px-4 py-2.5 rounded-lg bg-surface border border-border text-foreground placeholder:text-subtle-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200 disabled:opacity-50 text-sm"
               />
             </div>
 

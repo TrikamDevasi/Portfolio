@@ -10,12 +10,15 @@ export interface PageOrderItem {
 
 export const PAGE_ORDER: PageOrderItem[] = [
   { path: "/", num: "00", title: "Home" },
-  { path: "/about", num: "01", title: "About & Capabilities" },
-  { path: "/projects", num: "02", title: "Selected Work" },
-  { path: "/hackathons", num: "03", title: "Hackathons & Milestones" },
-  { path: "/certifications", num: "04", title: "Credentials & UI/UX" },
-  { path: "/github", num: "05", title: "Telemetry" },
-  { path: "/contact", num: "06", title: "Contact" },
+  { path: "/projects", num: "01", title: "Project X-Ray" },
+  { path: "/api-lab", num: "02", title: "Interactive API Lab" },
+  { path: "/incidents", num: "03", title: "Incident Room" },
+  { path: "/workspace", num: "04", title: "Digital Workspace" },
+  { path: "/decisions", num: "05", title: "Decision Engine" },
+  { path: "/about", num: "06", title: "Behind the Code" },
+  { path: "/hackathons", num: "07", title: "Hackathons & Milestones" },
+  { path: "/certifications", num: "08", title: "Credentials & UI/UX" },
+  { path: "/contact", num: "09", title: "Contact" },
 ];
 
 interface PagePagerProps {
@@ -27,11 +30,11 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
   const currentIdx = idx === -1 ? 0 : idx;
   const prev = currentIdx > 0 ? PAGE_ORDER[currentIdx - 1] : null;
   const next = currentIdx < PAGE_ORDER.length - 1 ? PAGE_ORDER[currentIdx + 1] : null;
+  const totalStr = String(PAGE_ORDER.length - 1).padStart(2, "0");
 
   return (
     <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12 py-10">
       <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-4 p-4 sm:p-5 rounded-xl bg-surface border border-border shadow-hard-sm">
-        {/* Previous */}
         <div className="flex justify-start">
           {prev ? (
             <Link
@@ -53,17 +56,15 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
             </Link>
           ) : (
             <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground/50">
-              Start of Edition
+              TRIKAM.DEV // UNIVERSE
             </span>
           )}
         </div>
 
-        {/* Center Indicator */}
         <div className="text-center font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          PAGE <span className="text-primary font-bold">{PAGE_ORDER[currentIdx].num}</span> / 06
+          CHAPTER <span className="text-primary font-bold">{PAGE_ORDER[currentIdx].num}</span> / {totalStr}
         </div>
 
-        {/* Next */}
         <div className="flex justify-end">
           {next ? (
             <Link

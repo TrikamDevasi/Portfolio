@@ -1,5 +1,14 @@
 import { useState, useEffect, useMemo } from "react";
-import { FileText, Terminal, Volume2, VolumeX, Search } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  FileText,
+  Terminal,
+  Volume2,
+  VolumeX,
+  Search,
+  Briefcase,
+  Compass,
+} from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
 import ResumeModal from "./ResumeModal";
@@ -8,32 +17,53 @@ import { playClickSound, toggleAudioMute, getAudioMuted } from "@/lib/audio";
 import { toast } from "sonner";
 
 const navLinks = [
-  { label: "Home", href: "/", id: "home" },
-  { label: "About", href: "/about", id: "about" },
-  { label: "Work", href: "/projects", id: "projects" },
-  { label: "Hackathons", href: "/hackathons", id: "hackathons" },
-  { label: "Credentials", href: "/certifications", id: "certifications" },
-  { label: "Telemetry", href: "/github", id: "github" },
-  { label: "Contact", href: "/contact", id: "contact" },
+  { label: "Home", href: "/", num: "00" },
+  { label: "Projects", href: "/projects", num: "01" },
+  { label: "Certificates", href: "/certifications", num: "08" },
+  { label: "API Lab", href: "/api-lab", num: "02" },
+  { label: "Incidents", href: "/incidents", num: "03" },
+  { label: "Workspace", href: "/workspace", num: "04" },
+  { label: "About", href: "/about", num: "06" },
+  { label: "Contact", href: "/contact", num: "09" },
 ];
+
+const ROUTE_TITLES: Record<string, string> = {
+  "/": "00 // UNIVERSE",
+  "/projects": "01 // PROJECT X-RAY",
+  "/api-lab": "02 // API LAB",
+  "/incidents": "03 // INCIDENT ROOM",
+  "/workspace": "04 // WORKSPACE",
+  "/decisions": "05 // DECISION ENGINE",
+  "/about": "06 // BEHIND THE CODE",
+  "/skills": "06 // CAPABILITIES",
+  "/hackathons": "07 // HACKATHONS",
+  "/achievements": "07 // MILESTONES",
+  "/certifications": "08 // CREDENTIALS",
+  "/figma": "08 // UI & UX LAB",
+  "/github": "08 // TELEMETRY",
+  "/contact": "09 // CONTACT",
+  "/recruiter": "RECRUITER MODE",
+  "/admin": "ADMIN STUDIO",
+};
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(getAudioMuted());
+  const shouldReduceMotion = useReducedMotion();
   const location = useLocation();
   const navigate = useNavigate();
 
   const shortcutLabel = useMemo(() => {
     if (typeof navigator === "undefined") return "Ctrl K";
     return /Mac|iPod|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)
-      ? "⌘ K"
-      : "Ctrl K";
+      ? "⌘K"
+      : "Ctrl+K";
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     const handleSoundToggle = (e: Event) => {
       const customEvent = e as CustomEvent<{ isAudioMuted: boolean }>;
       setIsMuted(customEvent.detail.isAudioMuted);
@@ -70,99 +100,135 @@ const Navbar = () => {
     if (!nowMuted) playClickSound(1200, 0.04);
   };
 
+  const isRecruiter = location.pathname === "/recruiter";
+  const currentChapter = ROUTE_TITLES[location.pathname] || "TRIKAM.DEV";
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "py-2.5 px-4 sm:px-8" : "py-4 sm:py-5 px-4 sm:px-8"
+          scrolled ? "py-2.5 px-3 sm:px-6" : "py-3.5 sm:py-4 px-3 sm:px-6"
         }`}
       >
         <div
-          className={`w-full mx-auto max-w-[1400px] flex items-center justify-between px-4 sm:px-6 transition-all duration-300 ${
+          className={`w-full mx-auto max-w-[1440px] flex items-center justify-between gap-3 px-3.5 sm:px-5 transition-all duration-300 rounded-full border ${
             scrolled
-              ? "bg-surface/92 backdrop-blur-md border border-border shadow-hard-sm rounded-full py-2"
-              : "bg-transparent py-1"
+              ? "bg-surface/95 backdrop-blur-xl border-border shadow-hard-sm py-2"
+              : "bg-surface/75 backdrop-blur-md border-border/70 py-2"
           }`}
         >
-          {/* Left: Brand Signature */}
-          <Link
-            to="/"
-            aria-label="Trikam Devasi Home"
-            onClick={() => playClickSound(1000, 0.03)}
-            className="flex items-center gap-2.5 transition-transform duration-200 active:scale-95"
-          >
-            <Logo />
-            <span className="hidden sm:inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground border-l border-border pl-2.5">
-              B.Tech CSE · Full-Stack
-            </span>
-          </Link>
+          {/* Left: Brand + Live Chapter HUD (2xl+) */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              to="/"
+              aria-label="Trikam Devasi Home"
+              onClick={() => playClickSound(1000, 0.03)}
+              className="flex items-center gap-2 transition-transform duration-200 active:scale-95 shrink-0"
+            >
+              <Logo />
+            </Link>
 
-          {/* Center: Multi-Page Route Links */}
+            <div className="hidden 2xl:flex items-center gap-2 pl-2.5 border-l border-border">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shrink-0" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap">
+                {currentChapter}
+              </span>
+            </div>
+          </div>
+
+          {/* Center: Sliding-Pill Navigation Rail */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-6"
+            className="hidden xl:flex items-center gap-0.5 p-1 rounded-full bg-surface-elevated/80 border border-border shrink-0"
           >
             {navLinks.map((link) => {
               const isActive =
                 location.pathname === link.href ||
                 (link.href === "/about" && location.pathname === "/skills") ||
-                (link.href === "/hackathons" && location.pathname === "/achievements") ||
                 (link.href === "/certifications" && location.pathname === "/figma");
+
               return (
                 <Link
                   key={link.href}
                   to={link.href}
                   onClick={() => playClickSound(950, 0.03)}
-                  className={`relative font-mono text-[11px] uppercase tracking-[0.12em] transition-colors py-1 ${
+                  className={`relative px-2.5 2xl:px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.06em] whitespace-nowrap transition-colors z-10 ${
                     isActive
-                      ? "text-foreground font-semibold"
+                      ? "text-primary-foreground font-bold"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {link.label}
                   {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-primary rounded-full"
+                    <motion.span
+                      layoutId="navActivePill"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-full bg-primary -z-10 shadow-sm"
                     />
                   )}
+                  <span>{link.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right: Utility Cluster + Spiral Notebook Index */}
-          <div className="flex items-center gap-2">
+          {/* Right: Action Cluster */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Command Palette Pill */}
             <button
               type="button"
               onClick={handleOpenCommandPalette}
-              aria-label="Quick Search"
-              title={`Quick Search (${shortcutLabel})`}
-              className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-foreground transition-all cursor-pointer"
+              aria-label="Open Command Palette"
+              title={`Command Palette (${shortcutLabel})`}
+              className="hidden md:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full border border-border bg-surface-elevated text-muted-foreground hover:text-foreground hover:border-foreground transition-all cursor-pointer whitespace-nowrap"
             >
-              <Search size={14} />
+              <Search size={13} />
+              <kbd className="font-mono text-[10px] tracking-wider text-foreground/80">
+                {shortcutLabel}
+              </kbd>
             </button>
 
+            {/* Explorer <-> Recruiter Mode Switch */}
+            <Link
+              to={isRecruiter ? "/" : "/recruiter"}
+              onClick={() => playClickSound(1000, 0.03)}
+              className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full border font-mono text-[10px] uppercase tracking-wider whitespace-nowrap transition-all ${
+                isRecruiter
+                  ? "bg-primary text-primary-foreground border-primary font-bold shadow-hard-sm"
+                  : "bg-surface-elevated border-border text-foreground hover:border-foreground"
+              }`}
+              title="Switch between Explorer Mode and 60s Recruiter Mode"
+            >
+              {isRecruiter ? <Compass size={12} /> : <Briefcase size={12} className="text-primary" />}
+              <span className="hidden sm:inline">{isRecruiter ? "Explorer" : "Recruiter"}</span>
+            </Link>
+
+            {/* Dev CLI */}
             <button
               type="button"
               onClick={handleOpenTerminal}
               aria-label="Open Dev CLI"
               title="Interactive Terminal (~)"
-              className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-foreground transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-surface-elevated text-muted-foreground hover:text-foreground hover:border-foreground transition-all cursor-pointer shrink-0"
             >
               <Terminal size={14} />
             </button>
 
+            {/* Audio Toggle */}
             <button
               type="button"
               onClick={handleToggleSound}
               aria-label={isMuted ? "Unmute sound" : "Mute sound"}
               title={isMuted ? "Unmute sound" : "Mute sound"}
-              className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-foreground transition-all cursor-pointer"
+              className="hidden 2xl:inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-surface-elevated text-muted-foreground hover:text-foreground hover:border-foreground transition-all cursor-pointer shrink-0"
             >
               {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
             </button>
 
+            {/* Resume */}
             <button
               type="button"
               onClick={() => {
@@ -170,12 +236,13 @@ const Navbar = () => {
                 setIsResumeOpen(true);
               }}
               aria-label="Open Resume"
-              className="hidden xl:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-border bg-surface text-foreground font-mono text-[11px] uppercase tracking-wider hover:border-foreground hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-sm transition-all cursor-pointer"
+              className="hidden 2xl:inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-border bg-surface-elevated text-foreground font-mono text-[11px] uppercase tracking-wider hover:border-foreground transition-all cursor-pointer whitespace-nowrap"
             >
-              <FileText size={13} />
+              <FileText size={13} className="text-primary" />
               <span>CV</span>
             </button>
 
+            {/* Spiral Notebook Index Trigger */}
             <button
               type="button"
               onClick={() => {
@@ -186,10 +253,10 @@ const Navbar = () => {
               aria-expanded={notebookOpen}
               aria-controls="notebook-index"
               aria-label={notebookOpen ? "Close site index" : "Open site index"}
-              className="nb-trigger inline-flex items-center gap-2.5 px-3.5 cursor-pointer select-none"
+              className="nb-trigger !h-9 inline-flex items-center gap-2 px-3.5 cursor-pointer select-none"
             >
               <span
-                className="relative w-4 h-4 flex items-center justify-center"
+                className="relative w-3.5 h-3.5 flex items-center justify-center"
                 aria-hidden="true"
               >
                 <span

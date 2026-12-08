@@ -1,6 +1,6 @@
 import { motion, type Variants } from "framer-motion";
 import { useState } from "react";
-import { ExternalLink, ImageOff, Loader2, Award, Trophy, BookOpen, Layers } from "lucide-react";
+import { ExternalLink, ImageOff, Loader2, Award, Trophy, BookOpen, Layers, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import CertificateModal from "./CertificateModal";
 
@@ -314,11 +314,15 @@ const CertCard = ({ cert, onPreview }: CertCardProps) => {
 const CertificationsSection = () => {
   const [activeFilter, setActiveFilter] = useState<"all" | "hackathon" | "foundational">("all");
   const [modalCert, setModalCert] = useState<CertData | null>(null);
+  const [deckIndex, setDeckIndex] = useState(0);
 
   const filteredCerts = ALL_CERTIFICATES.filter((cert) => {
     if (activeFilter === "all") return true;
     return cert.category === activeFilter;
   });
+
+  const safeDeckIdx = deckIndex % ALL_CERTIFICATES.length;
+  const activeDeckCert = ALL_CERTIFICATES[safeDeckIdx];
 
   const hackathonCount = ALL_CERTIFICATES.filter((c) => c.category === "hackathon").length;
   const foundationalCount = ALL_CERTIFICATES.filter((c) => c.category === "foundational").length;
@@ -329,7 +333,72 @@ const CertificationsSection = () => {
       title="Certifications"
       subtitle="Hackathon awards, national competitions, and technical coursework"
     >
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-[1400px] mx-auto space-y-10">
+        {/* Interactive 3D Credential Deck */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-5 sm:p-7 rounded-2xl bg-surface border border-border shadow-hard-sm">
+          <div className="lg:col-span-5 space-y-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary font-bold block">
+              CREDENTIAL DECK // {String(safeDeckIdx + 1).padStart(2, "0")} OF {String(ALL_CERTIFICATES.length).padStart(2, "0")}
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-tight font-extrabold text-foreground">
+              {activeDeckCert.title}
+            </h3>
+            <p className="font-serif italic text-lg text-primary">
+              {activeDeckCert.topic}
+            </p>
+            <p className="font-mono text-xs text-muted-foreground">
+              Issued by {activeDeckCert.issuer}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setDeckIndex((i) => (i - 1 + ALL_CERTIFICATES.length) % ALL_CERTIFICATES.length)}
+                className="p-2.5 rounded-full border border-border bg-surface-elevated text-foreground hover:border-foreground cursor-pointer"
+                aria-label="Previous certificate"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setDeckIndex((i) => (i + 1) % ALL_CERTIFICATES.length)}
+                className="p-2.5 rounded-full border border-border bg-surface-elevated text-foreground hover:border-foreground cursor-pointer"
+                aria-label="Next certificate"
+              >
+                <ChevronRight size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setModalCert(activeDeckCert)}
+                className="btn-primary !py-2 !px-4"
+              >
+                Inspect Certificate
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 relative h-64 sm:h-72 flex items-center justify-center">
+            {/* Stacked Background Cards */}
+            <div className="absolute w-[88%] h-[88%] rounded-xl bg-surface-elevated border border-border translate-x-4 translate-y-4 opacity-50 pointer-events-none" />
+            <div className="absolute w-[92%] h-[92%] rounded-xl bg-surface-elevated border border-border translate-x-2 translate-y-2 opacity-75 pointer-events-none" />
+            <motion.div
+              key={activeDeckCert.id}
+              initial={{ opacity: 0, rotateY: -12, scale: 0.96 }}
+              animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              onClick={() => setModalCert(activeDeckCert)}
+              className="relative z-10 w-full h-full rounded-xl overflow-hidden border border-foreground/80 bg-[#0D0D0D] cursor-pointer shadow-hard"
+            >
+              <img
+                src={activeDeckCert.imageUrl}
+                alt={activeDeckCert.title}
+                className="w-full h-full object-contain p-2"
+              />
+            </motion.div>
+          </div>
+        </div>
+
+        <div>
         {/* Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 mb-6">
           <button
@@ -377,6 +446,7 @@ const CertificationsSection = () => {
             />
           ))}
         </motion.div>
+        </div>
       </div>
 
       {/* High-Resolution Certificate Modal */}

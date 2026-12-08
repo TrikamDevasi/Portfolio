@@ -39,12 +39,17 @@ const CustomCursor = () => {
         const type = cursorTarget.getAttribute("data-cursor");
         if (type === "project") {
           setCursorMode("project");
-          setCursorText("VIEW");
+          setCursorText("X-RAY");
           return;
         }
         if (type === "image") {
           setCursorMode("image");
-          setCursorText("EXPLORE");
+          setCursorText("FLIP");
+          return;
+        }
+        if (type === "open") {
+          setCursorMode("project");
+          setCursorText("OPEN");
           return;
         }
       }
@@ -88,40 +93,40 @@ const CustomCursor = () => {
         return {
           width: 68,
           height: 68,
-          backgroundColor: "rgba(16, 185, 129, 0.9)",
-          borderColor: "rgba(16, 185, 129, 1)",
-          textColor: "#09090B",
+          backgroundColor: "rgba(245, 158, 11, 0.92)",
+          borderColor: "rgba(245, 158, 11, 1)",
+          textColor: "#111111",
         };
       case "image":
         return {
           width: 72,
           height: 72,
-          backgroundColor: "rgba(255, 255, 255, 0.9)",
-          borderColor: "rgba(255, 255, 255, 1)",
-          textColor: "#09090B",
+          backgroundColor: "rgba(246, 243, 238, 0.92)",
+          borderColor: "rgba(246, 243, 238, 1)",
+          textColor: "#111111",
         };
       case "button":
         return {
-          width: 50,
-          height: 50,
-          backgroundColor: "rgba(16, 185, 129, 0.12)",
-          borderColor: "rgba(16, 185, 129, 0.6)",
+          width: 48,
+          height: 48,
+          backgroundColor: "rgba(245, 158, 11, 0.14)",
+          borderColor: "rgba(245, 158, 11, 0.65)",
           textColor: "transparent",
         };
       case "link":
         return {
-          width: 44,
-          height: 44,
-          backgroundColor: "rgba(255, 255, 255, 0.08)",
-          borderColor: "rgba(255, 255, 255, 0.4)",
+          width: 42,
+          height: 42,
+          backgroundColor: "rgba(246, 243, 238, 0.08)",
+          borderColor: "rgba(246, 243, 238, 0.45)",
           textColor: "transparent",
         };
       default:
         return {
-          width: 32,
-          height: 32,
+          width: 30,
+          height: 30,
           backgroundColor: "transparent",
-          borderColor: "rgba(16, 185, 129, 0.45)",
+          borderColor: "rgba(245, 158, 11, 0.5)",
           textColor: "transparent",
         };
     }

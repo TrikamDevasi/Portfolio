@@ -166,6 +166,48 @@ const CommandPalette = ({ onOpenResume, onOpenTerminal }: CommandPaletteProps) =
               <span>Hero & Identity</span>
             </CommandItem>
             <CommandItem
+              onSelect={() => scrollToSection("home", "/")}
+              className="flex items-center gap-2.5 px-3 py-2 cursor-pointer rounded-lg hover:bg-surface-elevated"
+            >
+              <Sparkles size={15} className="text-primary" />
+              <span>Home — TRIKAM.DEV Universe</span>
+            </CommandItem>
+            <CommandItem
+              onSelect={() => scrollToSection("api-lab", "/api-lab")}
+              className="flex items-center gap-2.5 px-3 py-2 cursor-pointer rounded-lg hover:bg-surface-elevated"
+            >
+              <Terminal size={15} className="text-primary" />
+              <span>Interactive API Lab</span>
+            </CommandItem>
+            <CommandItem
+              onSelect={() => scrollToSection("incidents", "/incidents")}
+              className="flex items-center gap-2.5 px-3 py-2 cursor-pointer rounded-lg hover:bg-surface-elevated"
+            >
+              <Award size={15} className="text-primary" />
+              <span>Engineering Incident Room</span>
+            </CommandItem>
+            <CommandItem
+              onSelect={() => scrollToSection("workspace", "/workspace")}
+              className="flex items-center gap-2.5 px-3 py-2 cursor-pointer rounded-lg hover:bg-surface-elevated"
+            >
+              <Wrench size={15} className="text-primary" />
+              <span>My Digital Workspace (Tech Stack &amp; Journal)</span>
+            </CommandItem>
+            <CommandItem
+              onSelect={() => scrollToSection("decisions", "/decisions")}
+              className="flex items-center gap-2.5 px-3 py-2 cursor-pointer rounded-lg hover:bg-surface-elevated"
+            >
+              <Code2 size={15} className="text-primary" />
+              <span>Engineering Decision Engine</span>
+            </CommandItem>
+            <CommandItem
+              onSelect={() => scrollToSection("recruiter", "/recruiter")}
+              className="flex items-center gap-2.5 px-3 py-2 cursor-pointer rounded-lg hover:bg-surface-elevated"
+            >
+              <FileText size={15} className="text-primary" />
+              <span>Recruiter Mode (60-Second Briefing)</span>
+            </CommandItem>
+            <CommandItem
               onSelect={() => scrollToSection("about", "/about")}
               className="flex items-center gap-2.5 px-3 py-2 cursor-pointer rounded-lg hover:bg-surface-elevated"
             >

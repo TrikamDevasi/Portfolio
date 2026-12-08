@@ -52,7 +52,7 @@ const SectionWrapper = ({ id, title, subtitle, children, sectionIndex }: Section
             </div>
 
             {/* Editorial Headline */}
-            <div className="overflow-hidden">
+            <div className="overflow-hidden pb-2 -mb-2">
               <motion.h2
                 initial={shouldReduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0 }}
                 whileInView={shouldReduceMotion ? { opacity: 1 } : { y: "0%", opacity: 1 }}
@@ -62,7 +62,7 @@ const SectionWrapper = ({ id, title, subtitle, children, sectionIndex }: Section
                   ease: EASING.easeOut,
                   delay: shouldReduceMotion ? 0 : 0.06,
                 }}
-                className="text-3xl sm:text-4xl lg:text-[2.75rem] font-tight font-extrabold tracking-[-0.03em] text-foreground"
+                className="text-3xl sm:text-4xl lg:text-[2.75rem] font-tight font-extrabold tracking-[-0.03em] leading-[1.18] text-foreground"
               >
                 {title}
               </motion.h2>

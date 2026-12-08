@@ -14,6 +14,7 @@ import { EASING, DURATION } from "@/lib/motion";
 import ResumeModal from "./ResumeModal";
 import MagneticButton from "./MagneticButton";
 import HeroStatsStrip from "./HeroStatsStrip";
+import ScrambleText from "./ScrambleText";
 import { playClickSound } from "@/lib/audio";
 
 const FOCUS_MODES = [
@@ -107,20 +108,20 @@ const HeroSection = () => {
             {/* Status Badge */}
             <motion.div
               {...getEntrance(0.05)}
-              className="flex flex-wrap items-center gap-3 mb-5"
+              className="flex flex-wrap items-center gap-3 mb-4"
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border text-foreground text-[11px] font-mono font-medium shadow-hard-sm">
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
-                <span>Available for Internships · 2026</span>
+                <ScrambleText text="TRIKAM.DEV // ENGINEERING UNIVERSE" />
               </div>
               <span className="text-border font-mono text-xs hidden sm:inline">/</span>
-              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground hidden sm:inline">
-                Ahmedabad, IN · B.Tech CSE
+              <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground hidden sm:inline">
+                FULL-STACK DEVELOPER | SOFTWARE ENGINEERING ENTHUSIAST
               </span>
             </motion.div>
 
             {/* Oversized Editorial Typography */}
-            <div className="overflow-hidden mb-4 w-full">
+            <div className="overflow-hidden pb-3 mb-1 w-full">
               <motion.div
                 initial={shouldReduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0 }}
                 animate={shouldReduceMotion ? { opacity: 1 } : { y: "0%", opacity: 1 }}
@@ -130,7 +131,7 @@ const HeroSection = () => {
                   delay: shouldReduceMotion ? 0 : 0.1,
                 }}
               >
-                <h1 className="text-[3.4rem] sm:text-[5rem] lg:text-[6.2rem] xl:text-[7.2rem] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
+                <h1 className="text-[3.2rem] sm:text-[4.8rem] lg:text-[5.8rem] xl:text-[6.8rem] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
                   TRIKAM
                   <span className="block font-serif italic font-normal normal-case tracking-[-0.02em] text-primary sm:pl-10 lg:pl-14 mt-1">
                     Devasi.
@@ -138,6 +139,16 @@ const HeroSection = () => {
                 </h1>
               </motion.div>
             </div>
+
+            {/* Main Statement & Supporting Copy */}
+            <motion.div {...getEntrance(0.18)} className="mb-5 space-y-1.5 max-w-xl">
+              <p className="text-lg sm:text-xl font-serif italic text-foreground leading-snug">
+                &ldquo;I turn complex problems into simple, functional software.&rdquo;
+              </p>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                Exploring the intersection of engineering, creativity, and technology.
+              </p>
+            </motion.div>
 
             {/* Interactive System Blueprint Switcher */}
             <motion.div {...getEntrance(0.24)} className="w-full max-w-xl mb-7">
@@ -191,7 +202,7 @@ const HeroSection = () => {
               </div>
             </motion.div>
 
-            {/* Action CTAs */}
+            {/* Three Interactive Exploration Paths + Utilities */}
             <motion.div
               {...getEntrance(0.38)}
               className="flex flex-wrap items-center gap-3 mb-7"
@@ -202,7 +213,7 @@ const HeroSection = () => {
                   onClick={() => playClickSound(1000, 0.03)}
                   className="btn-primary group"
                 >
-                  <span>Enter Project Doors</span>
+                  <span>Explore My Work</span>
                   <ArrowUpRight
                     size={15}
                     className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -211,30 +222,47 @@ const HeroSection = () => {
               </MagneticButton>
 
               <MagneticButton distance={0.2} maxOffset={6}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    playClickSound(1000, 0.04);
-                    setIsResumeOpen(true);
-                  }}
+                <Link
+                  to="/workspace"
+                  onClick={() => playClickSound(1000, 0.03)}
                   className="btn-secondary group"
                 >
-                  <FileText size={14} />
-                  <span>Resume</span>
-                </button>
+                  <Cpu size={14} className="text-primary" />
+                  <span>Inspect My Skills</span>
+                </Link>
               </MagneticButton>
 
               <MagneticButton distance={0.2} maxOffset={6}>
-                <button
-                  type="button"
-                  onClick={handleOpenTerminal}
+                <Link
+                  to="/contact"
+                  onClick={() => playClickSound(1000, 0.03)}
                   className="btn-secondary group"
-                  title="Launch Interactive Terminal (~)"
                 >
-                  <Terminal size={14} className="text-primary" />
-                  <span>Dev CLI</span>
-                </button>
+                  <span>Get In Touch</span>
+                </Link>
               </MagneticButton>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playClickSound(1000, 0.04);
+                  setIsResumeOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+              >
+                <FileText size={13} />
+                <span>Resume</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleOpenTerminal}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+                title="Launch Interactive Terminal (~)"
+              >
+                <Terminal size={13} className="text-primary" />
+                <span>CLI</span>
+              </button>
             </motion.div>
 
             {/* Editorial Social Ledger */}
