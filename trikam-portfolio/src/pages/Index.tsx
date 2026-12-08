@@ -5,6 +5,8 @@ import ScrollProgress from "@/components/ScrollProgress";
 import IntroScreen from "@/components/IntroScreen";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import KineticMarquee from "@/components/KineticMarquee";
+import InteractiveSpotlight from "@/components/InteractiveSpotlight";
 import AboutSection from "@/components/AboutSection";
 import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
@@ -100,7 +102,8 @@ const Index = () => {
   }, [pathname, showIntro]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-foreground">
+    <div className="cinema-grain min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-foreground">
+      <InteractiveSpotlight />
       <ScrollProgress />
       <AnimatePresence mode="wait">
         {showIntro && (
@@ -110,6 +113,7 @@ const Index = () => {
       <Navbar />
       <main id="main-content">
         <HeroSection />
+        <KineticMarquee />
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />

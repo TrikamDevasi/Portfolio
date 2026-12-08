@@ -1,6 +1,6 @@
 import { useRef, MouseEvent } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
-import { Github, ExternalLink, Trophy, Construction, Youtube, MessageSquare, Figma, CheckCircle } from "lucide-react";
+import { Github, ExternalLink, Trophy, Construction, Youtube, MessageSquare, Figma, CheckCircle, ArrowUpRight } from "lucide-react";
 
 export interface Project {
   name: string;
@@ -28,6 +28,7 @@ export interface Project {
 interface ProjectCardProps {
   project: Project;
   index: number;
+  onOpenChamber?: () => void;
 }
 
 const isValidUrl = (url?: string): boolean => {
@@ -38,7 +39,7 @@ const isValidUrl = (url?: string): boolean => {
   return trimmed.startsWith("http://") || trimmed.startsWith("https://");
 };
 
-const ProjectCard = ({ project, index }: ProjectCardProps) => {
+const ProjectCard = ({ project, index, onOpenChamber }: ProjectCardProps) => {
   const isHackathon = Boolean(project.hackathonName || project.badgeText);
   const tier = project.tier || 2;
   const cardRef = useRef<HTMLDivElement>(null);
@@ -93,15 +94,13 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               transformStyle: "preserve-3d",
             }
       }
-      className={`relative glass-card flex flex-col group h-full transition-[border-color,box-shadow] duration-300 hover:border-border-hover overflow-hidden p-5 ${
-        isFeatured
-          ? "lg:flex-row gap-6 md:p-6 hover:border-primary/40 shadow-sm hover:shadow-xl"
-          : "shadow-sm hover:shadow-md"
+      className={`relative editorial-card flex flex-col group h-full overflow-hidden p-5 sm:p-6 ${
+        isFeatured ? "lg:flex-row gap-6 md:p-7" : ""
       }`}
     >
-      {/* Subtle radial hover highlight inside card */}
+      {/* Subtle warm editorial hover highlight inside card */}
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.06),transparent_65%)] -z-0"
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(180,83,9,0.06),transparent_65%)] -z-0"
         aria-hidden="true"
       />
 
@@ -220,14 +219,24 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
           </div>
         )}
 
-        {/* Primary Action */}
-        <div className="mt-auto pt-2 mb-4">
+        {/* Primary Action + Interactive Chamber Trigger */}
+        <div className="mt-auto pt-2 mb-4 flex flex-wrap items-center gap-2">
+          {onOpenChamber && (
+            <button
+              type="button"
+              onClick={onOpenChamber}
+              className="flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-foreground text-background hover:shadow-hard-sm hover:-translate-x-0.5 hover:-translate-y-0.5 text-xs font-mono font-semibold uppercase tracking-wider transition-all duration-200 active:translate-x-0 active:translate-y-0 cursor-pointer"
+            >
+              <span>Enter Chamber</span>
+              <ArrowUpRight size={14} />
+            </button>
+          )}
           {hasLive ? (
             <a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-primary-foreground text-xs font-semibold uppercase tracking-widest transition-all duration-200 hover:bg-primary-hover active:scale-[0.98] group/btn shadow-sm"
+              className="flex-1 min-w-[120px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-border bg-surface-elevated text-foreground hover:border-foreground text-xs font-mono font-semibold uppercase tracking-wider transition-all duration-200 group/btn"
             >
               <ExternalLink size={14} className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               Live Demo
@@ -237,13 +246,13 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-border bg-surface-elevated text-foreground hover:border-border-hover hover:bg-surface-hover text-xs font-semibold uppercase tracking-widest transition-all duration-200 active:scale-[0.98] group/btn"
+              className="flex-1 min-w-[120px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-border bg-surface-elevated text-foreground hover:border-foreground text-xs font-mono font-semibold uppercase tracking-wider transition-all duration-200 group/btn"
             >
               <Github size={14} className="transition-transform duration-200 group-hover/btn:-translate-y-0.5" />
               GitHub
             </a>
           ) : (
-            <div className="w-full text-center py-2 px-4 rounded border border-border text-muted-foreground text-xs font-mono">
+            <div className="w-full text-center py-2 px-4 rounded-full border border-border text-muted-foreground text-xs font-mono">
               Deployment In Progress
             </div>
           )}

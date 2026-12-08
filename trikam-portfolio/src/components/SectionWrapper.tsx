@@ -12,20 +12,18 @@ interface SectionWrapperProps {
 
 const sectionNumberMap: Record<string, string> = {
   about: "01 / ABOUT",
-  skills: "02 / SKILLS",
-  projects: "03 / PROJECTS",
-  hackathons: "04 / HACKATHONS",
-  certifications: "05 / CERTIFICATIONS",
-  contact: "06 / CONTACT",
-  figma: "UI/UX LAB",
-  achievements: "MILESTONES",
-  github: "ENGINEERING METRICS",
+  skills: "02 / CAPABILITIES",
+  projects: "03 / SELECTED WORK",
+  hackathons: "04 / COMPETITIVE SPRINTS",
+  achievements: "05 / MILESTONES",
+  certifications: "06 / CREDENTIALS",
+  figma: "07 / UI & UX LAB",
+  github: "08 / TELEMETRY",
+  contact: "09 / CONTACT",
 };
 
 const SectionWrapper = ({ id, title, subtitle, children, sectionIndex }: SectionWrapperProps) => {
   const shouldReduceMotion = useReducedMotion();
-  const isEmeraldAmbient = id === "projects" || id === "contact";
-  const hasGrid = id === "projects" || id === "hackathons" || id === "contact";
   const sectionLabel =
     sectionNumberMap[id] ||
     (sectionIndex ? `0${sectionIndex} / ${id.toUpperCase()}` : id.toUpperCase());
@@ -33,85 +31,57 @@ const SectionWrapper = ({ id, title, subtitle, children, sectionIndex }: Section
   return (
     <motion.section
       id={id}
-      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
+      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
       whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{
         duration: shouldReduceMotion ? DURATION.fast : DURATION.medium,
         ease: EASING.easeOut,
       }}
-      className="section-padding scroll-mt-20 relative overflow-hidden"
+      className="section-padding scroll-mt-20 relative border-b border-border/60"
     >
-      {/* ── SUBTLE CONTINUITY GRID & AMBIENT SECTION GLOW ── */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
-        {hasGrid && (
-          <div className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:44px_44px] text-foreground/[0.04] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_70%,transparent_100%)]" />
-        )}
-        {isEmeraldAmbient ? (
-          <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[800px] h-[600px] rounded-full bg-emerald-500/[0.08] blur-[140px]" />
-        ) : (
-          <div className="absolute top-0 right-1/4 translate-x-1/2 w-[700px] h-[500px] rounded-full bg-indigo-500/[0.05] blur-[120px]" />
-        )}
-      </div>
-
       <div className="w-full mx-auto max-w-[1400px] relative z-10">
-        <div className="mb-8 md:mb-10">
-          {/* Section label with animated entry */}
-          <div className="flex items-center gap-2.5 mb-2.5">
-            <motion.span
-              initial={shouldReduceMotion ? { opacity: 0 } : { scale: 0.5, opacity: 0 }}
-              whileInView={shouldReduceMotion ? { opacity: 1 } : { scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: DURATION.fast, ease: EASING.easeOut }}
-              className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"
-            />
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 0 } : { x: -10, opacity: 0 }}
-              whileInView={shouldReduceMotion ? { opacity: 1 } : { x: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: DURATION.normal, ease: EASING.easeOut, delay: 0.05 }}
-              className="flex items-center gap-3"
-            >
+        <div className="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-border">
+          <div>
+            {/* Editorial Section Eyebrow */}
+            <div className="flex items-center gap-3 mb-2.5">
               <div className="section-accent-line" />
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-muted-foreground/80">
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-primary">
                 {sectionLabel}
               </span>
-            </motion.div>
-          </div>
+            </div>
 
-          {/* Heading with Clean Mask Reveal */}
-          <div className="overflow-hidden mb-2">
-            <motion.h2
-              initial={shouldReduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0 }}
-              whileInView={shouldReduceMotion ? { opacity: 1 } : { y: "0%", opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: shouldReduceMotion ? DURATION.fast : DURATION.slow,
-                ease: EASING.easeOut,
-                delay: shouldReduceMotion ? 0 : 0.08,
-              }}
-              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground uppercase"
-            >
-              {title}
-            </motion.h2>
+            {/* Editorial Headline */}
+            <div className="overflow-hidden">
+              <motion.h2
+                initial={shouldReduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0 }}
+                whileInView={shouldReduceMotion ? { opacity: 1 } : { y: "0%", opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: shouldReduceMotion ? DURATION.fast : DURATION.slow,
+                  ease: EASING.easeOut,
+                  delay: shouldReduceMotion ? 0 : 0.06,
+                }}
+                className="text-3xl sm:text-4xl lg:text-[2.75rem] font-tight font-extrabold tracking-[-0.03em] text-foreground"
+              >
+                {title}
+              </motion.h2>
+            </div>
           </div>
 
           {subtitle && (
             <motion.p
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
-              whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{
-                duration: shouldReduceMotion ? DURATION.fast : DURATION.normal,
-                ease: EASING.easeOut,
-                delay: shouldReduceMotion ? 0 : 0.16,
-              }}
-              className="text-muted-foreground text-sm md:text-base max-w-xl"
+              transition={{ duration: DURATION.normal, delay: 0.1 }}
+              className="text-sm font-serif italic text-muted-foreground max-w-md md:text-right"
             >
               {subtitle}
             </motion.p>
           )}
         </div>
+
         {children}
       </div>
     </motion.section>

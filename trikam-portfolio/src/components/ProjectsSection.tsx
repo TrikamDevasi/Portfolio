@@ -3,6 +3,7 @@ import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Search, X, Sparkles, Filter } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import ProjectCard, { type Project } from "./ProjectCard";
+import ProjectChamberModal from "./ProjectChamberModal";
 import { playClickSound } from "@/lib/audio";
 
 const projects: Project[] = [
@@ -160,6 +161,15 @@ const ProjectsSection = () => {
   const [activeFilter, setActiveFilter] = useState<CategoryId>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
+  const [chamberIndex, setChamberIndex] = useState<number | null>(null);
+
+  const openChamberFor = (name: string) => {
+    const idx = projects.findIndex((p) => p.name === name);
+    if (idx !== -1) {
+      playClickSound(1050, 0.04);
+      setChamberIndex(idx);
+    }
+  };
 
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {
@@ -259,17 +269,17 @@ const ProjectsSection = () => {
                   key={cat.id}
                   onClick={() => handleCategoryClick(cat.id)}
                   aria-pressed={isActive}
-                  className={`flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-mono transition-all duration-200 active:scale-[0.98] ${
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-mono transition-all duration-200 active:scale-[0.98] ${
                     isActive
-                      ? "bg-primary text-primary-foreground font-bold shadow-sm"
-                      : "bg-surface border border-border text-muted-foreground hover:text-foreground hover:border-border-hover"
+                      ? "bg-foreground text-background font-bold shadow-hard-sm"
+                      : "bg-surface border border-border text-muted-foreground hover:text-foreground hover:border-foreground"
                   }`}
                 >
                   <span>{cat.label}</span>
                   <span
                     className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                       isActive
-                        ? "bg-primary-foreground/20 text-primary-foreground"
+                        ? "bg-primary text-primary-foreground"
                         : "bg-surface-elevated text-muted-foreground"
                     }`}
                   >
@@ -292,10 +302,10 @@ const ProjectsSection = () => {
                   <button
                     key={tech}
                     onClick={() => handleTechClick(tech)}
-                    className={`text-[10px] font-mono px-2.5 py-1 rounded-md border transition-all active:scale-95 ${
+                    className={`text-[10px] font-mono px-2.5 py-1 rounded-full border transition-all active:scale-95 ${
                       isSelected
-                        ? "bg-primary text-primary-foreground border-primary font-bold shadow-sm"
-                        : "bg-surface border-border text-muted-foreground hover:text-foreground hover:border-border-hover"
+                        ? "bg-foreground text-background border-foreground font-bold shadow-hard-sm"
+                        : "bg-surface border-border text-muted-foreground hover:text-foreground hover:border-foreground"
                     }`}
                   >
                     {tech}
@@ -348,7 +358,12 @@ const ProjectsSection = () => {
                         {filteredProjects
                           .filter((p) => p.name === "SkillSense AI")
                           .map((project, i) => (
-                            <ProjectCard key={project.name} project={project} index={i} />
+                            <ProjectCard
+                              key={project.name}
+                              project={project}
+                              index={i}
+                              onOpenChamber={() => openChamberFor(project.name)}
+                            />
                           ))}
                       </div>
                     </div>
@@ -362,7 +377,12 @@ const ProjectsSection = () => {
                         {filteredProjects
                           .filter((p) => p.name === "Game Hub")
                           .map((project, i) => (
-                            <ProjectCard key={project.name} project={project} index={i + 1} />
+                            <ProjectCard
+                              key={project.name}
+                              project={project}
+                              index={i + 1}
+                              onOpenChamber={() => openChamberFor(project.name)}
+                            />
                           ))}
                       </div>
                     </div>
@@ -376,7 +396,12 @@ const ProjectsSection = () => {
                         {filteredProjects
                           .filter((p) => p.tier === 2)
                           .map((project, i) => (
-                            <ProjectCard key={project.name} project={project} index={i + 2} />
+                            <ProjectCard
+                              key={project.name}
+                              project={project}
+                              index={i + 2}
+                              onOpenChamber={() => openChamberFor(project.name)}
+                            />
                           ))}
                       </div>
                     </div>
@@ -390,7 +415,12 @@ const ProjectsSection = () => {
                         {filteredProjects
                           .filter((p) => p.tier === 3)
                           .map((project, i) => (
-                            <ProjectCard key={project.name} project={project} index={i + 5} />
+                            <ProjectCard
+                              key={project.name}
+                              project={project}
+                              index={i + 5}
+                              onOpenChamber={() => openChamberFor(project.name)}
+                            />
                           ))}
                       </div>
                     </div>
@@ -398,7 +428,12 @@ const ProjectsSection = () => {
                 ) : (
                   <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
                     {filteredProjects.map((project, i) => (
-                      <ProjectCard key={project.name} project={project} index={i} />
+                      <ProjectCard
+                        key={project.name}
+                        project={project}
+                        index={i}
+                        onOpenChamber={() => openChamberFor(project.name)}
+                      />
                     ))}
                   </motion.div>
                 )
@@ -427,6 +462,12 @@ const ProjectsSection = () => {
           </LayoutGroup>
         </div>
       </div>
+      <ProjectChamberModal
+        projects={projects}
+        activeIndex={chamberIndex}
+        onClose={() => setChamberIndex(null)}
+        onSelectIndex={(idx) => setChamberIndex(idx)}
+      />
     </SectionWrapper>
   );
 };

@@ -75,16 +75,10 @@ const CommandPalette = ({ onOpenResume, onOpenTerminal }: CommandPaletteProps) =
     };
   }, []);
 
-  const scrollToSection = (id: string, path: string) => {
+  const scrollToSection = (_id: string, path: string) => {
     setOpen(false);
     playClickSound(1000, 0.03);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      window.history.pushState(null, "", path);
-    } else {
-      navigate(path);
-    }
+    navigate(path);
   };
 
   const copyEmail = () => {
@@ -149,17 +143,6 @@ const CommandPalette = ({ onOpenResume, onOpenTerminal }: CommandPaletteProps) =
               <Copy size={15} className="text-muted-foreground" />
               <span>Copy Email Address</span>
               <span className="ml-auto text-[10px] font-mono text-muted-foreground">trikam.devasi.cg@gmail.com</span>
-            </CommandItem>
-
-            <CommandItem
-              onSelect={() => {
-                setTheme(theme === "dark" ? "light" : "dark");
-                playClickSound(1000, 0.03);
-              }}
-              className="flex items-center gap-2.5 px-3 py-2 cursor-pointer rounded-lg hover:bg-surface-elevated"
-            >
-              {theme === "dark" ? <Sun size={15} className="text-amber-400" /> : <Moon size={15} className="text-indigo-400" />}
-              <span>Toggle Theme ({theme === "dark" ? "Switch to Light" : "Switch to Dark"})</span>
             </CommandItem>
 
             <CommandItem

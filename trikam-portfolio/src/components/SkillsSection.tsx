@@ -1,5 +1,8 @@
+import { useState } from "react";
 import SectionWrapper from "./SectionWrapper";
-import { Code2, Server, Database, Cpu } from "lucide-react";
+import { Code2, Server, Database, Cpu, ArrowUpRight, Sparkles } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { playClickSound } from "@/lib/audio";
 
 interface SkillDomain {
   id: string;
@@ -40,78 +43,127 @@ const skillDomains: SkillDomain[] = [
   },
 ];
 
-const marqueeTechs = [
-  "REACT",
-  "NODE.JS",
-  "TYPESCRIPT",
-  "MONGODB",
-  "REDIS",
-  "WEBSOCKETS",
-  "NEXT.JS",
-  "EXPRESS.JS",
-  "DOCKER",
-  "POSTGRESQL",
-  "C++",
-  "SOCKET.IO",
-  "SYSTEM ARCHITECTURE",
-  "REST APIS",
-];
+const SKILL_USAGE: Record<string, { project: string; note: string }> = {
+  "React.js": { project: "Game Hub · Cinephiles Watch", note: "Component-driven UIs, custom hooks, and responsive state synchronization." },
+  "Next.js": { project: "SkillSense AI", note: "SSR/App Router client architecture for AI diagnostic assessments." },
+  "TypeScript": { project: "SkillSense AI · Portfolio", note: "Strict static typing across API contracts and UI components." },
+  "Node.js": { project: "SkillSense AI · Game Hub · Expense Manager", note: "Event-driven REST APIs and WebSocket server gateways." },
+  "Express.js": { project: "SkillSense AI · Tic Tech Toe", note: "Modular middleware, JWT auth guards, and structured route controllers." },
+  "Socket.io": { project: "Game Hub", note: "Room-based matchmaking and sub-50ms authoritative state broadcasts." },
+  "Redis (Pub/Sub & Caching)": { project: "SkillSense AI", note: "Async background job queuing preventing timeouts during LLM evaluation." },
+  "MongoDB & Mongoose": { project: "SkillSense AI · Expense Manager", note: "Schema validation and aggregation pipelines for analytics." },
+  "PostgreSQL": { project: "Tic Tech Toe (E-Commerce)", note: "Relational product catalog, cart, and order persistence." },
+  "Docker (Compose)": { project: "Tic Tech Toe (E-Commerce)", note: "Isolated multi-container backend and PostgreSQL environments." },
+  "OpenAI API": { project: "SkillSense AI", note: "Structured JSON schema prompt engineering for automated skill scoring." },
+  "C++ (OOP & Algorithms)": { project: "250+ LeetCode Solved", note: "Dynamic programming, graphs, trees, and competitive problem solving." },
+};
 
-const SkillsSection = () => (
-  <SectionWrapper
-    id="skills"
-    title="Technical Capabilities"
-    subtitle="Engineered with core Computer Science fundamentals and modern full-stack technologies"
-  >
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-10">
-      {skillDomains.map((domain) => (
-        <div
-          key={domain.title}
-          className="glass-card p-6 sm:p-7 rounded-xl border border-border hover:border-border-hover transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-sm hover:shadow-md"
-        >
-          <div>
-            {/* Header */}
-            <div className="flex items-center justify-between mb-3">
+const SkillsSection = () => {
+  const [selectedSkill, setSelectedSkill] = useState<string>("Redis (Pub/Sub & Caching)");
+
+  const usage = SKILL_USAGE[selectedSkill] || {
+    project: "Full-Stack Production Builds",
+    note: `Actively applied across Trikam's deployed web applications and hackathon prototypes.`,
+  };
+
+  return (
+    <SectionWrapper
+      id="skills"
+      title="Technical Capabilities"
+      subtitle="Click any technology pill to inspect where it is applied in production"
+    >
+      {/* Interactive Applied-In-Production Bar */}
+      <div className="max-w-5xl mx-auto mb-8 p-4 sm:p-5 rounded-xl bg-surface border border-border shadow-hard-sm">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedSkill}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.18 }}
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-mono font-bold text-primary">
-                  [{domain.id}]
+                <Sparkles size={13} className="text-primary" />
+                <span className="font-mono text-xs font-bold text-primary uppercase tracking-wider">
+                  {selectedSkill}
                 </span>
-                <h3 className="text-base font-bold text-foreground">
-                  {domain.title}
-                </h3>
+                <span className="text-border">·</span>
+                <span className="font-mono text-xs text-foreground font-semibold">
+                  {usage.project}
+                </span>
               </div>
-              <domain.icon size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
+              <p className="text-xs sm:text-sm text-muted-foreground">{usage.note}</p>
             </div>
 
-            <p className="text-xs text-muted-foreground leading-relaxed mb-5">
-              {domain.subtitle}
-            </p>
-          </div>
+            <a
+              href="#projects"
+              onClick={() => playClickSound(950, 0.03)}
+              className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-border bg-surface-elevated font-mono text-[11px] uppercase tracking-wider text-foreground hover:border-foreground transition-colors"
+            >
+              <span>See Projects</span>
+              <ArrowUpRight size={13} />
+            </a>
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-          {/* Skill Tags */}
-          <div className="flex flex-wrap gap-2 pt-4 border-t border-border/40">
-            {domain.skills.map((skill) => (
-              <span key={skill} className="skill-badge">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
+      {/* 2x2 Capability Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        {skillDomains.map((domain) => (
+          <div
+            key={domain.title}
+            className="editorial-card p-6 sm:p-7 flex flex-col justify-between group"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono font-bold text-primary">
+                    [{domain.id}]
+                  </span>
+                  <h3 className="text-base font-bold text-foreground">
+                    {domain.title}
+                  </h3>
+                </div>
+                <domain.icon
+                  size={16}
+                  className="text-muted-foreground group-hover:text-primary transition-colors"
+                />
+              </div>
 
-    {/* Continuous Horizontal Infinite Tech Marquee */}
-    <div className="max-w-5xl mx-auto overflow-hidden py-4 border-y border-border/40 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-      <div className="flex w-max items-center gap-8 animate-[marquee_35s_linear_infinite] hover:[animation-play-state:paused]">
-        {[...marqueeTechs, ...marqueeTechs, ...marqueeTechs].map((tech, i) => (
-          <div key={i} className="flex items-center gap-8 text-xs font-mono tracking-widest text-muted-foreground/70 uppercase select-none">
-            <span className="hover:text-foreground transition-colors cursor-default">{tech}</span>
-            <span className="w-1 h-1 rounded-full bg-primary/40" aria-hidden="true" />
+              <p className="text-xs text-muted-foreground leading-relaxed mb-5">
+                {domain.subtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-border/40">
+              {domain.skills.map((skill) => {
+                const isSelected = selectedSkill === skill;
+                return (
+                  <button
+                    key={skill}
+                    type="button"
+                    onClick={() => {
+                      playClickSound(1050, 0.03);
+                      setSelectedSkill(skill);
+                    }}
+                    className={`skill-badge cursor-pointer ${
+                      isSelected
+                        ? "!bg-foreground !text-background !border-foreground shadow-hard-sm font-bold"
+                        : ""
+                    }`}
+                  >
+                    {skill}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         ))}
       </div>
-    </div>
-  </SectionWrapper>
-);
+    </SectionWrapper>
+  );
+};
 
 export default SkillsSection;

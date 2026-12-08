@@ -16,8 +16,15 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
+        tight: ["Inter Tight", "Inter", "system-ui", "sans-serif"],
+        serif: ["Instrument Serif", "Georgia", "serif"],
         mono: ["JetBrains Mono", "monospace"],
-        display: ["Inter", "system-ui", "sans-serif"],
+        display: ["Inter Tight", "Inter", "system-ui", "sans-serif"],
+        script: ["Sacramento", "cursive"],
+      },
+      boxShadow: {
+        hard: "var(--shadow-hard)",
+        "hard-sm": "var(--shadow-hard-sm)",
       },
       colors: {
         border: "hsl(var(--border))",

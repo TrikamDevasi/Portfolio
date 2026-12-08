@@ -206,9 +206,7 @@ const InteractiveTerminal = ({ isOpen, onClose, onOpenResume }: InteractiveTermi
         break;
 
       case "theme":
-        const nextTheme = theme === "dark" ? "light" : "dark";
-        setTheme(nextTheme);
-        resultNode = <p className="text-xs font-mono text-primary">System theme switched to: {nextTheme.toUpperCase()}</p>;
+        resultNode = <p className="text-xs font-mono text-primary">System theme is locked to: DARK</p>;
         break;
 
       case "matrix":
