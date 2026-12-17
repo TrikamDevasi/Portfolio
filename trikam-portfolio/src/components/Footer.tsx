@@ -1,5 +1,7 @@
+"use client";
+
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Github, Linkedin, Youtube, Twitter, Code2, Mail, ArrowUpRight } from "lucide-react";
 import { playClickSound } from "@/lib/audio";
 
@@ -95,7 +97,7 @@ const Footer = () => {
           {footerRoutes.map((r) => (
             <Link
               key={r.to}
-              to={r.to}
+              href={r.to}
               onClick={() => playClickSound(950, 0.03)}
               className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
             >
@@ -109,7 +111,7 @@ const Footer = () => {
           <p className="text-xs text-muted-foreground font-mono">
             © {new Date().getFullYear()} Trikam Devasi. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground/70 font-mono">
+          <p className="text-xs text-muted-foreground font-mono">
             React · TypeScript · Tailwind CSS · Vercel
           </p>
         </div>

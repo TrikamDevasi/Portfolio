@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 
@@ -93,32 +95,32 @@ const CustomCursor = () => {
         return {
           width: 68,
           height: 68,
-          backgroundColor: "rgba(245, 158, 11, 0.92)",
-          borderColor: "rgba(245, 158, 11, 1)",
-          textColor: "#111111",
+          backgroundColor: "rgba(79, 93, 64, 0.94)",
+          borderColor: "rgba(41, 35, 31, 0.9)",
+          textColor: "#F8F4EC",
         };
       case "image":
         return {
           width: 72,
           height: 72,
-          backgroundColor: "rgba(246, 243, 238, 0.92)",
-          borderColor: "rgba(246, 243, 238, 1)",
-          textColor: "#111111",
+          backgroundColor: "rgba(41, 35, 31, 0.92)",
+          borderColor: "rgba(41, 35, 31, 1)",
+          textColor: "#F8F4EC",
         };
       case "button":
         return {
           width: 48,
           height: 48,
-          backgroundColor: "rgba(245, 158, 11, 0.14)",
-          borderColor: "rgba(245, 158, 11, 0.65)",
+          backgroundColor: "rgba(168, 185, 160, 0.28)",
+          borderColor: "rgba(79, 93, 64, 0.75)",
           textColor: "transparent",
         };
       case "link":
         return {
           width: 42,
           height: 42,
-          backgroundColor: "rgba(246, 243, 238, 0.08)",
-          borderColor: "rgba(246, 243, 238, 0.45)",
+          backgroundColor: "rgba(41, 35, 31, 0.08)",
+          borderColor: "rgba(41, 35, 31, 0.45)",
           textColor: "transparent",
         };
       default:
@@ -126,7 +128,7 @@ const CustomCursor = () => {
           width: 30,
           height: 30,
           backgroundColor: "transparent",
-          borderColor: "rgba(245, 158, 11, 0.5)",
+          borderColor: "rgba(79, 93, 64, 0.55)",
           textColor: "transparent",
         };
     }

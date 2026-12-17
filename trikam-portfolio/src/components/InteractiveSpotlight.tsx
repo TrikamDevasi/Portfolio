@@ -1,38 +1,45 @@
-import { useEffect, useState } from "react";
+"use client";
+
+import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 
 const InteractiveSpotlight = () => {
   const shouldReduceMotion = useReducedMotion();
-  const [pos, setPos] = useState({ x: -1000, y: -1000 });
-  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
+    if (shouldReduceMotion || !ref.current) return;
+    const el = ref.current;
+    let rafId = 0;
 
     const handleMove = (e: PointerEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      if (!visible) setVisible(true);
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        el.style.opacity = "1";
+        el.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(168, 185, 160, 0.16), transparent 65%)`;
+      });
     };
-    const handleLeave = () => setVisible(false);
+    const handleLeave = () => {
+      el.style.opacity = "0";
+    };
 
     window.addEventListener("pointermove", handleMove, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", handleMove);
       document.removeEventListener("mouseleave", handleLeave);
     };
-  }, [shouldReduceMotion, visible]);
+  }, [shouldReduceMotion]);
 
   if (shouldReduceMotion) return null;
 
   return (
     <div
+      ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
-      style={{
-        opacity: visible ? 1 : 0,
-        background: `radial-gradient(650px circle at ${pos.x}px ${pos.y}px, rgba(245, 158, 11, 0.075), transparent 65%)`,
-      }}
+      className="pointer-events-none fixed inset-0 z-30 opacity-0 transition-opacity duration-300"
     />
   );
 };

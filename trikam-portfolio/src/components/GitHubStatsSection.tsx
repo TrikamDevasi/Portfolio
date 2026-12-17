@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { Github, ExternalLink, Star, GitFork } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";

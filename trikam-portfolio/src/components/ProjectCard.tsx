@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, MouseEvent } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { Github, ExternalLink, Trophy, Construction, Youtube, MessageSquare, Figma, CheckCircle, ArrowUpRight } from "lucide-react";

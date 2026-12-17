@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, type Variants } from "framer-motion";
 import { useState } from "react";
 import { ExternalLink, ImageOff, Loader2, Award, Trophy, BookOpen, Layers, ChevronLeft, ChevronRight } from "lucide-react";

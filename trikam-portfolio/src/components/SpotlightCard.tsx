@@ -1,3 +1,5 @@
+"use client";
+
 import { ReactNode, useRef, useState, MouseEvent } from "react";
 
 interface SpotlightCardProps {
@@ -33,7 +35,7 @@ const SpotlightCard = ({ children, className = "" }: SpotlightCardProps) => {
         className="pointer-events-none absolute -inset-px rounded-xl transition-opacity duration-300 z-0"
         style={{
           opacity: coords.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${coords.x}px ${coords.y}px, rgba(245, 158, 11, 0.14), transparent 65%)`,
+          background: `radial-gradient(360px circle at ${coords.x}px ${coords.y}px, rgba(168, 185, 160, 0.24), transparent 65%)`,
         }}
       />
       <div className="relative z-10 h-full flex flex-col justify-between">{children}</div>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState, ReactNode, MouseEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -5,9 +7,17 @@ interface MagneticButtonProps {
   children: ReactNode;
   className?: string;
   maxDistance?: number;
+  distance?: number;
+  maxOffset?: number;
 }
 
-const MagneticButton = ({ children, className = "", maxDistance = 6 }: MagneticButtonProps) => {
+const MagneticButton = ({
+  children,
+  className = "",
+  maxDistance = 6,
+  maxOffset,
+}: MagneticButtonProps) => {
+  const effectiveMax = maxOffset ?? maxDistance;
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -31,8 +41,8 @@ const MagneticButton = ({ children, className = "", maxDistance = 6 }: MagneticB
 
     if (distance < maxRadius) {
       const power = (maxRadius - distance) / maxRadius;
-      const x = (deltaX / maxRadius) * maxDistance * power;
-      const y = (deltaY / maxRadius) * maxDistance * power;
+      const x = (deltaX / maxRadius) * effectiveMax * power;
+      const y = (deltaY / maxRadius) * effectiveMax * power;
       setPosition({ x, y });
     } else {
       setPosition({ x: 0, y: 0 });

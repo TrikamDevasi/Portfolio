@@ -1,3 +1,5 @@
+"use client";
+
 import { GraduationCap, Code2, Trophy, Terminal, MapPin, Briefcase } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 
@@ -59,7 +61,7 @@ const AboutSection = () => {
                 <MapPin size={13} className="text-primary shrink-0" />
                 Ahmedabad, India
               </span>
-              <span className="text-border">/</span>
+              <span className="text-subtle-foreground" aria-hidden="true">/</span>
               <span className="flex items-center gap-1.5">
                 <Briefcase size={13} className="text-primary shrink-0" />
                 Open to Software Engineering Internships

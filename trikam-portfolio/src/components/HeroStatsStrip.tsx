@@ -1,3 +1,5 @@
+"use client";
+
 import { Trophy, Code2, Layers, GitBranch } from "lucide-react";
 import AnimatedCounter from "./AnimatedCounter";
 

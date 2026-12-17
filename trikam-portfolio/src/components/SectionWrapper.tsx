@@ -1,3 +1,5 @@
+"use client";
+
 import { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { EASING, DURATION } from "@/lib/motion";

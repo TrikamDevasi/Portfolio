@@ -3,7 +3,11 @@ import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: [
+    "./src/app/**/*.{ts,tsx}",
+    "./src/pages/**/*.{ts,tsx}",
+    "./src/components/**/*.{ts,tsx}",
+  ],
   prefix: "",
   theme: {
     container: {
@@ -15,12 +19,12 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        tight: ["Inter Tight", "Inter", "system-ui", "sans-serif"],
-        serif: ["Instrument Serif", "Georgia", "serif"],
-        mono: ["JetBrains Mono", "monospace"],
-        display: ["Inter Tight", "Inter", "system-ui", "sans-serif"],
-        script: ["Sacramento", "cursive"],
+        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        tight: ["var(--font-inter-tight)", "Inter Tight", "Inter", "system-ui", "sans-serif"],
+        serif: ["var(--font-instrument-serif)", "Instrument Serif", "Georgia", "serif"],
+        mono: ["var(--font-jetbrains-mono)", "JetBrains Mono", "monospace"],
+        display: ["var(--font-inter-tight)", "Inter Tight", "Inter", "system-ui", "sans-serif"],
+        script: ["var(--font-sacramento)", "Sacramento", "cursive"],
       },
       boxShadow: {
         hard: "var(--shadow-hard)",

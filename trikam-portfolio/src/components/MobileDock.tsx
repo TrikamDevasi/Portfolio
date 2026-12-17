@@ -1,4 +1,7 @@
-import { Link, useLocation } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, Cpu, Terminal, Wrench, Mail } from "lucide-react";
 import { playClickSound } from "@/lib/audio";
 
@@ -11,7 +14,7 @@ const DOCK_ITEMS = [
 ];
 
 const MobileDock = () => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   return (
     <nav
@@ -21,11 +24,11 @@ const MobileDock = () => {
       <div className="grid grid-cols-5 gap-1 p-1.5 rounded-full bg-surface/95 backdrop-blur-xl border border-border shadow-hard-sm">
         {DOCK_ITEMS.map((item) => {
           const Icon = item.icon;
-          const isActive = location.pathname === item.to;
+          const isActive = pathname === item.to;
           return (
             <Link
               key={item.to}
-              to={item.to}
+              href={item.to}
               onClick={() => playClickSound(950, 0.03)}
               className={`flex flex-col items-center justify-center py-1.5 rounded-full transition-colors ${
                 isActive

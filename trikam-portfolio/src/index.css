@@ -5,58 +5,58 @@
 @layer base {
   :root,
   .dark {
-    color-scheme: dark;
+    color-scheme: light;
 
-    /* ── Precision Near-Black & Warm Editorial Accent (Groww + Editorial) ── */
-    --background:           200 20% 3%;     /* #060809 Groww near-black */
-    --surface:              200 13% 8%;     /* #121517 */
-    --surface-hover:        200 12% 11%;    /* #191D20 */
-    --surface-elevated:     200 11% 13%;    /* #1E2224 Groww surface */
-    --surface-high:         200 11% 15%;
-    --border:               0 0% 18%;       /* #2E2E2E Groww hairline */
-    --border-hover:         0 0% 28%;       /* #474747 */
-    --foreground:           204 24% 96%;    /* #F2F5F7 Groww crisp off-white */
-    --muted-foreground:     195 4% 61%;     /* #989EA0 Groww secondary */
-    --subtle-foreground:    197 4% 44%;     /* #6B7073 */
-    --disabled-foreground:  197 4% 28%;     /* #44494B */
-    --primary:              38 92% 50%;     /* #F59E0B warm amber */
-    --primary-foreground:   200 20% 3%;     /* #060809 */
-    --primary-hover:        39 89% 65%;     /* #F5BC56 Groww gold */
-    --accent-soft:          rgba(245, 158, 11, 0.12);
-    --accent-border:        rgba(245, 158, 11, 0.32);
+    /* ── Espresso × Celadon × Sand (Swiss Editorial) ── */
+    --background:           38 36% 92%;     /* #F2ECE1 Warm Editorial Paper */
+    --surface:              38 39% 85%;     /* #E8DDCA Sand */
+    --surface-hover:        37 32% 81%;     /* #DDD1BD Warm Sand Hover */
+    --surface-elevated:     38 42% 96%;     /* #F8F4EC Crisp Warm Ivory */
+    --surface-high:         37 26% 77%;     /* #D2C5B0 */
+    --border:               37 23% 73%;     /* #C9BDAA Pale Beige Hairline */
+    --border-hover:         24 14% 45%;     /* #837267 */
+    --foreground:           24 14% 14%;     /* #29231F Espresso */
+    --muted-foreground:     24 12% 31%;     /* #594F48 Warm Espresso-Gray (WCAG AA+) */
+    --subtle-foreground:    24 10% 37%;     /* #685D56 WCAG AA safe subtle */
+    --disabled-foreground:  24 10% 52%;
+    --primary:              88 18% 32%;     /* #4F5D40 Deep Editorial Olive */
+    --primary-foreground:   38 42% 96%;     /* #F8F4EC */
+    --primary-hover:        101 16% 68%;    /* #A8B9A0 Celadon */
+    --accent-soft:          rgba(168, 185, 160, 0.32);
+    --accent-border:        rgba(79, 93, 64, 0.35);
 
     --card:                 var(--surface);
     --card-foreground:      var(--foreground);
-    --popover:              var(--surface);
+    --popover:              var(--surface-elevated);
     --popover-foreground:   var(--foreground);
     --secondary:            var(--surface-elevated);
     --secondary-foreground: var(--foreground);
-    --muted:                var(--surface-elevated);
-    --accent:               var(--surface-elevated);
-    --accent-foreground:    var(--foreground);
-    --destructive:          0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --muted:                var(--surface);
+    --accent:               101 16% 68%;    /* #A8B9A0 Celadon */
+    --accent-foreground:    24 14% 14%;     /* #29231F Espresso */
+    --destructive:          0 72% 45%;
+    --destructive-foreground: 38 42% 96%;
     --input:                var(--border);
-    --ring:                 38 92% 50%;
+    --ring:                 88 18% 32%;
     --radius:               0.5rem;
 
-    /* ── Notebook Index & Neo-Brutalist Tokens ──────────────── */
-    --menu-bg-top:          #181716;
-    --menu-bg-bottom:       #111111;
-    --menu-paper:           #181716;
-    --menu-paper-2:         #201e1c;
-    --menu-paper-3:         #282523;
-    --menu-ink:             #f6f3ee;
-    --menu-ink-2:           #d8d2ce;
-    --menu-muted:           #8f8a87;
-    --menu-hairline:        #322f2c;
-    --menu-scrim:           rgba(13, 13, 13, 0.72);
+    /* ── Notebook Index & Swiss Editorial Tokens ────────────── */
+    --menu-bg-top:          #F2ECE1;
+    --menu-bg-bottom:       #E8DDCA;
+    --menu-paper:           #F8F4EC;
+    --menu-paper-2:         #E8DDCA;
+    --menu-paper-3:         #DDD1BD;
+    --menu-ink:             #29231F;
+    --menu-ink-2:           #4A403A;
+    --menu-muted:           #594F48;
+    --menu-hairline:        #C9BDAA;
+    --menu-scrim:           rgba(41, 35, 31, 0.45);
     --menu-sheet:           var(--menu-paper);
     --menu-sheet-2:         var(--menu-paper-2);
-    --menu-rule:            rgba(246, 243, 238, 0.06);
-    --menu-margin-line:     rgba(245, 158, 11, 0.24);
-    --shadow-hard:          5px 5px 0 #f6f3ee;
-    --shadow-hard-sm:       3px 3px 0 #f6f3ee;
+    --menu-rule:            rgba(41, 35, 31, 0.06);
+    --menu-margin-line:     rgba(120, 131, 107, 0.32);
+    --shadow-hard:          5px 5px 0 #29231F;
+    --shadow-hard-sm:       3px 3px 0 #29231F;
     --ease-sheet:           cubic-bezier(0.16, 1, 0.3, 1);
     --ease-flip:            cubic-bezier(0.65, 0, 0.35, 1);
   }
@@ -76,6 +76,7 @@ html.theme-transitioning *::after {
     @apply border-border;
   }
 
+  html,
   body {
     @apply antialiased;
     background-color: hsl(var(--background));
@@ -85,6 +86,7 @@ html.theme-transitioning *::after {
     line-height: 1.6;
     letter-spacing: -0.01em;
     overflow-x: hidden;
+    max-width: 100%;
   }
 
   h1, h2, h3, h4 {
@@ -150,16 +152,12 @@ html.theme-transitioning *::after {
 .cinema-grain::before {
   content: "";
   position: fixed;
-  top: -100%;
-  left: -100%;
-  width: 300%;
-  height: 300%;
+  inset: 0;
   pointer-events: none;
   z-index: 40;
-  opacity: 0.032;
-  will-change: transform;
-  animation: 8s steps(10, end) infinite grain;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(41, 35, 31, 0.35) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
 }
 
 /* ── Notebook Index Menu (Inspiration) ──────────────────────── */
@@ -656,46 +654,37 @@ html.theme-transitioning *::after {
 
 @keyframes charBlurIn {
   0% {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(10px);
+    opacity: 1;
+    transform: translate3d(0, 6px, 0);
   }
   100% {
     opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .char-blur-in {
-  animation: charBlurIn 0.7s var(--ease-sheet) both;
+  animation: charBlurIn 0.45s var(--ease-sheet) both;
+  will-change: transform;
 }
 
 /* ── Groww Reference Techniques ─────────────────────────────── */
 @keyframes wordBlurFocus {
   0% {
-    text-shadow: 0 0 28px hsl(var(--foreground));
-    color: transparent;
     opacity: 0;
-    transform: translateY(8px);
-  }
-  20% {
-    text-shadow: 0 0 14px hsl(var(--foreground));
-    color: transparent;
-    opacity: 0.7;
+    transform: translate3d(0, 8px, 0);
   }
   100% {
-    text-shadow: 0 0 0 hsl(var(--foreground));
-    color: hsl(var(--foreground));
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .groww-word {
   display: inline-block;
-  animation: wordBlurFocus 1.15s var(--ease-sheet) both;
-  animation-delay: calc(var(--word-index, 0) * 0.14s);
+  animation: wordBlurFocus 0.75s var(--ease-sheet) both;
+  animation-delay: calc(var(--word-index, 0) * 0.1s);
+  will-change: transform, opacity;
 }
 
 /* Diagonal Arrow Reveal (Groww stocksSection_arrowIcon) */

@@ -1,4 +1,7 @@
+"use client";
+
 import { useState, useEffect, useMemo } from "react";
+import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   FileText,
@@ -9,12 +12,14 @@ import {
   Briefcase,
   Compass,
 } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
-import ResumeModal from "./ResumeModal";
-import NotebookMenu from "./NotebookMenu";
 import { playClickSound, toggleAudioMute, getAudioMuted } from "@/lib/audio";
 import { toast } from "sonner";
+
+const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
+const NotebookMenu = dynamic(() => import("./NotebookMenu"), { ssr: false });
 
 const navLinks = [
   { label: "Home", href: "/", num: "00" },
@@ -52,8 +57,8 @@ const Navbar = () => {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(getAudioMuted());
   const shouldReduceMotion = useReducedMotion();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname() || "/";
+  const router = useRouter();
 
   const shortcutLabel = useMemo(() => {
     if (typeof navigator === "undefined") return "Ctrl K";
@@ -78,7 +83,7 @@ const Navbar = () => {
   }, []);
 
   const navigateToPage = (_id: string, href: string) => {
-    navigate(href);
+    router.push(href);
   };
 
   const handleOpenCommandPalette = () => {
@@ -100,8 +105,8 @@ const Navbar = () => {
     if (!nowMuted) playClickSound(1200, 0.04);
   };
 
-  const isRecruiter = location.pathname === "/recruiter";
-  const currentChapter = ROUTE_TITLES[location.pathname] || "TRIKAM.DEV";
+  const isRecruiter = pathname === "/recruiter";
+  const currentChapter = ROUTE_TITLES[pathname] || "TRIKAM.DEV";
 
   return (
     <>
@@ -120,7 +125,7 @@ const Navbar = () => {
           {/* Left: Brand + Live Chapter HUD (2xl+) */}
           <div className="flex items-center gap-2.5 shrink-0">
             <Link
-              to="/"
+              href="/"
               aria-label="Trikam Devasi Home"
               onClick={() => playClickSound(1000, 0.03)}
               className="flex items-center gap-2 transition-transform duration-200 active:scale-95 shrink-0"
@@ -143,18 +148,18 @@ const Navbar = () => {
           >
             {navLinks.map((link) => {
               const isActive =
-                location.pathname === link.href ||
-                (link.href === "/about" && location.pathname === "/skills") ||
-                (link.href === "/certifications" && location.pathname === "/figma");
+                pathname === link.href ||
+                (link.href === "/about" && pathname === "/skills") ||
+                (link.href === "/certifications" && pathname === "/figma");
 
               return (
                 <Link
                   key={link.href}
-                  to={link.href}
+                  href={link.href}
                   onClick={() => playClickSound(950, 0.03)}
                   className={`relative px-2.5 2xl:px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.06em] whitespace-nowrap transition-colors z-10 ${
                     isActive
-                      ? "text-primary-foreground font-bold"
+                      ? "bg-primary text-primary-foreground font-bold"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -193,7 +198,7 @@ const Navbar = () => {
 
             {/* Explorer <-> Recruiter Mode Switch */}
             <Link
-              to={isRecruiter ? "/" : "/recruiter"}
+              href={isRecruiter ? "/" : "/recruiter"}
               onClick={() => playClickSound(1000, 0.03)}
               className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full border font-mono text-[10px] uppercase tracking-wider whitespace-nowrap transition-all ${
                 isRecruiter
@@ -289,19 +294,23 @@ const Navbar = () => {
         </div>
       </header>
 
-      <NotebookMenu
-        isOpen={notebookOpen}
-        onClose={() => setNotebookOpen(false)}
-        activeSection={location.pathname}
-        onNavigate={navigateToPage}
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenTerminal={handleOpenTerminal}
-      />
+      {notebookOpen && (
+        <NotebookMenu
+          isOpen={notebookOpen}
+          onClose={() => setNotebookOpen(false)}
+          activeSection={pathname}
+          onNavigate={navigateToPage}
+          onOpenResume={() => setIsResumeOpen(true)}
+          onOpenTerminal={handleOpenTerminal}
+        />
+      )}
 
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      {isResumeOpen && (
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+        />
+      )}
     </>
   );
 };

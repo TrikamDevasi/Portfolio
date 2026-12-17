@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, useReducedMotion } from "framer-motion";
 
 const ROW_ONE = [
@@ -64,12 +66,12 @@ const KineticMarquee = () => {
                 className={`text-xs sm:text-sm tracking-[0.14em] transition-colors duration-200 hover:text-foreground ${
                   item.serif
                     ? "font-serif italic text-muted-foreground text-base sm:text-lg tracking-normal"
-                    : "font-mono text-muted-foreground/80 uppercase"
+                    : "font-mono text-muted-foreground uppercase"
                 }`}
               >
                 {item.text}
               </span>
-              <span className="text-border font-mono text-xs" aria-hidden="true">
+              <span className="text-subtle-foreground font-mono text-xs" aria-hidden="true">
                 /
               </span>
             </div>

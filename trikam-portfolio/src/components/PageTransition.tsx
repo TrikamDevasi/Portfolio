@@ -1,3 +1,5 @@
+"use client";
+
 import { ReactNode, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -13,44 +15,24 @@ const PageTransition = ({ children, topPadding = true }: PageTransitionProps) =>
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, []);
 
+  // Home page renders immediately at opacity: 1 for instant FCP & LCP
+  if (!topPadding || shouldReduceMotion) {
+    return (
+      <div className={topPadding ? "pt-14 sm:pt-16 min-h-[calc(100vh-140px)]" : "min-h-[calc(100vh-140px)]"}>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <motion.div
-      initial={
-        shouldReduceMotion
-          ? { opacity: 0 }
-          : {
-              opacity: 0.4,
-              y: 28,
-              clipPath: "ellipse(92% 90% at 50% 100%)",
-            }
-      }
-      animate={
-        shouldReduceMotion
-          ? { opacity: 1 }
-          : {
-              opacity: 1,
-              y: 0,
-              clipPath: "ellipse(150% 150% at 50% 50%)",
-            }
-      }
-      exit={
-        shouldReduceMotion
-          ? { opacity: 0 }
-          : {
-              opacity: 0,
-              y: -18,
-              clipPath: "ellipse(90% 80% at 50% 0%)",
-            }
-      }
+      initial={{ opacity: 0.7, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: shouldReduceMotion ? 0.15 : 0.48,
+        duration: 0.32,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={
-        topPadding
-          ? "pt-14 sm:pt-16 min-h-[calc(100vh-140px)] will-change-[transform,clip-path,opacity]"
-          : "min-h-[calc(100vh-140px)] will-change-[transform,clip-path,opacity]"
-      }
+      className="pt-14 sm:pt-16 min-h-[calc(100vh-140px)]"
     >
       {children}
     </motion.div>

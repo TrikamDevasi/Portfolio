@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import {
   CommandDialog,
   CommandInput,
@@ -43,7 +45,7 @@ const CommandPalette = ({ onOpenResume, onOpenTerminal }: CommandPaletteProps) =
   const [open, setOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(getAudioMuted());
   const { theme, setTheme } = useTheme();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -78,7 +80,7 @@ const CommandPalette = ({ onOpenResume, onOpenTerminal }: CommandPaletteProps) =
   const scrollToSection = (_id: string, path: string) => {
     setOpen(false);
     playClickSound(1000, 0.03);
-    navigate(path);
+    router.push(path);
   };
 
   const copyEmail = () => {

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useRef, useEffect, KeyboardEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal as TerminalIcon, X, Minus, Square, Send, CornerDownLeft } from "lucide-react";

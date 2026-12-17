@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { playClickSound } from "@/lib/audio";
 
@@ -38,7 +40,7 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
         <div className="flex justify-start">
           {prev ? (
             <Link
-              to={prev.path}
+              href={prev.path}
               onClick={() => playClickSound(900, 0.03)}
               className="group inline-flex items-center gap-3 text-left hover:text-primary transition-colors"
             >
@@ -55,7 +57,7 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
               </div>
             </Link>
           ) : (
-            <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground/50">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
               TRIKAM.DEV // UNIVERSE
             </span>
           )}
@@ -68,7 +70,7 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
         <div className="flex justify-end">
           {next ? (
             <Link
-              to={next.path}
+              href={next.path}
               onClick={() => playClickSound(1000, 0.03)}
               className="group inline-flex items-center gap-3 text-right hover:text-primary transition-colors"
             >
@@ -86,7 +88,7 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
             </Link>
           ) : (
             <Link
-              to="/"
+              href="/"
               onClick={() => playClickSound(1000, 0.03)}
               className="btn-secondary"
             >

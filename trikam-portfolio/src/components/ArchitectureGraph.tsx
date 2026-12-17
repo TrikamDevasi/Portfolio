@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, useReducedMotion } from "framer-motion";
 import type { XRayComponentNode } from "@/data/portfolioData";
 import { playClickSound } from "@/lib/audio";
@@ -54,12 +56,12 @@ const ArchitectureGraph = ({ nodes, selectedIndex, onSelect }: ArchitectureGraph
                 id={pathId}
                 d={pathD}
                 fill="none"
-                stroke="rgba(245, 158, 11, 0.35)"
+                stroke="rgba(79, 93, 64, 0.45)"
                 strokeWidth="1.5"
                 strokeDasharray="4 3"
               />
               {!shouldReduceMotion && (
-                <circle r="3.5" fill="#F59E0B" filter="url(#amber-glow)">
+                <circle r="3.5" fill="#4F5D40" filter="url(#amber-glow)">
                   <animateMotion
                     dur={`${1.6 + idx * 0.2}s`}
                     repeatCount="indefinite"
@@ -93,14 +95,14 @@ const ArchitectureGraph = ({ nodes, selectedIndex, onSelect }: ArchitectureGraph
                 width={boxWidth}
                 height={nodeHeight}
                 rx={10}
-                fill={isSelected ? "#F59E0B" : "#1B1918"}
-                stroke={isSelected ? "#F6F3EE" : "#363230"}
+                fill={isSelected ? "#4F5D40" : "#F8F4EC"}
+                stroke={isSelected ? "#29231F" : "#C9BDAA"}
                 strokeWidth={isSelected ? 1.8 : 1.2}
               />
               <text
                 x={startX + 14}
                 y={y + 20}
-                fill={isSelected ? "#111111" : "#F59E0B"}
+                fill={isSelected ? "#F8F4EC" : "#4F5D40"}
                 fontSize="9"
                 fontFamily="JetBrains Mono, monospace"
                 fontWeight="700"

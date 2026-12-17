@@ -1,22 +1,27 @@
-import { describe, it, expect, beforeAll } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
-import HomePage from "../pages/HomePage";
-import AboutPage from "../pages/AboutPage";
-import ProjectsPage from "../pages/ProjectsPage";
-import ApiLabPage from "../pages/ApiLabPage";
-import IncidentRoomPage from "../pages/IncidentRoomPage";
-import WorkspacePage from "../pages/WorkspacePage";
-import DecisionEnginePage from "../pages/DecisionEnginePage";
-import RecruiterPage from "../pages/RecruiterPage";
-import AdminStudioPage from "../pages/AdminStudioPage";
-import HackathonsPage from "../pages/HackathonsPage";
-import CertificationsPage from "../pages/CertificationsPage";
-import GithubPage from "../pages/GithubPage";
-import ContactPage from "../pages/ContactPage";
-import NotFound from "../pages/NotFound";
-import Navbar from "../components/Navbar";
+import { describe, it, expect, beforeAll, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import HomePage from "../views/HomePage";
+import AboutPage from "../views/AboutPage";
+import ProjectsPage from "../views/ProjectsPage";
+import ApiLabPage from "../views/ApiLabPage";
+import IncidentRoomPage from "../views/IncidentRoomPage";
+import WorkspacePage from "../views/WorkspacePage";
+import DecisionEnginePage from "../views/DecisionEnginePage";
+import RecruiterPage from "../views/RecruiterPage";
+import AdminStudioPage from "../views/AdminStudioPage";
+import HackathonsPage from "../views/HackathonsPage";
+import CertificationsPage from "../views/CertificationsPage";
+import GithubPage from "../views/GithubPage";
+import ContactPage from "../views/ContactPage";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    prefetch: vi.fn(),
+  }),
+}));
 
 beforeAll(() => {
   class MockIntersectionObserver {
@@ -29,72 +34,27 @@ beforeAll(() => {
   window.scrollTo = () => {};
 });
 
-const TestShell = () => {
-  const location = useLocation();
-  return (
-    <>
-      <Navbar />
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/skills" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/api-lab" element={<ApiLabPage />} />
-          <Route path="/incidents" element={<IncidentRoomPage />} />
-          <Route path="/workspace" element={<WorkspacePage />} />
-          <Route path="/decisions" element={<DecisionEnginePage />} />
-          <Route path="/recruiter" element={<RecruiterPage />} />
-          <Route path="/admin" element={<AdminStudioPage />} />
-          <Route path="/hackathons" element={<HackathonsPage />} />
-          <Route path="/achievements" element={<HackathonsPage />} />
-          <Route path="/certifications" element={<CertificationsPage />} />
-          <Route path="/figma" element={<CertificationsPage />} />
-          <Route path="/github" element={<GithubPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </AnimatePresence>
-    </>
-  );
-};
-
-describe("All Portfolio Routes Render Without 404", () => {
-  const routes = [
-    ["/", /TRIKAM/i],
-    ["/projects", /Selected Work/i],
-    ["/api-lab", /API Lab/i],
-    ["/incidents", /Engineering Incident Room/i],
-    ["/workspace", /My Digital Workspace/i],
-    ["/decisions", /Engineering Decision Engine/i],
-    ["/recruiter", /RECRUITER MODE/i],
-    ["/admin", /Admin Studio/i],
-    ["/about", /About/i],
-    ["/hackathons", /Competitive Engineering/i],
-    ["/certifications", /Certifications/i],
-    ["/github", /GitHub/i],
-    ["/contact", /Let's Build Something/i],
+describe("All Next.js View Components Render Cleanly", () => {
+  const views = [
+    ["HomePage", <HomePage key="home" />, /TRIKAM/i],
+    ["ProjectsPage", <ProjectsPage key="projects" />, /Selected Work/i],
+    ["ApiLabPage", <ApiLabPage key="api" />, /API Lab/i],
+    ["IncidentRoomPage", <IncidentRoomPage key="inc" />, /Engineering Incident Room/i],
+    ["WorkspacePage", <WorkspacePage key="ws" />, /My Digital Workspace/i],
+    ["DecisionEnginePage", <DecisionEnginePage key="dec" />, /Engineering Decision Engine/i],
+    ["RecruiterPage", <RecruiterPage key="rec" />, /RECRUITER MODE/i],
+    ["AdminStudioPage", <AdminStudioPage key="adm" />, /Admin Studio/i],
+    ["AboutPage", <AboutPage key="abt" />, /About/i],
+    ["HackathonsPage", <HackathonsPage key="hack" />, /Competitive Engineering/i],
+    ["CertificationsPage", <CertificationsPage key="cert" />, /Certifications/i],
+    ["GithubPage", <GithubPage key="gh" />, /GitHub/i],
+    ["ContactPage", <ContactPage key="ct" />, /Let's Build Something/i],
   ] as const;
 
-  routes.forEach(([path, headingRegex]) => {
-    it(`renders ${path} cleanly`, () => {
-      render(
-        <MemoryRouter initialEntries={[path]}>
-          <TestShell />
-        </MemoryRouter>
-      );
-      expect(screen.queryByText("Oops! Page not found")).toBeNull();
+  views.forEach(([name, element, headingRegex]) => {
+    it(`renders ${name} without errors`, () => {
+      render(element);
       expect(screen.getAllByText(headingRegex).length).toBeGreaterThan(0);
     });
-  });
-
-  it("navigates via Navbar links without 404", () => {
-    render(
-      <MemoryRouter initialEntries={["/"]}>
-        <TestShell />
-      </MemoryRouter>
-    );
-    fireEvent.click(screen.getByRole("link", { name: "Incidents" }));
-    expect(screen.queryByText("Oops! Page not found")).toBeNull();
   });
 });

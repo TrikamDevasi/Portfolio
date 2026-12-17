@@ -1,3 +1,5 @@
+"use client";
+
 // Profile photo component — update by changing /trikam-devasi-profile.jpg in public/
 
 import { useState } from "react";

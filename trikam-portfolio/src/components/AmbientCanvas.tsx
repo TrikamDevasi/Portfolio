@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 
@@ -26,7 +28,7 @@ const AmbientCanvas = () => {
     let height = (canvas.height = window.innerHeight);
 
     const mouse = { x: -9999, y: -9999 };
-    const count = Math.min(48, Math.max(20, Math.floor((width * height) / 36000)));
+    const count = Math.min(28, Math.max(14, Math.floor((width * height) / 55000)));
 
     const particles: Particle[] = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
@@ -88,8 +90,8 @@ const AmbientCanvas = () => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.amber
-          ? "rgba(245, 158, 11, 0.45)"
-          : "rgba(246, 243, 238, 0.22)";
+          ? "rgba(79, 93, 64, 0.42)"
+          : "rgba(41, 35, 31, 0.22)";
         ctx.fill();
 
         // Connect nearby nodes
@@ -103,8 +105,8 @@ const AmbientCanvas = () => {
             ctx.lineTo(q.x, q.y);
             ctx.strokeStyle =
               p.amber || q.amber
-                ? `rgba(245, 158, 11, ${alpha})`
-                : `rgba(246, 243, 238, ${alpha * 0.7})`;
+                ? `rgba(79, 93, 64, ${alpha})`
+                : `rgba(41, 35, 31, ${alpha * 0.7})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }

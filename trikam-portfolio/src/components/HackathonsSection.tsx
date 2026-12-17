@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Trophy, Github, ExternalLink, Maximize2 } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";

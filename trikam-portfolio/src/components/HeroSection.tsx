@@ -1,6 +1,9 @@
+"use client";
+
 import { useState, useRef, MouseEvent } from "react";
+import dynamic from "next/dynamic";
 import { ArrowUpRight, FileText, Terminal, Layers, Cpu, Zap } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import {
   motion,
   useReducedMotion,
@@ -11,11 +14,12 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import { EASING, DURATION } from "@/lib/motion";
-import ResumeModal from "./ResumeModal";
 import MagneticButton from "./MagneticButton";
 import HeroStatsStrip from "./HeroStatsStrip";
 import ScrambleText from "./ScrambleText";
 import { playClickSound } from "@/lib/audio";
+
+const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
 
 const FOCUS_MODES = [
   {
@@ -48,6 +52,7 @@ const HeroSection = () => {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [activeFocus, setActiveFocus] = useState<string>("ai");
   const [altPortrait, setAltPortrait] = useState(false);
+  const [portraitInteracted, setPortraitInteracted] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
 
@@ -113,30 +118,20 @@ const HeroSection = () => {
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
                 <ScrambleText text="TRIKAM.DEV // ENGINEERING UNIVERSE" />
               </div>
-              <span className="text-border font-mono text-xs hidden sm:inline">/</span>
+              <span className="text-subtle-foreground font-mono text-xs hidden sm:inline" aria-hidden="true">/</span>
               <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground hidden sm:inline">
                 FULL-STACK DEVELOPER | SOFTWARE ENGINEERING ENTHUSIAST
               </span>
             </motion.div>
 
-            {/* Oversized Editorial Typography */}
+            {/* Oversized Editorial Typography — rendered immediately for instant LCP */}
             <div className="overflow-hidden pb-3 mb-1 w-full">
-              <motion.div
-                initial={shouldReduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0 }}
-                animate={shouldReduceMotion ? { opacity: 1 } : { y: "0%", opacity: 1 }}
-                transition={{
-                  duration: shouldReduceMotion ? DURATION.fast : DURATION.cinematic,
-                  ease: EASING.easeOut,
-                  delay: shouldReduceMotion ? 0 : 0.1,
-                }}
-              >
-                <h1 className="char-blur-in text-[3.2rem] sm:text-[4.8rem] lg:text-[5.8rem] xl:text-[6.8rem] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
-                  TRIKAM
-                  <span className="block font-serif italic font-normal normal-case tracking-[-0.02em] text-primary sm:pl-10 lg:pl-14 mt-1">
-                    Devasi.
-                  </span>
-                </h1>
-              </motion.div>
+              <h1 className="char-blur-in text-[3.2rem] sm:text-[4.8rem] lg:text-[5.8rem] xl:text-[6.8rem] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
+                TRIKAM
+                <span className="block font-serif italic font-normal normal-case tracking-[-0.02em] text-primary sm:pl-10 lg:pl-14 mt-1">
+                  Devasi.
+                </span>
+              </h1>
             </div>
 
             {/* Main Statement (Groww Staggered Word Blur-Focus) & Supporting Copy */}
@@ -218,7 +213,7 @@ const HeroSection = () => {
             >
               <MagneticButton distance={0.2} maxOffset={6}>
                 <Link
-                  to="/projects"
+                  href="/projects"
                   onClick={() => playClickSound(1000, 0.03)}
                   className="btn-primary group"
                 >
@@ -232,7 +227,7 @@ const HeroSection = () => {
 
               <MagneticButton distance={0.2} maxOffset={6}>
                 <Link
-                  to="/workspace"
+                  href="/workspace"
                   onClick={() => playClickSound(1000, 0.03)}
                   className="btn-secondary group"
                 >
@@ -243,7 +238,7 @@ const HeroSection = () => {
 
               <MagneticButton distance={0.2} maxOffset={6}>
                 <Link
-                  to="/contact"
+                  href="/contact"
                   onClick={() => playClickSound(1000, 0.03)}
                   className="btn-secondary group"
                 >
@@ -288,7 +283,7 @@ const HeroSection = () => {
               >
                 GitHub ↗
               </a>
-              <span className="text-border" aria-hidden="true">/</span>
+              <span className="text-subtle-foreground" aria-hidden="true">/</span>
               <a
                 href="https://leetcode.com/u/TrikamDevasi/"
                 target="_blank"
@@ -298,7 +293,7 @@ const HeroSection = () => {
               >
                 LeetCode ↗
               </a>
-              <span className="text-border" aria-hidden="true">/</span>
+              <span className="text-subtle-foreground" aria-hidden="true">/</span>
               <a
                 href="https://www.linkedin.com/in/trikam-devasi/"
                 target="_blank"
@@ -308,7 +303,7 @@ const HeroSection = () => {
               >
                 LinkedIn ↗
               </a>
-              <span className="text-border" aria-hidden="true">/</span>
+              <span className="text-subtle-foreground" aria-hidden="true">/</span>
               <a
                 href="https://x.com/TrikamDevasi16"
                 target="_blank"
@@ -324,13 +319,6 @@ const HeroSection = () => {
           {/* ── Right Column: Interactive 3D Tilt Portrait ── */}
           <motion.div
             style={shouldReduceMotion ? {} : { y: imageParallaxY }}
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-            transition={{
-              duration: shouldReduceMotion ? DURATION.fast : DURATION.slow,
-              ease: EASING.easeOut,
-              delay: shouldReduceMotion ? 0 : 0.2,
-            }}
             className="flex flex-col items-center md:items-end justify-center md:col-span-5"
           >
             <motion.div
@@ -340,8 +328,10 @@ const HeroSection = () => {
               aria-label="Toggle studio portrait"
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
+              onMouseEnter={() => setPortraitInteracted(true)}
               onClick={() => {
                 playClickSound(1100, 0.035);
+                setPortraitInteracted(true);
                 setAltPortrait((prev) => !prev);
               }}
               onKeyDown={(e) => {
@@ -383,30 +373,32 @@ const HeroSection = () => {
                       "https://github.com/TrikamDevasi.png?size=400";
                   }}
                 />
-                <img
-                  src="/profile-hover.png"
-                  alt="Trikam Devasi Alternate"
-                  width={400}
-                  height={440}
-                  loading="lazy"
-                  decoding="async"
-                  className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 ease-out ${
-                    altPortrait ? "opacity-100 scale-105" : "opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-105"
-                  }`}
-                />
+                {(portraitInteracted || altPortrait) && (
+                  <img
+                    src="/profile-hover.jpg"
+                    alt="Trikam Devasi Alternate"
+                    width={400}
+                    height={440}
+                    loading="lazy"
+                    decoding="async"
+                    className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 ease-out ${
+                      altPortrait ? "opacity-100 scale-105" : "opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-105"
+                    }`}
+                  />
+                )}
 
                 {/* Top Interactive HUD Pill */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border font-mono text-[10px] uppercase tracking-widest text-foreground">
+                  <span className="px-2.5 py-1 rounded-full bg-surface-elevated border border-border font-mono text-[10px] uppercase tracking-widest text-foreground shadow-sm">
                     {altPortrait ? "MODE // STUDIO" : "MODE // LIVE"}
                   </span>
-                  <span className="px-2 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border font-mono text-[9px] uppercase tracking-wider text-primary">
+                  <span className="px-2 py-1 rounded-full bg-surface-elevated border border-border font-mono text-[9px] uppercase tracking-wider text-primary shadow-sm">
                     Click to Flip
                   </span>
                 </div>
 
                 {/* Bottom Signature Bar */}
-                <div className="absolute bottom-0 left-0 right-0 px-4 py-2.5 bg-surface/90 backdrop-blur-sm border-t border-border flex items-center justify-between">
+                <div className="absolute bottom-0 left-0 right-0 px-4 py-2.5 bg-surface-elevated border-t border-border flex items-center justify-between">
                   <span className="font-script text-xl text-foreground leading-none">
                     Trikam Devasi
                   </span>
@@ -443,19 +435,19 @@ const HeroSection = () => {
             <div className="groww-ticker-track font-mono text-xs text-muted-foreground">
               {[0, 1].map((dup) => (
                 <div key={dup} className="inline-flex items-center">
-                  <Link to="/projects" className="groww-ticker-link hover:text-foreground px-4">
+                  <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
                     SkillSense AI · Next.js + Redis Queue + OpenAI
                   </Link>
                   <span className="text-primary">·</span>
-                  <Link to="/projects" className="groww-ticker-link hover:text-foreground px-4">
+                  <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
                     Game Hub · Socket.io Multiplayer Rooms
                   </Link>
                   <span className="text-primary">·</span>
-                  <Link to="/hackathons" className="groww-ticker-link hover:text-foreground px-4">
+                  <Link href="/hackathons" className="groww-ticker-link hover:text-foreground px-4">
                     SU Hackathon 2026 · 3rd Place Overall (50+ Teams)
                   </Link>
                   <span className="text-primary">·</span>
-                  <Link to="/api-lab" className="groww-ticker-link hover:text-foreground px-4">
+                  <Link href="/api-lab" className="groww-ticker-link hover:text-foreground px-4">
                     Interactive API Lab · Live Vercel Endpoints
                   </Link>
                   <span className="text-primary">·</span>
@@ -475,7 +467,9 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+      {isResumeOpen && (
+        <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+      )}
     </section>
   );
 };

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import SectionWrapper from "./SectionWrapper";
 import { Code2, Server, Database, Cpu, ArrowUpRight, Sparkles } from "lucide-react";
@@ -89,7 +91,7 @@ const SkillsSection = () => {
                 <span className="font-mono text-xs font-bold text-primary uppercase tracking-wider">
                   {selectedSkill}
                 </span>
-                <span className="text-border">·</span>
+                <span className="text-subtle-foreground" aria-hidden="true">·</span>
                 <span className="font-mono text-xs text-foreground font-semibold">
                   {usage.project}
                 </span>

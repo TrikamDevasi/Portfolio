@@ -1,3 +1,5 @@
+"use client";
+
 import { Figma, ExternalLink } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 

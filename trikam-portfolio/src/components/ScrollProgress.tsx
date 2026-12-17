@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
 
 const ScrollProgress = () => {

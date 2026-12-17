@@ -1,5 +1,7 @@
+"use client";
+
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Award, Code2, Layers, BookCheck, ExternalLink, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
@@ -198,7 +200,7 @@ const AchievementsSection = () => {
                     <ExternalLink size={13} />
                   </a>
                 ) : (
-                  <Link to={active.link} className="btn-primary w-full justify-center">
+                  <Link href={active.link} className="btn-primary w-full justify-center">
                     <span>{active.linkLabel}</span>
                     <ExternalLink size={13} />
                   </Link>
