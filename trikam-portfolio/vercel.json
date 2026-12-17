@@ -1,5 +1,6 @@
 {
   "framework": "nextjs",
+  "outputDirectory": ".next",
   "headers": [
     {
       "source": "/googlee37a1bf38740dd26.html",
