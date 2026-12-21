@@ -138,27 +138,27 @@ const InteractiveTerminal = ({ isOpen, onClose, onOpenResume }: InteractiveTermi
       case "projects":
         resultNode = (
           <div className="space-y-2 text-xs font-mono">
-            <p className="text-primary font-bold">Production Applications:</p>
+            <p className="text-primary font-bold">Verified Applications:</p>
             <ul className="space-y-1.5 text-muted-foreground">
               <li>
-                <span className="text-foreground font-semibold">1. SkillSense AI</span> (Next.js, Node, Redis, LLM) — 3rd Place SU Hackathon Winner
+                <span className="text-foreground font-semibold">1. PriceIQ</span> (React, TypeScript, Express, Redis, FastAPI/PyTorch)
                 <br />
-                <a href="https://skillsense-ai-seven.vercel.app/" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-4">↳ Live Demo: skillsense-ai-seven.vercel.app</a>
+                <a href="https://tic-tech-toe-ecommerce-website.vercel.app/" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-4">↳ Live: tic-tech-toe-ecommerce-website.vercel.app</a>
               </li>
               <li>
-                <span className="text-foreground font-semibold">2. Game Hub</span> (React, Node, Socket.io) — Real-time multiplayer rooms, synchronized state
+                <span className="text-foreground font-semibold">2. Ryyvora AI</span> (Next.js, Express 5, MongoDB, ioredis) — SIH 2026
                 <br />
-                <a href="https://trikamdevasi.github.io/game-portal" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-4">↳ Live Demo: trikamdevasi.github.io/game-portal</a>
+                <a href="https://ryyvora-ai.vercel.app/" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-4">↳ Live: ryyvora-ai.vercel.app</a>
               </li>
               <li>
-                <span className="text-foreground font-semibold">3. Cinephiles Watch</span> (React, TMDB API, Tailwind) — Live movie exploration portal
+                <span className="text-foreground font-semibold">3. AgentTrio</span> (TypeScript, Express, Google GenAI, Supabase)
                 <br />
-                <a href="https://cinephiles-watch-react-js.onrender.com/" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-4">↳ Live Demo: cinephiles-watch-react-js.onrender.com</a>
+                <a href="https://agenttrio.vercel.app/" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-4">↳ Live: agenttrio.vercel.app</a>
               </li>
               <li>
-                <span className="text-foreground font-semibold">4. Expense Manager</span> (Node, Express, MongoDB, JWT) — Financial dashboard
+                <span className="text-foreground font-semibold">4. Kanso Market</span> (Next.js, MongoDB, jose HttpOnly JWT)
                 <br />
-                <a href="https://expense-management-odoo.netlify.app/" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-4">↳ Live Demo: expense-management-odoo.netlify.app</a>
+                <a href="https://e-commerce-theta-one-51.vercel.app/" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-4">↳ Live: e-commerce-theta-one-51.vercel.app</a>
               </li>
             </ul>
           </div>
@@ -168,11 +168,11 @@ const InteractiveTerminal = ({ isOpen, onClose, onOpenResume }: InteractiveTermi
       case "hackathon":
         resultNode = (
           <div className="space-y-1 text-xs font-mono text-muted-foreground">
-            <p className="text-amber-400 font-bold">🏆 SU Hackathon 2026 — 3rd Place Overall (Podium Finish)</p>
-            <p>Venue: Sangam University, Bhilwara (36-Hour Intensive National Hackathon)</p>
+            <p className="text-primary font-bold">🏆 SU Hackathon 2026 — 3rd Place Overall (Podium Finish)</p>
+            <p>Venue: Sangam University, Bhilwara (36-Hour Hackathon)</p>
             <p>Team: Quantum Coders (Trikam Devasi &amp; Teammates)</p>
-            <p>Project: SkillSense AI — automated diagnostic evaluation platform featuring asynchronous Redis task queue processing.</p>
-            <p>Field: 50+ collegiate teams from premier Indian universities.</p>
+            <p>Repo: TEAM_QUANTUM_CODERS-SU- (evolved into Ryyvora AI).</p>
+            <p>Field: 50+ collegiate teams.</p>
           </div>
         );
         break;

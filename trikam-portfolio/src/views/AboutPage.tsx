@@ -1,5 +1,3 @@
-"use client";
-
 import AboutSection from "@/components/AboutSection";
 import SkillsSection from "@/components/SkillsSection";
 import PageTransition from "@/components/PageTransition";

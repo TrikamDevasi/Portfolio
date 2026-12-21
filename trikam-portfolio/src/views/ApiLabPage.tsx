@@ -35,7 +35,7 @@ const ENDPOINTS: EndpointDef[] = [
     mode: "SANDBOX",
     description: "Query verified projects by category.",
     defaultParam: "all",
-    quickParams: ["all", "full-stack", "games", "frontend", "other"],
+    quickParams: ["all", "full-stack", "ai-systems", "realtime"],
   },
   {
     id: "project-detail",
@@ -43,7 +43,7 @@ const ENDPOINTS: EndpointDef[] = [
     path: "/api/projects/:slug",
     mode: "SANDBOX",
     description: "Inspect a single project's architecture nodes and engineering decisions.",
-    defaultParam: "skillsense-ai",
+    defaultParam: "priceiq",
     quickParams: VERIFIED_PROJECTS.map((p) => p.slug),
   },
   {
@@ -110,7 +110,7 @@ const ApiLabPage = () => {
     endpoint.id === "projects"
       ? `/api/projects?category=${paramValue.trim() || "all"}`
       : endpoint.id === "project-detail"
-      ? `/api/projects/${paramValue.trim() || "skillsense-ai"}`
+      ? `/api/projects/${paramValue.trim() || "priceiq"}`
       : endpoint.path;
 
   const recordHistory = (method: string, path: string, resStatus: number, ms: number) => {
@@ -234,9 +234,9 @@ const ApiLabPage = () => {
                 slug: p.slug,
                 name: p.name,
                 category: p.category,
-                tech: p.tech,
-                live: p.live || null,
-                github: p.github || null,
+                technologies: p.technologies,
+                liveUrl: p.liveUrl || null,
+                githubUrl: p.githubUrl,
               })),
             },
             null,
@@ -245,7 +245,7 @@ const ApiLabPage = () => {
         );
         recordHistory("GET", `/api/projects?category=${cat}`, 200, ms);
       } else if (targetEp.id === "project-detail") {
-        const slug = param.trim().toLowerCase() || "skillsense-ai";
+        const slug = param.trim().toLowerCase() || "priceiq";
         try {
           const liveRes = await fetch(`/api/projects/${encodeURIComponent(slug)}`);
           const contentType = liveRes.headers.get("content-type") || "";
@@ -287,7 +287,7 @@ const ApiLabPage = () => {
                 slug: found.slug,
                 name: found.name,
                 problem: found.problem,
-                tech: found.tech,
+                technologies: found.technologies,
                 architectureComponents: found.xrayNodes.map((n) => n.label),
                 decisionsCount: found.engineeringDecisions.length,
               },

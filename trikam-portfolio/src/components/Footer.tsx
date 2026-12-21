@@ -15,13 +15,14 @@ const socialLinks = [
 ];
 
 const footerRoutes = [
-  { label: "Project X-Ray", to: "/projects" },
-  { label: "API Lab", to: "/api-lab" },
-  { label: "Incident Room", to: "/incidents" },
-  { label: "Digital Workspace", to: "/workspace" },
-  { label: "Decision Engine", to: "/decisions" },
-  { label: "Recruiter Mode", to: "/recruiter" },
-  { label: "Admin Studio", to: "/admin" },
+  { label: "Projects", to: "/projects" },
+  { label: "API Sandbox", to: "/api-lab" },
+  { label: "Case Studies", to: "/incidents" },
+  { label: "Workspace", to: "/workspace" },
+  { label: "Architecture", to: "/decisions" },
+  { label: "Hackathons", to: "/hackathons" },
+  { label: "Credentials", to: "/certifications" },
+  { label: "Recruiter Brief", to: "/recruiter" },
 ];
 
 const Footer = () => {
@@ -49,13 +50,13 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="pt-14 pb-24 xl:pb-10 px-6 md:px-12 bg-surface border-t border-border relative z-10">
+    <footer className="pt-14 pb-24 lg:pb-10 px-6 md:px-12 bg-surface border-t border-border relative z-10">
       <div className="w-full mx-auto max-w-[1400px]">
         {/* Oversized Editorial Masthead */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-8 border-b border-border">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary font-bold block mb-2">
-              TRIKAM.DEV // THE ENGINEERING UNIVERSE
+              TRIKAM.DEV // FULL-STACK PORTFOLIO
             </span>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-tight font-extrabold tracking-[-0.04em] text-foreground leading-none">
               TRIKAM{" "}
@@ -95,12 +96,11 @@ const Footer = () => {
         {/* Quick Universe Directory */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pb-8 mb-6 border-b border-border/60">
           {footerRoutes.map((r) => (
-            <Link
-              key={r.to}
-              href={r.to}
-              onClick={() => playClickSound(950, 0.03)}
-              className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
-            >
+              <Link
+                key={r.to}
+                href={r.to}
+                className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
               <span>{r.label}</span>
               <ArrowUpRight size={11} />
             </Link>

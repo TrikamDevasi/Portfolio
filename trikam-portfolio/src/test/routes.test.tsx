@@ -8,7 +8,6 @@ import IncidentRoomPage from "../views/IncidentRoomPage";
 import WorkspacePage from "../views/WorkspacePage";
 import DecisionEnginePage from "../views/DecisionEnginePage";
 import RecruiterPage from "../views/RecruiterPage";
-import AdminStudioPage from "../views/AdminStudioPage";
 import HackathonsPage from "../views/HackathonsPage";
 import CertificationsPage from "../views/CertificationsPage";
 import GithubPage from "../views/GithubPage";
@@ -37,13 +36,12 @@ beforeAll(() => {
 describe("All Next.js View Components Render Cleanly", () => {
   const views = [
     ["HomePage", <HomePage key="home" />, /TRIKAM/i],
-    ["ProjectsPage", <ProjectsPage key="projects" />, /Selected Work/i],
+    ["ProjectsPage", <ProjectsPage key="projects" />, /Selected Projects/i],
     ["ApiLabPage", <ApiLabPage key="api" />, /API Lab/i],
     ["IncidentRoomPage", <IncidentRoomPage key="inc" />, /Engineering Incident Room/i],
     ["WorkspacePage", <WorkspacePage key="ws" />, /My Digital Workspace/i],
     ["DecisionEnginePage", <DecisionEnginePage key="dec" />, /Engineering Decision Engine/i],
-    ["RecruiterPage", <RecruiterPage key="rec" />, /RECRUITER MODE/i],
-    ["AdminStudioPage", <AdminStudioPage key="adm" />, /Admin Studio/i],
+    ["RecruiterPage", <RecruiterPage key="rec" />, /RECRUITER BRIEF/i],
     ["AboutPage", <AboutPage key="abt" />, /About/i],
     ["HackathonsPage", <HackathonsPage key="hack" />, /Competitive Engineering/i],
     ["CertificationsPage", <CertificationsPage key="cert" />, /Certifications/i],

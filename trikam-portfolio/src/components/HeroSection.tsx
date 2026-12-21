@@ -1,85 +1,51 @@
 "use client";
 
-import { useState, useRef, MouseEvent } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
-import { ArrowUpRight, FileText, Terminal, Layers, Cpu, Zap } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  useMotionValue,
-  useSpring,
-  AnimatePresence,
-} from "framer-motion";
+import { ArrowUpRight, FileText, Terminal, Layers, Cpu, Zap } from "lucide-react";
+import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import { EASING, DURATION } from "@/lib/motion";
 import MagneticButton from "./MagneticButton";
 import HeroStatsStrip from "./HeroStatsStrip";
-import ScrambleText from "./ScrambleText";
-import { playClickSound } from "@/lib/audio";
 
 const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
 
 const FOCUS_MODES = [
   {
     id: "ai",
-    label: "01 · AI Pipelines",
+    label: "01 · Full-Stack & ML",
     icon: Cpu,
-    headline: "Async LLM Evaluation",
-    detail: "Next.js → Express Gateway → Redis Queue → OpenAI Worker → MongoDB",
-    project: "SkillSense AI · 3rd @ SU Hackathon",
+    headline: "Event-Driven Dynamic Pricing",
+    detail: "React + TypeScript → Express & ioredis → FastAPI + PyTorch Scoring",
+    project: "PriceIQ · Live on Vercel",
+  },
+  {
+    id: "multiagent",
+    label: "02 · Multi-Agent Systems",
+    icon: Zap,
+    headline: "Bounded AI Audit Loops",
+    detail: "3 Agent Passes (@google/genai) → Deterministic TS Clash & Budget Validators",
+    project: "AgentTrio · Live on Vercel",
   },
   {
     id: "realtime",
-    label: "02 · Real-Time",
-    icon: Zap,
-    headline: "Sub-50ms WebSocket Rooms",
-    detail: "React Canvas → Socket.io Namespaces → Authoritative State Machine",
-    project: "Game Hub · Multiplayer Engine",
-  },
-  {
-    id: "fullstack",
-    label: "03 · Full-Stack",
+    label: "03 · Realtime & Storefronts",
     icon: Layers,
-    headline: "Resilient Data & Auth",
-    detail: "PostgreSQL / MongoDB Schemas · JWT / OAuth 2.0 · Docker Compose",
-    project: "Expense Manager & Tic Tech Toe",
+    headline: "Authoritative State & Auth",
+    detail: "Socket.io + chess.js Room Server · Next.js + MongoDB + jose HttpOnly JWT",
+    project: "Chess Multiplayer & Kanso Market",
   },
 ] as const;
 
 const HeroSection = () => {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [activeFocus, setActiveFocus] = useState<string>("ai");
-  const [altPortrait, setAltPortrait] = useState(false);
-  const [portraitInteracted, setPortraitInteracted] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-
-  const typoParallaxY = useTransform(scrollY, [0, 500], [0, 12]);
-  const imageParallaxY = useTransform(scrollY, [0, 500], [0, 18]);
-
-  // 3D Tilt for Portrait
-  const cardRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(mouseY, [0, 1], [7, -7]), { stiffness: 240, damping: 24 });
-  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-8, 8]), { stiffness: 240, damping: 24 });
-
-  const handlePortraitMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (shouldReduceMotion || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width);
-    mouseY.set((e.clientY - rect.top) / rect.height);
-  };
-
-  const handlePortraitLeave = () => {
-    mouseX.set(0.5);
-    mouseY.set(0.5);
-  };
 
   const getEntrance = (delay: number) => ({
-    initial: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 },
+    initial: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
     animate: shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 },
     transition: {
       duration: shouldReduceMotion ? DURATION.fast : DURATION.medium,
@@ -89,7 +55,6 @@ const HeroSection = () => {
   });
 
   const handleOpenTerminal = () => {
-    playClickSound(600, 0.05);
     window.dispatchEvent(new CustomEvent("trikam-open-terminal"));
   };
 
@@ -97,65 +62,50 @@ const HeroSection = () => {
 
   return (
     <section className="relative pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16 px-6 md:px-12 overflow-hidden">
-      {/* ── ARCHIVAL GRAPH GRID (NO EXCESSIVE GLOW) ── */}
+      {/* Subtle Architectural Paper Grid */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
         <div className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:48px_48px] text-foreground/[0.04] [mask-image:radial-gradient(ellipse_85%_70%_at_50%_35%,#000_65%,transparent_100%)]" />
       </div>
 
       <div className="w-full max-w-[1400px] mx-auto relative z-10 mb-12 sm:mb-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-12 lg:gap-14">
-          {/* ── Left Column: Editorial Masthead ── */}
-          <motion.div
-            style={shouldReduceMotion ? {} : { y: typoParallaxY }}
-            className="flex flex-col items-start text-left md:col-span-7"
-          >
-            {/* Status Badge */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+          {/* Left Column: Editorial Masthead */}
+          <div className="flex flex-col items-start text-left lg:col-span-6">
             <motion.div
-              {...getEntrance(0.05)}
+              {...getEntrance(0.04)}
               className="flex flex-wrap items-center gap-3 mb-4"
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border text-foreground text-[11px] font-mono font-medium shadow-hard-sm">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
-                <ScrambleText text="TRIKAM.DEV // ENGINEERING UNIVERSE" />
+                <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
+                <span>Open to SWE Internships · 2026</span>
               </div>
               <span className="text-subtle-foreground font-mono text-xs hidden sm:inline" aria-hidden="true">/</span>
               <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground hidden sm:inline">
-                FULL-STACK DEVELOPER | SOFTWARE ENGINEERING ENTHUSIAST
+                FULL-STACK DEVELOPER · B.TECH CSE
               </span>
             </motion.div>
 
-            {/* Oversized Editorial Typography — rendered immediately for instant LCP */}
-            <div className="overflow-hidden pb-3 mb-1 w-full">
-              <h1 className="char-blur-in text-[clamp(2.5rem,11vw,6.8rem)] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
+            {/* Primary Identity Heading (rendered immediately for fast LCP) */}
+            <div className="pb-3 mb-1 w-full">
+              <h1 className="char-blur-in text-[clamp(2.6rem,9.5vw,5.4rem)] lg:text-[clamp(3.2rem,5.6vw,5.4rem)] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.94] uppercase">
                 TRIKAM
-                <span className="block font-serif italic font-normal normal-case tracking-[-0.02em] text-primary sm:pl-10 lg:pl-14 mt-1">
+                <span className="block font-serif italic font-normal normal-case tracking-[-0.02em] text-primary sm:pl-8 lg:pl-12 mt-1">
                   Devasi.
                 </span>
               </h1>
             </div>
 
-            {/* Main Statement (Groww Staggered Word Blur-Focus) & Supporting Copy */}
-            <motion.div {...getEntrance(0.18)} className="mb-5 space-y-1.5 max-w-xl">
+            <motion.div {...getEntrance(0.14)} className="mb-5 space-y-1.5 max-w-xl">
               <p className="text-lg sm:text-xl font-serif italic text-foreground leading-snug">
-                {["I", "turn", "complex", "problems", "into", "simple,", "functional", "software."].map(
-                  (word, idx) => (
-                    <span
-                      key={idx}
-                      className="groww-word mr-1.5"
-                      style={{ animationDelay: `${idx * 0.14}s` }}
-                    >
-                      {word}
-                    </span>
-                  )
-                )}
+                I build practical full-stack web apps, real-time multiplayer servers, and reliable AI tools.
               </p>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Exploring the intersection of engineering, creativity, and technology.
+                Computer Science undergraduate working primarily with TypeScript, Next.js, Node.js, Express, MongoDB, and Redis.
               </p>
             </motion.div>
 
-            {/* Interactive System Blueprint Switcher */}
-            <motion.div {...getEntrance(0.24)} className="w-full max-w-xl mb-7">
+            {/* Architecture Focus Tabs */}
+            <motion.div {...getEntrance(0.2)} className="w-full max-w-xl mb-7">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 {FOCUS_MODES.map((mode) => {
                   const Icon = mode.icon;
@@ -164,10 +114,7 @@ const HeroSection = () => {
                     <button
                       key={mode.id}
                       type="button"
-                      onClick={() => {
-                        playClickSound(1050, 0.03);
-                        setActiveFocus(mode.id);
-                      }}
+                      onClick={() => setActiveFocus(mode.id)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border transition-all cursor-pointer ${
                         isActive
                           ? "bg-foreground text-background border-foreground font-bold shadow-hard-sm"
@@ -188,9 +135,9 @@ const HeroSection = () => {
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.18 }}
                   >
-                    <div className="flex items-center justify-between gap-2 mb-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                       <span className="font-serif italic text-lg text-foreground">
                         {currentMode.headline}
                       </span>
@@ -208,16 +155,12 @@ const HeroSection = () => {
 
             {/* Primary & Secondary CTAs + Compact Utilities */}
             <motion.div
-              {...getEntrance(0.38)}
+              {...getEntrance(0.28)}
               className="flex flex-col sm:flex-row sm:items-center gap-4 mb-7 w-full"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <MagneticButton distance={0.2} maxOffset={6}>
-                  <Link
-                    href="/projects"
-                    onClick={() => playClickSound(1000, 0.03)}
-                    className="btn-primary group"
-                  >
+                <MagneticButton distance={0.15} maxOffset={5}>
+                  <Link href="/projects" className="btn-primary group">
                     <span>Explore Projects</span>
                     <ArrowUpRight
                       size={15}
@@ -226,12 +169,8 @@ const HeroSection = () => {
                   </Link>
                 </MagneticButton>
 
-                <MagneticButton distance={0.2} maxOffset={6}>
-                  <Link
-                    href="/contact"
-                    onClick={() => playClickSound(1000, 0.03)}
-                    className="btn-secondary group"
-                  >
+                <MagneticButton distance={0.15} maxOffset={5}>
+                  <Link href="/contact" className="btn-secondary group">
                     <span>Contact Me</span>
                   </Link>
                 </MagneticButton>
@@ -240,7 +179,6 @@ const HeroSection = () => {
               <div className="flex flex-wrap items-center gap-2 sm:pl-2 sm:border-l sm:border-border">
                 <Link
                   href="/about#skills"
-                  onClick={() => playClickSound(950, 0.03)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all"
                 >
                   <Cpu size={12} className="text-primary" />
@@ -249,10 +187,7 @@ const HeroSection = () => {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    playClickSound(1000, 0.04);
-                    setIsResumeOpen(true);
-                  }}
+                  onClick={() => setIsResumeOpen(true)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all cursor-pointer"
                 >
                   <FileText size={12} />
@@ -263,7 +198,7 @@ const HeroSection = () => {
                   type="button"
                   onClick={handleOpenTerminal}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all cursor-pointer"
-                  title="Launch Interactive Terminal (~)"
+                  title="Open Developer Terminal (~)"
                 >
                   <Terminal size={12} className="text-primary" />
                   <span>CLI</span>
@@ -271,16 +206,15 @@ const HeroSection = () => {
               </div>
             </motion.div>
 
-            {/* Editorial Social Ledger */}
+            {/* Editorial Social Links */}
             <motion.div
-              {...getEntrance(0.46)}
+              {...getEntrance(0.34)}
               className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground pt-4 border-t border-border w-full max-w-xl"
             >
               <a
                 href="https://github.com/TrikamDevasi"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => playClickSound(950, 0.02)}
                 className="link-grow hover:text-foreground"
               >
                 GitHub ↗
@@ -290,7 +224,6 @@ const HeroSection = () => {
                 href="https://leetcode.com/u/TrikamDevasi/"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => playClickSound(950, 0.02)}
                 className="link-grow hover:text-foreground"
               >
                 LeetCode ↗
@@ -300,7 +233,6 @@ const HeroSection = () => {
                 href="https://www.linkedin.com/in/trikam-devasi/"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => playClickSound(950, 0.02)}
                 className="link-grow hover:text-foreground"
               >
                 LinkedIn ↗
@@ -310,125 +242,80 @@ const HeroSection = () => {
                 href="https://x.com/TrikamDevasi16"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => playClickSound(950, 0.02)}
                 className="link-grow hover:text-foreground"
               >
                 X ↗
               </a>
             </motion.div>
-          </motion.div>
+          </div>
 
-          {/* ── Right Column: Interactive 3D Tilt Portrait ── */}
-          <motion.div
-            style={shouldReduceMotion ? {} : { y: imageParallaxY }}
-            className="flex flex-col items-center md:items-end justify-center md:col-span-5"
-          >
-            <motion.div
-              ref={cardRef}
-              role="button"
-              tabIndex={0}
-              aria-label="Toggle studio portrait"
-              onMouseMove={handlePortraitMove}
-              onMouseLeave={handlePortraitLeave}
-              onMouseEnter={() => setPortraitInteracted(true)}
-              onClick={() => {
-                playClickSound(1100, 0.035);
-                setPortraitInteracted(true);
-                setAltPortrait((prev) => !prev);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  playClickSound(1100, 0.035);
-                  setAltPortrait((prev) => !prev);
-                }
-              }}
-              style={
-                shouldReduceMotion
-                  ? {}
-                  : { rotateX, rotateY, transformStyle: "preserve-3d", perspective: 1000 }
-              }
-              className="relative group cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
-              data-cursor="image"
-              title="Hover to tilt · Click to switch portrait"
-            >
-              {/* Hard Offset Backing */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-xl bg-surface-elevated border border-primary/60 translate-x-3 translate-y-3 -z-10 transition-transform duration-300 group-hover:translate-x-4 group-hover:translate-y-4"
-              />
-
-              {/* Portrait Frame */}
-              <div className="relative w-64 h-72 sm:w-72 sm:h-80 lg:w-[360px] lg:h-[400px] xl:w-[400px] xl:h-[440px] rounded-xl overflow-hidden border border-foreground/80 bg-surface shadow-2xl">
-                <img
-                  src="/trikam-devasi-profile.jpg"
-                  alt="Trikam Devasi"
-                  width={400}
-                  height={440}
-                  loading="eager"
-                  decoding="async"
-                  className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 ease-out ${
-                    altPortrait ? "opacity-0 scale-105" : "opacity-100 group-hover:scale-105"
-                  }`}
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src =
-                      "https://github.com/TrikamDevasi.png?size=400";
-                  }}
-                />
-                {(portraitInteracted || altPortrait) && (
-                  <img
-                    src="/profile-hover.jpg"
-                    alt="Trikam Devasi Alternate"
-                    width={400}
-                    height={440}
-                    loading="lazy"
-                    decoding="async"
-                    className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 ease-out ${
-                      altPortrait ? "opacity-100 scale-105" : "opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-105"
-                    }`}
-                  />
-                )}
-
-                {/* Top Interactive HUD Pill */}
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-full bg-surface-elevated border border-border font-mono text-[10px] uppercase tracking-widest text-foreground shadow-sm">
-                    {altPortrait ? "MODE // STUDIO" : "MODE // LIVE"}
-                  </span>
-                  <span className="px-2 py-1 rounded-full bg-surface-elevated border border-border font-mono text-[9px] uppercase tracking-wider text-primary shadow-sm">
-                    Click to Flip
+          {/* Right Column: Editorial Workspace Portrait (rendered immediately for fast LCP) */}
+          <div className="flex flex-col items-center lg:items-end justify-center lg:col-span-6">
+            <figure className="w-full max-w-[640px] lg:max-w-none m-0">
+              <div className="rounded-lg overflow-hidden border border-foreground/75 bg-surface-elevated shadow-hard-sm">
+                {/* Editorial Frame Header */}
+                <div className="px-3.5 py-2.5 border-b border-border flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground truncate">
+                      WORKSPACE · 01
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground shrink-0">
+                    AHMEDABAD, IN
                   </span>
                 </div>
 
-                {/* Bottom Signature Bar */}
-                <div className="absolute bottom-0 left-0 right-0 px-4 py-2.5 bg-surface-elevated border-t border-border flex items-center justify-between">
-                  <span className="font-script text-xl text-foreground leading-none">
-                    Trikam Devasi
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                    FIG. 01 · 2026
-                  </span>
+                {/* Editorial Passe-Partout Mat & 16:9 Landscape Composition */}
+                <div className="p-2 sm:p-2.5 bg-surface/65">
+                  <div className="relative w-full aspect-video overflow-hidden rounded-[4px] border border-foreground/20 bg-surface">
+                    <Image
+                      src="/hero-portrait.jpg"
+                      alt="Trikam Devasi at his engineering desk with laptop and computer science books"
+                      width={1672}
+                      height={941}
+                      quality={95}
+                      priority
+                      sizes="(max-width: 1023px) 92vw, 660px"
+                      className="w-full h-full object-cover object-center block"
+                    />
+                  </div>
                 </div>
+
+                {/* Editorial Nameplate Plinth */}
+                <figcaption className="px-3.5 py-3 border-t border-border bg-surface-elevated flex items-center justify-between gap-2.5">
+                  <div className="min-w-0">
+                    <span className="block font-serif italic text-base sm:text-lg font-medium text-foreground leading-tight">
+                      Trikam Devasi
+                    </span>
+                    <span className="block font-mono text-[10px] text-muted-foreground mt-1">
+                      Full-Stack Developer
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-primary px-2.5 py-1 rounded border border-primary/35 bg-primary/10 shrink-0 whitespace-nowrap">
+                    B.Tech CSE · &apos;29
+                  </span>
+                </figcaption>
               </div>
-            </motion.div>
 
-            {/* University & Degree Caption */}
-            <div className="mt-6 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.1em] text-muted-foreground w-64 sm:w-72 lg:w-[360px] xl:w-[400px] px-1">
-              <span>Swaminarayan Univ.</span>
-              <span>B.Tech CSE · 2025–29</span>
-            </div>
-          </motion.div>
+              <div className="mt-3.5 flex items-center justify-between gap-2 text-[10px] lg:text-[11px] font-mono uppercase tracking-[0.08em] text-muted-foreground px-0.5">
+                <span className="whitespace-nowrap">Swaminarayan Univ.</span>
+                <span className="whitespace-nowrap">Next.js · Node · Systems</span>
+              </div>
+            </figure>
+          </div>
         </div>
       </div>
 
-      {/* ── Architectural Impact Ledger ── */}
+      {/* Verified Metrics Strip */}
       <HeroStatsStrip />
 
-      {/* ── Groww-Inspired Live Telemetry Ticker ── */}
+      {/* Live Project Highlights Strip */}
       <div className="w-full max-w-[1400px] mx-auto mt-6">
         <div className="flex items-center rounded-xl border border-border bg-surface/90 overflow-hidden">
           <div className="shrink-0 px-4 py-3 bg-surface-elevated border-r border-border font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-primary flex items-center gap-2 z-10">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-            <span className="hidden sm:inline">LIVE TELEMETRY</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
+            <span className="hidden sm:inline">RECENT BUILDS</span>
             <span className="sm:hidden">LIVE</span>
           </div>
 
@@ -438,30 +325,25 @@ const HeroSection = () => {
               {[0, 1].map((dup) => (
                 <div key={dup} className="inline-flex items-center">
                   <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
-                    SkillSense AI · Next.js + Redis Queue + OpenAI
+                    PriceIQ · React + Express + Redis + FastAPI/PyTorch
                   </Link>
-                  <span className="text-primary">·</span>
+                  <span className="text-primary" aria-hidden="true">·</span>
                   <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
-                    Game Hub · Socket.io Multiplayer Rooms
+                    Ryyvora AI · Next.js + Express 5 + MongoDB (SIH 2026)
                   </Link>
-                  <span className="text-primary">·</span>
+                  <span className="text-primary" aria-hidden="true">·</span>
+                  <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
+                    AgentTrio · 3-Agent TypeScript Event Planner
+                  </Link>
+                  <span className="text-primary" aria-hidden="true">·</span>
+                  <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
+                    Kanso Market · Next.js + jose HttpOnly Auth + MongoDB
+                  </Link>
+                  <span className="text-primary" aria-hidden="true">·</span>
                   <Link href="/hackathons" className="groww-ticker-link hover:text-foreground px-4">
                     SU Hackathon 2026 · 3rd Place Overall (50+ Teams)
                   </Link>
-                  <span className="text-primary">·</span>
-                  <Link href="/api-lab" className="groww-ticker-link hover:text-foreground px-4">
-                    Interactive API Lab · Live Vercel Endpoints
-                  </Link>
-                  <span className="text-primary">·</span>
-                  <a
-                    href="https://leetcode.com/u/TrikamDevasi/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="groww-ticker-link hover:text-foreground px-4"
-                  >
-                    LeetCode · 250+ Problems Solved in C++
-                  </a>
-                  <span className="text-primary">·</span>
+                  <span className="text-primary" aria-hidden="true">·</span>
                 </div>
               ))}
             </div>

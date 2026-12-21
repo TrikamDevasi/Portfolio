@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   X,
   ExternalLink,
   Github,
-  Figma,
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
@@ -18,14 +19,12 @@ import {
   GitBranch,
   Layers,
   Info,
-  Monitor,
 } from "lucide-react";
 import ArchitectureGraph from "./ArchitectureGraph";
-import type { EnrichedProject } from "@/data/portfolioData";
-import { playClickSound } from "@/lib/audio";
+import type { VerifiedProject } from "@/data/portfolioData";
 
 interface ProjectChamberModalProps {
-  projects: EnrichedProject[];
+  projects: VerifiedProject[];
   activeIndex: number | null;
   onClose: () => void;
   onSelectIndex: (index: number) => void;
@@ -44,7 +43,6 @@ const ProjectChamberModal = ({
   const [selectedNodeIdx, setSelectedNodeIdx] = useState<number>(0);
   const [journeyStep, setJourneyStep] = useState<number>(0);
   const [isPlayingJourney, setIsPlayingJourney] = useState<boolean>(false);
-  const [showLiveFrame, setShowLiveFrame] = useState<boolean>(false);
 
   const project = activeIndex !== null ? projects[activeIndex] : null;
 
@@ -52,7 +50,6 @@ const ProjectChamberModal = ({
     setSelectedNodeIdx(0);
     setJourneyStep(0);
     setIsPlayingJourney(false);
-    setShowLiveFrame(false);
   }, [activeIndex]);
 
   // Animated Request Journey playback
@@ -84,7 +81,7 @@ const ProjectChamberModal = ({
     };
   }, [activeIndex, projects.length, onClose, onSelectIndex]);
 
-  if (!project || activeIndex === null) return null;
+  if (!project || activeIndex === null || typeof document === "undefined") return null;
 
   const xrayNodes = project.xrayNodes;
   const activeNode = xrayNodes[selectedNodeIdx] || xrayNodes[0];
@@ -101,12 +98,12 @@ const ProjectChamberModal = ({
     { id: "decisions", label: "04 · Engineering Decisions", icon: GitBranch },
   ];
 
-  return (
+  return createPortal(
     <AnimatePresence>
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={`${project.name} Project X-Ray`}
+        aria-label={`${project.name} Project Case Study`}
         className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 md:p-8"
       >
         <motion.div
@@ -127,8 +124,8 @@ const ProjectChamberModal = ({
           {/* Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-5 border-b border-border">
             <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary font-mono text-[11px] font-bold tracking-widest uppercase">
-                PROJECT X-RAY · {chamberNum}/{totalNum}
+                <span className="px-2.5 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary font-mono text-[11px] font-bold tracking-widest uppercase">
+                PROJECT CASE STUDY · {chamberNum}/{totalNum}
               </span>
               <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground hidden sm:inline">
                 {project.status || project.category}
@@ -138,10 +135,7 @@ const ProjectChamberModal = ({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => {
-                  playClickSound(900, 0.03);
-                  onSelectIndex((activeIndex - 1 + projects.length) % projects.length);
-                }}
+                onClick={() => onSelectIndex((activeIndex - 1 + projects.length) % projects.length)}
                 aria-label="Previous project"
                 className="p-2 rounded-full border border-border bg-surface-elevated text-foreground hover:border-foreground transition-colors cursor-pointer"
               >
@@ -149,10 +143,7 @@ const ProjectChamberModal = ({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  playClickSound(900, 0.03);
-                  onSelectIndex((activeIndex + 1) % projects.length);
-                }}
+                onClick={() => onSelectIndex((activeIndex + 1) % projects.length)}
                 aria-label="Next project"
                 className="p-2 rounded-full border border-border bg-surface-elevated text-foreground hover:border-foreground transition-colors cursor-pointer"
               >
@@ -160,14 +151,11 @@ const ProjectChamberModal = ({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  playClickSound(850, 0.03);
-                  onClose();
-                }}
-                aria-label="Close Project X-Ray"
+                onClick={onClose}
+                aria-label="Close Project Case Study"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-surface-elevated text-foreground font-mono text-[11px] uppercase tracking-wider hover:border-foreground cursor-pointer ml-1"
               >
-                <span>Exit</span>
+                <span>Close</span>
                 <X size={14} />
               </button>
             </div>
@@ -185,22 +173,16 @@ const ProjectChamberModal = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {project.live && (
-                <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2 !px-4">
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2 !px-4">
                   <ExternalLink size={13} />
                   <span>Live Demo</span>
                 </a>
               )}
-              {project.github && (
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-secondary !py-2 !px-4">
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary !py-2 !px-4">
                   <Github size={13} />
                   <span>GitHub</span>
-                </a>
-              )}
-              {project.figma && (
-                <a href={project.figma} target="_blank" rel="noopener noreferrer" className="btn-secondary !py-2 !px-4">
-                  <Figma size={13} />
-                  <span>Figma</span>
                 </a>
               )}
             </div>
@@ -215,10 +197,7 @@ const ProjectChamberModal = ({
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => {
-                    playClickSound(1000, 0.03);
-                    setActiveTab(tab.id);
-                  }}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full font-mono text-[11px] uppercase tracking-wider border transition-all cursor-pointer ${
                     isActive
                       ? "bg-foreground text-background border-foreground font-bold shadow-hard-sm"
@@ -251,70 +230,35 @@ const ProjectChamberModal = ({
                     <p className="text-sm text-foreground/90 leading-relaxed">{project.problem}</p>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-surface-elevated border border-border">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block mb-1.5">
-                        Intended Users
-                      </span>
-                      <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
-                        {project.intendedUsers}
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-xl bg-surface-elevated border border-border">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block mb-1.5">
-                        Core Functionality
-                      </span>
-                      <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
-                        {project.mainFunctionality}
-                      </p>
-                    </div>
+                  <div className="p-4 rounded-xl bg-surface-elevated border border-border">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block mb-1.5">
+                      Solution Architecture
+                    </span>
+                    <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                      {project.solution}
+                    </p>
                   </div>
 
-                  {/* Interactive Live Preview Frame */}
-                  {project.live && (
-                    <div className="rounded-xl border border-border bg-surface-elevated overflow-hidden">
-                      <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-surface">
-                        <div className="flex items-center gap-2 font-mono text-[11px] text-foreground">
-                          <Monitor size={13} className="text-primary" />
-                          <span className="truncate max-w-[220px] sm:max-w-xs">{project.live}</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            playClickSound(1000, 0.03);
-                            setShowLiveFrame((p) => !p);
-                          }}
-                          className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary text-primary-foreground font-bold cursor-pointer"
-                        >
-                          {showLiveFrame ? "Hide Preview" : "Load Live Frame"}
-                        </button>
-                      </div>
-                      {showLiveFrame ? (
-                        <div className="relative h-64 sm:h-72 bg-[#0D0D0D]">
-                          <iframe
-                            src={project.live}
-                            title={`${project.name} Live Preview`}
-                            className="w-full h-full border-0"
-                            loading="lazy"
-                            sandbox="allow-scripts allow-same-origin allow-forms"
-                          />
-                        </div>
-                      ) : (
-                        <div className="px-4 py-3 font-mono text-[11px] text-muted-foreground">
-                          Click &ldquo;Load Live Frame&rdquo; to preview the deployed application inline, or open in a new tab.
-                        </div>
-                      )}
+                  {project.screenshots[0] && (
+                    <div className="relative w-full aspect-[16/10] rounded-xl border border-border bg-surface-elevated overflow-hidden">
+                      <Image
+                        src={project.screenshots[0].src}
+                        alt={project.screenshots[0].alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 600px"
+                        className="object-cover object-top"
+                      />
                     </div>
                   )}
                 </div>
 
                 <div className="lg:col-span-5 space-y-5">
-                  {project.keyFeatures && (
+                  {project.features && (
                     <div className="p-5 rounded-xl bg-surface-elevated border border-border space-y-2.5">
                       <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary font-bold block">
-                        Verified Results &amp; Features
+                        Verified Capabilities
                       </span>
-                      {project.keyFeatures.map((feat, i) => (
+                      {project.features.map((feat, i) => (
                         <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/90">
                           <CheckCircle2 size={14} className="text-primary shrink-0 mt-0.5" />
                           <span>{feat}</span>
@@ -328,7 +272,7 @@ const ProjectChamberModal = ({
                       Technology Stack
                     </span>
                     <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((t) => (
+                      {project.technologies.map((t) => (
                         <span key={t} className="skill-badge">
                           {t}
                         </span>
@@ -421,7 +365,6 @@ const ProjectChamberModal = ({
                     <button
                       type="button"
                       onClick={() => {
-                        playClickSound(1000, 0.03);
                         if (journeyStep >= stages.length - 1 && !isPlayingJourney) {
                           setJourneyStep(0);
                         }
@@ -435,7 +378,6 @@ const ProjectChamberModal = ({
                     <button
                       type="button"
                       onClick={() => {
-                        playClickSound(950, 0.03);
                         setIsPlayingJourney(false);
                         setJourneyStep((prev) => (prev + 1) % stages.length);
                       }}
@@ -447,7 +389,6 @@ const ProjectChamberModal = ({
                     <button
                       type="button"
                       onClick={() => {
-                        playClickSound(850, 0.03);
                         setIsPlayingJourney(false);
                         setJourneyStep(0);
                       }}
@@ -562,7 +503,8 @@ const ProjectChamberModal = ({
           </AnimatePresence>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
 

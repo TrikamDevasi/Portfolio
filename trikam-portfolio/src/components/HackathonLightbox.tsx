@@ -29,37 +29,41 @@ const HackathonLightbox = ({
   const isOpen = currentIndex !== null && currentIndex >= 0 && currentIndex < images.length;
   const currentImg = isOpen ? images[currentIndex] : null;
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-        playClickSound(700, 0.03);
-      } else if (e.key === "ArrowLeft") {
-        handlePrev();
-      } else if (e.key === "ArrowRight") {
-        handleNext();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, currentIndex]);
-
-  if (!isOpen || !currentImg) return null;
-
   const handlePrev = () => {
+    if (currentIndex === null) return;
     playClickSound(850, 0.03);
     const newIdx = currentIndex === 0 ? images.length - 1 : currentIndex - 1;
     onNavigate(newIdx);
   };
 
   const handleNext = () => {
+    if (currentIndex === null) return;
     playClickSound(850, 0.03);
     const newIdx = currentIndex === images.length - 1 ? 0 : currentIndex + 1;
     onNavigate(newIdx);
   };
+
+  useEffect(() => {
+    if (!isOpen || currentIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        playClickSound(700, 0.03);
+      } else if (e.key === "ArrowLeft") {
+        playClickSound(850, 0.03);
+        onNavigate(currentIndex === 0 ? images.length - 1 : currentIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        playClickSound(850, 0.03);
+        onNavigate(currentIndex === images.length - 1 ? 0 : currentIndex + 1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, currentIndex, images.length, onClose, onNavigate]);
+
+  if (!isOpen || !currentImg) return null;
 
   return (
     <AnimatePresence>

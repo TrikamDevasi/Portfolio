@@ -10,7 +10,7 @@ const nextConfig = {
       process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || process.env.VITE_EMAILJS_PUBLIC_KEY || "",
   },
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],

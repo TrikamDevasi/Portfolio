@@ -1,5 +1,3 @@
-"use client";
-
 import ContactSection from "@/components/ContactSection";
 import PageTransition from "@/components/PageTransition";
 import PagePager from "@/components/PagePager";

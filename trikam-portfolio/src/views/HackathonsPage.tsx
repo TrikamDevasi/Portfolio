@@ -1,5 +1,3 @@
-"use client";
-
 import HackathonsSection from "@/components/HackathonsSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import PageTransition from "@/components/PageTransition";

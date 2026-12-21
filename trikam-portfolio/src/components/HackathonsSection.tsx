@@ -22,10 +22,10 @@ const hackathons: Hackathon[] = [
     name: "SU Hackathon 2026",
     location: "Sangam University, Bhilwara",
     rank: "3rd Place Overall",
-    description: "Competed in an intensive 36-hour hackathon with Team Quantum Coders. Designed and developed SkillSense AI — an automated skill assessment pipeline with asynchronous evaluation workflows — securing 3rd position among 50+ participating teams.",
-    project: "SkillSense AI",
+    description: "Competed in a 36-hour hackathon with Team Quantum Coders, building an AI skill-assessment prototype that later evolved into Ryyvora AI—securing 3rd place among 50+ participating teams.",
+    project: "Team Quantum Coders → Ryyvora AI",
     github: "https://github.com/TrikamDevasi/TEAM_QUANTUM_CODERS-SU-",
-    live: "https://skillsense-ai-seven.vercel.app/",
+    live: "https://ryyvora-ai.vercel.app/",
     images: [
       {
         src: "/hackathons/trikam-devasi-su-hackathon-2026-winner.png",

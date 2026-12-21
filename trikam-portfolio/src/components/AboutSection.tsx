@@ -1,31 +1,29 @@
-"use client";
-
 import { GraduationCap, Code2, Trophy, Terminal, MapPin, Briefcase } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 
 const timeline = [
   {
+    period: "2026",
+    title: "Full-Stack Products & National Hackathons",
+    institution: "SIH 2026 · Tic-Tech-Toe · SU Hackathon",
+    description:
+      "Secured 3rd Place at SU Hackathon 2026 (50+ teams) and shipped full-stack Next.js, TypeScript, Express, MongoDB, and Redis applications including PriceIQ, Ryyvora AI, AgentTrio, and Kanso Market.",
+    icon: Trophy,
+  },
+  {
     period: "2025 — 2029",
     title: "B.Tech in Computer Science & Engineering",
     institution: "Swaminarayan University, Kalol",
     description:
-      "Focusing on core CS fundamentals: Data Structures & Algorithms, OOP, DBMS, and Software Engineering principles.",
+      "Pursuing undergraduate studies in Data Structures & Algorithms (250+ LeetCode solved in C++), DBMS, OOP, and Computer Networks.",
     icon: GraduationCap,
   },
   {
     period: "2024 — 2025",
-    title: "Full-Stack Development & Hackathons",
-    institution: "Skill Building & Competitions",
+    title: "Core Web Engineering & Real-Time Servers",
+    institution: "Foundations & WebSockets",
     description:
-      "Built and shipped production-ready applications including SkillSense AI (3rd place at SU Hackathon 2026), Game Hub multiplayer portal, and full-stack dashboards.",
-    icon: Trophy,
-  },
-  {
-    period: "2023 — 2024",
-    title: "Programming Fundamentals & Web Basics",
-    institution: "Foundational Learning",
-    description:
-      "Mastered C++ and JavaScript core concepts. Built frontend interfaces using HTML, CSS, React, and RESTful API integrations.",
+      "Transitioned from C++ fundamentals into web engineering—building Socket.io + chess.js multiplayer game servers and Next.js + MongoDB applications.",
     icon: Code2,
   },
 ];
@@ -50,10 +48,9 @@ const AboutSection = () => {
             </blockquote>
 
             <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-              I&apos;m a first-year Computer Science undergraduate focused on shipping real systems
-              rather than toy demos. My work spans asynchronous task pipelines with Redis,
-              WebSocket state management in multiplayer browser games, and integrating LLMs into
-              automated workflows.
+              I&apos;m a Computer Science Engineering student focused on building complete, working
+              software—combining clean TypeScript interfaces, server-authoritative WebSocket &amp; REST
+              APIs, and practical MongoDB and Redis data flows.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-muted-foreground pt-3 border-t border-border">

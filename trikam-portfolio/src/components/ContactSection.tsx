@@ -41,7 +41,7 @@ const PRESETS = [
   },
   {
     label: "🚀 Project Collab",
-    text: "Hi Trikam, I was impressed by SkillSense AI and Game Hub. I would love to collaborate on a full-stack web project.",
+    text: "Hi Trikam, I reviewed your PriceIQ and Ryyvora AI projects and would love to discuss collaborating on a full-stack build.",
   },
   {
     label: "☕ Quick Tech Chat",
@@ -248,7 +248,7 @@ const ContactSection = () => {
                 <CheckCircle2 size={18} className="shrink-0 mt-0.5" />
                 <div>
                   <span className="font-mono font-bold uppercase tracking-widest block text-xs">
-                    TRANSMISSION RECEIVED.
+                    MESSAGE SENT.
                   </span>
                   <span className="text-xs text-foreground/90">
                     Thank you for reaching out. I will respond within 24 hours.

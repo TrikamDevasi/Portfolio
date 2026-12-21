@@ -16,9 +16,11 @@ export async function GET(req: NextRequest) {
       name: found.name,
       category: found.category,
       problem: found.problem,
-      tech: found.tech,
-      live: found.live || null,
-      github: found.github || null,
+      solution: found.solution,
+      technologies: found.technologies,
+      status: found.status,
+      liveUrl: found.liveUrl || null,
+      githubUrl: found.githubUrl,
     });
   }
 
@@ -36,9 +38,10 @@ export async function GET(req: NextRequest) {
       slug: p.slug,
       name: p.name,
       category: p.category,
-      tech: p.tech,
-      live: p.live || null,
-      github: p.github || null,
+      technologies: p.technologies,
+      status: p.status,
+      liveUrl: p.liveUrl || null,
+      githubUrl: p.githubUrl,
     })),
   });
 }

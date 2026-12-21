@@ -19,7 +19,7 @@ const MobileDock = () => {
   return (
     <nav
       aria-label="Mobile Quick Navigation"
-      className="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 xl:hidden w-[calc(100%-24px)] max-w-md"
+      className="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 lg:hidden w-[calc(100%-24px)] max-w-md"
     >
       <div className="grid grid-cols-5 gap-1 p-1.5 rounded-full bg-surface/95 backdrop-blur-xl border border-border shadow-hard-sm">
         {DOCK_ITEMS.map((item) => {
@@ -29,7 +29,6 @@ const MobileDock = () => {
             <Link
               key={item.to}
               href={item.to}
-              onClick={() => playClickSound(950, 0.03)}
               className={`flex flex-col items-center justify-center py-1.5 rounded-full transition-colors ${
                 isActive
                   ? "bg-primary text-primary-foreground font-bold"

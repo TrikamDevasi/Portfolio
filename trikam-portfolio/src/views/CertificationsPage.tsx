@@ -1,5 +1,3 @@
-"use client";
-
 import CertificationsSection from "@/components/CertificationsSection";
 import FigmaSection from "@/components/FigmaSection";
 import PageTransition from "@/components/PageTransition";

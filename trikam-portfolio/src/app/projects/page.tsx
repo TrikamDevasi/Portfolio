@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ProjectsPage from "@/views/ProjectsPage";
 
 export const metadata: Metadata = {
-  title: "Project X-Ray & Selected Work",
+  title: "Selected Projects & System Architecture",
   description:
-    "Inspect full-stack systems including SkillSense AI, Game Hub, Cinephiles Watch, Expense Manager, and Tic Tech Toe with interactive architecture graphs and request tracing.",
+    "Explore verified full-stack, multi-agent AI, and WebSocket systems including PriceIQ, Ryyvora AI, AgentTrio, Kanso Market, Chess Online Multiplayer, and Cinephiles Watch.",
   alternates: { canonical: "/projects" },
 };
 

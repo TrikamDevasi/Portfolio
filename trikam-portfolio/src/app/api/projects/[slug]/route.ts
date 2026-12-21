@@ -25,11 +25,12 @@ export async function GET(
     name: found.name,
     category: found.category,
     problem: found.problem,
-    intendedUsers: found.intendedUsers,
-    tech: found.tech,
+    solution: found.solution,
+    technologies: found.technologies,
     architectureComponents: found.xrayNodes.map((n) => n.label),
     decisionsCount: found.engineeringDecisions.length,
-    live: found.live || null,
-    github: found.github || null,
+    status: found.status,
+    liveUrl: found.liveUrl || null,
+    githubUrl: found.githubUrl,
   });
 }

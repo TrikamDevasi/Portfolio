@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Best-effort sliding-window IP rate limiter per serverless instance (5 requests / 60s)
+// Lightweight per-instance anti-burst check (serverless instances are ephemeral;
+// not treated as a distributed security boundary).
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 5;
 const rateBuckets = new Map<string, number[]>();

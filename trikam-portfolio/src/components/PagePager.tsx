@@ -1,25 +1,22 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { playClickSound } from "@/lib/audio";
 
-export interface PageOrderItem {
+interface PageOrderItem {
   path: string;
   num: string;
   title: string;
 }
 
-export const PAGE_ORDER: PageOrderItem[] = [
+const PAGE_ORDER: PageOrderItem[] = [
   { path: "/", num: "00", title: "Home" },
-  { path: "/projects", num: "01", title: "Project X-Ray" },
-  { path: "/api-lab", num: "02", title: "Interactive API Lab" },
-  { path: "/incidents", num: "03", title: "Incident Room" },
-  { path: "/workspace", num: "04", title: "Digital Workspace" },
-  { path: "/decisions", num: "05", title: "Decision Engine" },
-  { path: "/about", num: "06", title: "Behind the Code" },
-  { path: "/hackathons", num: "07", title: "Hackathons & Milestones" },
-  { path: "/certifications", num: "08", title: "Credentials & UI/UX" },
+  { path: "/projects", num: "01", title: "Selected Projects" },
+  { path: "/api-lab", num: "02", title: "API Sandbox" },
+  { path: "/incidents", num: "03", title: "Case Studies" },
+  { path: "/workspace", num: "04", title: "Developer Workspace" },
+  { path: "/decisions", num: "05", title: "Architecture Trade-Offs" },
+  { path: "/about", num: "06", title: "About & Skills" },
+  { path: "/hackathons", num: "07", title: "Hackathons" },
+  { path: "/certifications", num: "08", title: "Credentials" },
   { path: "/contact", num: "09", title: "Contact" },
 ];
 
@@ -41,7 +38,6 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
           {prev ? (
             <Link
               href={prev.path}
-              onClick={() => playClickSound(900, 0.03)}
               className="group inline-flex items-center gap-3 text-left hover:text-primary transition-colors"
             >
               <span className="p-2 rounded-full border border-border bg-surface-elevated group-hover:border-foreground transition-colors">
@@ -64,14 +60,13 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
         </div>
 
         <div className="text-center font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          CHAPTER <span className="text-primary font-bold">{PAGE_ORDER[currentIdx].num}</span> / {totalStr}
+          SECTION <span className="text-primary font-bold">{PAGE_ORDER[currentIdx].num}</span> / {totalStr}
         </div>
 
         <div className="flex justify-end">
           {next ? (
             <Link
               href={next.path}
-              onClick={() => playClickSound(1000, 0.03)}
               className="group inline-flex items-center gap-3 text-right hover:text-primary transition-colors"
             >
               <div>
@@ -89,7 +84,6 @@ const PagePager = ({ currentPath }: PagePagerProps) => {
           ) : (
             <Link
               href="/"
-              onClick={() => playClickSound(1000, 0.03)}
               className="btn-secondary"
             >
               Back to Home ↗

@@ -50,7 +50,10 @@ const sacramento = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F2ECE1",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F2ECE1" },
+    { media: "(prefers-color-scheme: dark)", color: "#1D1916" },
+  ],
   width: "device-width",
   initialScale: 1,
 };

@@ -23,7 +23,7 @@ const ALL_CERTIFICATES: CertData[] = [
   {
     id: "SU-HACK-2026",
     title: "SU Hackathon 2026 (Winners)",
-    topic: "SkillSense AI · 3rd Position",
+    topic: "Team Quantum Coders · 3rd Position",
     issuer: "Sangam University & Dept. of Science & Technology",
     category: "hackathon",
     imageUrl: "/certificates/su-hackathon-2026-certificate.jpg",

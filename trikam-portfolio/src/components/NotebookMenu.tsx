@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, FileText, Terminal, X } from "lucide-react";
 import { playClickSound } from "@/lib/audio";
 
-export interface NotebookNavItem {
+interface NotebookNavItem {
   num: string;
   label: string;
   italic?: string;
@@ -16,7 +16,7 @@ export interface NotebookNavItem {
   highlights: string[];
 }
 
-export const NOTEBOOK_ITEMS: NotebookNavItem[] = [
+const NOTEBOOK_ITEMS: NotebookNavItem[] = [
   {
     num: "00",
     label: "Home",
@@ -24,18 +24,18 @@ export const NOTEBOOK_ITEMS: NotebookNavItem[] = [
     id: "home",
     href: "/",
     meta: "HERO · LABS",
-    summary: "TRIKAM.DEV masthead, interactive blueprint switcher, 3D portrait, and Engineering Universe chapters.",
-    highlights: ["Live Stack Switcher", "3D Portrait Tilt", "Explorer Paths"],
+    summary: "TRIKAM.DEV overview, architecture focus tabs, and selected sections directory.",
+    highlights: ["Architecture Focus", "Verified Stack", "Quick Links"],
   },
   {
     num: "01",
-    label: "Project",
-    italic: "X-Ray",
+    label: "Selected",
+    italic: "Projects",
     id: "projects",
     href: "/projects",
-    meta: "7 SYSTEMS · TRACE",
-    summary: "Inspectable software systems with interactive architecture diagrams, animated request tracing, and engineering decisions.",
-    highlights: ["SkillSense AI", "Request Journey", "Architecture Decisions"],
+    meta: "6 SYSTEMS · VERIFIED",
+    summary: "Inspectable software systems with real UI screenshots, interactive architecture diagrams, and source links.",
+    highlights: ["PriceIQ", "Ryyvora AI", "AgentTrio & Kanso Market"],
   },
   {
     num: "02",

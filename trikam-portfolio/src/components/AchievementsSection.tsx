@@ -33,9 +33,9 @@ const achievements: Achievement[] = [
     countSuffix: "rd",
     titleRemainder: "Place Overall",
     organization: "SU Hackathon 2026",
-    date: "Jan 2026",
+    date: "Mar 2026",
     description:
-      "Built SkillSense AI with Team Quantum Coders, competing against 50+ collegiate teams to deliver an automated technical diagnostic pipeline.",
+      "Placed 3rd among 50+ teams with Team Quantum Coders at Sangam University Hackathon 2026; the prototype evolved into the full-stack Ryyvora AI platform.",
     icon: Award,
     link: "https://github.com/TrikamDevasi/TEAM_QUANTUM_CODERS-SU-",
     linkLabel: "View Hackathon Project",

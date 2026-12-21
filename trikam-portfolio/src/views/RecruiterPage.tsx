@@ -22,16 +22,15 @@ const RecruiterPage = () => {
             <div className="flex items-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="font-mono text-xs uppercase tracking-wider text-foreground font-semibold">
-                RECRUITER MODE · 60-SECOND BRIEFING
+                RECRUITER BRIEF · 60-SECOND OVERVIEW
               </span>
             </div>
             <Link
               href="/"
-              onClick={() => playClickSound(950, 0.03)}
               className="btn-secondary !py-1.5 !px-3.5 !text-[11px]"
             >
               <Compass size={13} />
-              <span>Switch to Explorer Mode</span>
+              <span>Full Portfolio</span>
             </Link>
           </div>
 
@@ -48,7 +47,7 @@ const RecruiterPage = () => {
                 {PROFILE.role} — {PROFILE.education.degree} at {PROFILE.education.institution} ({PROFILE.education.period})
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                {PROFILE.statement} Focused on React, Next.js, Node.js, Express, MongoDB, PostgreSQL, Redis queues, and Socket.io real-time systems.
+                {PROFILE.statement} Focused on React, Next.js, TypeScript, Node.js, Express, MongoDB, Redis, and Socket.io systems.
               </p>
             </div>
 
@@ -85,7 +84,7 @@ const RecruiterPage = () => {
                 <Award size={12} /> Hackathon
               </span>
               <p className="font-tight font-bold text-lg text-foreground">3rd Place Overall</p>
-              <p className="text-xs text-muted-foreground">SU Hackathon 2026 (50+ Teams) — SkillSense AI</p>
+              <p className="text-xs text-muted-foreground">SU Hackathon 2026 (50+ Teams) — Team Quantum Coders</p>
             </div>
             <div className="p-5 rounded-xl bg-surface border border-border">
               <span className="font-mono text-[10px] uppercase tracking-wider text-primary font-bold mb-1 block">
@@ -119,18 +118,18 @@ const RecruiterPage = () => {
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-muted-foreground">{p.tagline}</p>
-                    <p className="font-mono text-[11px] text-muted-foreground/80">
-                      {p.tech.join(" · ")}
+                    <p className="font-mono text-[11px] text-muted-foreground">
+                      {p.technologies.join(" · ")}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    {p.live && (
-                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary !py-1.5 !px-3 !text-[11px]">
+                    {p.liveUrl && (
+                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !py-1.5 !px-3 !text-[11px]">
                         <ExternalLink size={12} /> Live
                       </a>
                     )}
-                    {p.github && (
-                      <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn-secondary !py-1.5 !px-3 !text-[11px]">
+                    {p.githubUrl && (
+                      <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary !py-1.5 !px-3 !text-[11px]">
                         <Github size={12} /> Code
                       </a>
                     )}

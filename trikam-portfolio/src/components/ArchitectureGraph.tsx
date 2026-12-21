@@ -1,11 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import type { XRayComponentNode } from "@/data/portfolioData";
-import { playClickSound } from "@/lib/audio";
+import type { ProjectArchitectureNode } from "@/data/portfolioData";
 
 interface ArchitectureGraphProps {
-  nodes: XRayComponentNode[];
+  nodes: ProjectArchitectureNode[];
   selectedIndex: number;
   onSelect: (index: number) => void;
 }
@@ -82,10 +81,7 @@ const ArchitectureGraph = ({ nodes, selectedIndex, onSelect }: ArchitectureGraph
             <motion.g
               key={node.id}
               whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
-              onClick={() => {
-                playClickSound(1050, 0.03);
-                onSelect(idx);
-              }}
+              onClick={() => onSelect(idx)}
               className="cursor-pointer"
               style={{ transformOrigin: `${svgWidth / 2}px ${y + nodeHeight / 2}px` }}
             >

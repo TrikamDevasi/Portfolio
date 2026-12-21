@@ -1,6 +1,4 @@
-import type { Project } from "@/components/ProjectCard";
-
-export interface XRayComponentNode {
+export interface ProjectArchitectureNode {
   id: string;
   label: string;
   layer: "Client" | "Network" | "Gateway" | "Middleware" | "Worker / Logic" | "Database" | "Response";
@@ -27,31 +25,53 @@ export interface EngineeringDecision {
   limitationOrNext: string;
 }
 
-export interface EnrichedProject extends Project {
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface VerifiedProject {
+  id: string;
   slug: string;
+  name: string;
+  tagline: string;
+  description: string;
   problem: string;
-  intendedUsers: string;
-  mainFunctionality: string;
-  xrayNodes: XRayComponentNode[];
+  solution: string;
+  features: string[];
+  technologies: string[];
+  category: "full-stack" | "ai-systems" | "realtime";
+  githubUrl: string;
+  liveUrl?: string;
+  screenshots: ProjectScreenshot[];
+  architecture: string[];
+  status: string;
+  featured: boolean;
+  tier: 1 | 2;
+  badgeText?: string;
+  hackathonName?: string;
+  deploymentNote?: string;
+  xrayNodes: ProjectArchitectureNode[];
   requestJourney: RequestJourneyStage[];
   engineeringDecisions: EngineeringDecision[];
 }
 
 export const PROFILE = {
   brand: "TRIKAM.DEV",
-  concept: "THE ENGINEERING UNIVERSE",
   name: "Trikam Devasi",
-  role: "Full-Stack Developer | Software Engineering Enthusiast",
-  tagline: "Building ideas into systems. Turning problems into products.",
-  statement: "I turn complex problems into simple, functional software.",
-  supporting: "Exploring the intersection of engineering, creativity, and technology.",
+  role: "Full-Stack Developer & B.Tech CSE Student",
+  tagline: "Designing full-stack systems cleanly from database schema to user interface.",
+  statement: "I build practical web applications, real-time multiplayer servers, and AI-assisted developer tools.",
+  supporting: "Computer Science Engineering undergraduate focused on clean TypeScript architecture, REST/WebSocket backends, and verifiable code.",
   location: "Ahmedabad, Gujarat, India",
   timezone: "IST (UTC+5:30)",
   education: {
     degree: "B.Tech in Computer Science & Engineering",
     institution: "Swaminarayan University, Kalol",
     period: "2025 — 2029",
-    status: "First-Year Undergraduate",
+    status: "Undergraduate Student",
   },
   email: "trikam.devasi.cg@gmail.com",
   availability: "Open to Software Engineering Internships · 2026",
@@ -62,530 +82,532 @@ export const PROFILE = {
     x: "https://x.com/TrikamDevasi16",
     youtube: "https://youtube.com/@trikamdevasi16?si=erOHjEcrcvh1mS6Z",
   },
-};
+} as const;
 
-export const VERIFIED_PROJECTS: EnrichedProject[] = [
+export const VERIFIED_PROJECTS: VerifiedProject[] = [
   {
-    slug: "skillsense-ai",
-    name: "SkillSense AI",
-    tagline: "AI-Assisted Skill Assessment & Career Intelligence Platform",
+    id: "priceiq",
+    slug: "priceiq",
+    name: "PriceIQ",
+    tagline: "Real-Time Dynamic Pricing & Session-Aware Personalization Engine",
+    description:
+      "Full-stack commerce telemetry platform built for Tic-Tech-Toe Hackathon (PS3), combining session event ingestion, rule-bounded dynamic pricing, and PyTorch ML recommendations.",
+    problem:
+      "Static e-commerce pricing ignores real-time inventory scarcity, velocity spikes, and session engagement signals.",
+    solution:
+      "Split high-frequency storefront event tracking, Express/Redis/MongoDB pricing rules, and a FastAPI + PyTorch recommendation microservice.",
+    features: [
+      "Deterministic MRP floor/ceiling pricing guardrails driven by stock velocity",
+      "Express REST gateway paired with ioredis telemetry caching and MongoDB persistence",
+      "Dedicated FastAPI + PyTorch Python microservice for demand scoring",
+      "Google OAuth 2.0 + JWT session handling via Passport",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "FastAPI",
+      "PyTorch",
+      "Groq SDK",
+    ],
     category: "full-stack",
+    githubUrl: "https://github.com/TrikamDevasi/tic_tech_toe-ecommerce-website-",
+    liveUrl: "https://tic-tech-toe-ecommerce-website.vercel.app/",
+    screenshots: [
+      {
+        src: "/projects/priceiq.jpg",
+        alt: "PriceIQ live dashboard showing real-time dynamic pricing trajectory and telemetry",
+        width: 1280,
+        height: 800,
+      },
+    ],
+    architecture: [
+      "React + TypeScript Client",
+      "↓ Telemetry & Catalog API",
+      "Express + Passport Backend",
+      "↓ ioredis Cache / Mongoose",
+      "FastAPI + PyTorch ML Service",
+    ],
+    status: "Live on Vercel",
+    featured: true,
     tier: 1,
-    status: "Active Development · 3rd Place SU Hackathon 2026",
-    hackathonName: "SU Hackathon 2026",
-    badgeText: "3rd Place Overall",
-    live: "https://skillsense-ai-seven.vercel.app/",
-    github: "https://github.com/TrikamDevasi/SkillSense_AI",
-    tech: ["Next.js", "Node.js", "Express", "MongoDB", "Redis", "OpenAI API", "TypeScript"],
-    description:
-      "Full-stack career assessment platform that conducts automated technical diagnostic tests and synthesizes multi-dimensional skill evaluations via LLM pipelines.",
-    problem:
-      "Students and early-career engineers struggle to get structured, objective diagnostic feedback on their technical readiness without synchronous bottlenecks.",
-    intendedUsers: "Computer Science students, hackathon builders, and self-taught developers benchmarking their skills.",
-    mainFunctionality:
-      "Conducts timed diagnostic assessments, queues multi-stage LLM evaluation jobs asynchronously via Redis, and stores structured skill reports in MongoDB.",
-    keyFeatures: [
-      "Asynchronous background task processing via Redis queue architecture",
-      "Dynamic prompt engineering with structured JSON schema outputs",
-      "JWT-based secure session management and profile progress tracking",
-      "Awarded 3rd Place at SU Hackathon 2026 (50+ teams)",
-    ],
-    architectureDetails: [
-      "Next.js Interactive Client",
-      "↓ RESTful Endpoints",
-      "Node.js & Express API Gateway",
-      "↓ Redis Message Broker",
-      "LLM Evaluation Worker Pipeline",
-      "↓ MongoDB Atlas Storage",
-      "Structured Report Synthesis",
-    ],
+    hackathonName: "Tic-Tech-Toe Hackathon · PS3",
+    badgeText: "Live Production",
     deploymentNote:
-      "Node.js backend with async Redis queuing to prevent HTTP request timeouts during multi-stage LLM evaluation.",
+      "React + TypeScript frontend (`frontend/`), Node/Express/Redis/MongoDB backend (`backend/`), and FastAPI ML scoring service (`ml-service/`).",
     xrayNodes: [
       {
         id: "client",
-        label: "Next.js Interactive Client",
+        label: "React + TypeScript Client",
         layer: "Client",
-        role: "Renders diagnostic quiz UI, manages assessment timers, and polls/renders structured skill reports.",
-        whyItExists: "Provides a fast, type-safe React interface for multi-step assessment flows.",
-        communicatesWith: "Sends authenticated REST requests to the Node.js & Express API Gateway.",
-        tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-        implementation: "Submits assessment payloads and renders structured JSON evaluation breakdowns.",
+        role: "Renders interactive storefront telemetry, pricing rules inspector, and real-time trajectory charts.",
+        whyItExists: "Visualizes how inventory depletion and session interactions translate into bounded prices.",
+        communicatesWith: "Calls Express API routes and renders live telemetry states.",
+        tech: ["React", "TypeScript", "Tailwind CSS", "TanStack Query"],
+        implementation: "Workspace directory `frontend/` built with React 18, Vite, and Recharts.",
       },
       {
         id: "gateway",
-        label: "Node.js & Express API Gateway",
+        label: "Express + Passport Backend",
         layer: "Gateway",
-        role: "Validates JWT sessions, sanitizes assessment submissions, and enqueues evaluation jobs.",
-        whyItExists: "Decouples client HTTP lifecycles from slow LLM API calls so requests return immediately.",
-        communicatesWith: "Pushes evaluation jobs to Redis and reads completed reports from MongoDB.",
-        tech: ["Node.js", "Express", "JWT"],
-        implementation: "Returns a job/assessment reference immediately while background workers process prompts.",
+        role: "Ingests catalog/session events, enforces Google OAuth + JWT auth, and coordinates pricing calculations.",
+        whyItExists: "Keeps pricing guardrails and auth enforcement strictly on the server.",
+        communicatesWith: "Reads/writes MongoDB via Mongoose, caches hot items in ioredis, and calls `ml-service/`.",
+        tech: ["Node.js", "Express", "Mongoose", "ioredis", "Passport"],
+        implementation: "Implemented in `backend/` with Groq SDK and JWT middleware.",
       },
       {
-        id: "redis",
-        label: "Redis Message Broker",
-        layer: "Middleware",
-        role: "Buffers assessment evaluation tasks in an asynchronous queue.",
-        whyItExists: "Prevents serverless/HTTP request timeouts when OpenAI evaluation takes several seconds.",
-        communicatesWith: "Bridges Express API Gateway and the LLM Evaluation Worker Pipeline.",
-        tech: ["Redis"],
-        implementation: "Holds queued evaluation jobs and status transitions until worker completion.",
-      },
-      {
-        id: "worker",
-        label: "LLM Evaluation Worker Pipeline",
+        id: "ml",
+        label: "FastAPI + PyTorch ML Service",
         layer: "Worker / Logic",
-        role: "Executes structured prompt templates against OpenAI API and validates JSON schema outputs.",
-        whyItExists: "Transforms raw user answers into deterministic, multi-dimensional skill scores.",
-        communicatesWith: "Consumes jobs from Redis and writes synthesized reports to MongoDB Atlas.",
-        tech: ["OpenAI API", "Node.js", "TypeScript"],
-        implementation: "Enforces structured JSON output schemas for reliable frontend rendering.",
-      },
-      {
-        id: "db",
-        label: "MongoDB Atlas Storage",
-        layer: "Database",
-        role: "Persists user profiles, assessment attempts, and generated skill reports.",
-        whyItExists: "Flexible document model fits nested skill-dimension evaluation reports naturally.",
-        communicatesWith: "Queried by Express API Gateway and updated by the Worker Pipeline.",
-        tech: ["MongoDB"],
-        implementation: "Stores user history and structured diagnostic report documents.",
+        role: "Computes personalized product affinity and demand elasticity scores.",
+        whyItExists: "Separates Python inference dependencies from the Node.js API lifecycle.",
+        communicatesWith: "Exposes scoring endpoints consumed by the Express backend.",
+        tech: ["FastAPI", "PyTorch", "Python"],
+        implementation: "Maintained in `ml-service/` inside the monorepo.",
       },
     ],
     requestJourney: [
       {
         step: 1,
-        title: "User Submits Assessment",
-        actor: "Next.js Client",
-        payload: "POST /api/assessments/submit { answers, track }",
-        detail: "User completes diagnostic questions and clicks Submit; client attaches JWT token.",
-      },
-      {
-        step: 2,
-        title: "Auth & Input Validation",
-        actor: "Express Middleware",
-        payload: "JWT verified · Schema checked",
-        detail: "Express validates user identity and ensures all required answer fields are present.",
-      },
-      {
-        step: 3,
-        title: "Async Job Enqueued",
-        actor: "Redis Broker",
-        payload: "LPUSH eval_queue { assessmentId, answers }",
-        detail: "Gateway pushes the job to Redis and returns 202 Accepted without blocking.",
-      },
-      {
-        step: 4,
-        title: "LLM Synthesis",
-        actor: "Evaluation Worker",
-        payload: "OpenAI Structured JSON Response",
-        detail: "Worker consumes the queued job, scores answers, and validates JSON output.",
-      },
-      {
-        step: 5,
-        title: "Report Persisted & Rendered",
-        actor: "MongoDB → Next.js UI",
-        payload: "200 OK { strengths, gaps, score }",
-        detail: "Report is saved in MongoDB Atlas and rendered on the user's dashboard.",
-      },
-    ],
-    engineeringDecisions: [
-      {
-        question: "Why introduce a Redis queue instead of calling OpenAI directly inside the POST handler?",
-        choice: "Asynchronous Redis job queue",
-        rationale: "Multi-stage LLM evaluations can exceed standard HTTP/serverless timeout thresholds and block Node's request flow.",
-        alternatives: "Direct synchronous HTTP call or client-side polling without a broker.",
-        limitationOrNext: "Adds operational dependency on Redis; next version would add WebSocket/SSE push notifications on job completion.",
-      },
-      {
-        question: "Why MongoDB for SkillSense AI?",
-        choice: "MongoDB document storage",
-        rationale: "Skill evaluation reports contain nested, variable-length arrays of recommendations and competency scores that map cleanly to JSON documents.",
-        alternatives: "PostgreSQL with JSONB columns.",
-        limitationOrNext: "Requires application-level schema validation to keep report shapes consistent.",
-      },
-    ],
-  },
-  {
-    slug: "game-hub",
-    name: "Game Hub",
-    tagline: "Real-Time Multiplayer Gaming Portal & WebSocket Room Engine",
-    category: "games",
-    tier: 1,
-    status: "Live Production · GitHub Pages",
-    live: "https://trikamdevasi.github.io/game-portal",
-    github: "https://github.com/TrikamDevasi/game-portal",
-    tech: ["React", "Node.js", "Socket.io", "Express", "Tailwind CSS"],
-    description:
-      "Real-time multiplayer browser gaming platform supporting simultaneous player rooms with synchronized state management and low-latency event broadcasting.",
-    problem:
-      "Browser-based multiplayer games desynchronize easily if clients mutate game state independently without an authoritative server.",
-    intendedUsers: "Casual players looking for instant room-based multiplayer browser games with zero installation.",
-    mainFunctionality:
-      "Creates isolated Socket.io rooms, validates player moves on a server-authoritative state machine, and broadcasts synchronized updates.",
-    keyFeatures: [
-      "Room-based matchmaking and instant lobby creation",
-      "Server-authoritative state machine preventing client-side desync",
-      "Responsive interactive game board with real-time turn notifications",
-      "Deployed and playable online via GitHub Pages",
-    ],
-    architectureDetails: [
-      "React Client (Browser Canvas)",
-      "↓ Socket.io Event Stream",
-      "Node.js Socket Gateway",
-      "↓ Room-Based Namespacing",
-      "Server State Machine",
-      "↓ Low-Latency Broadcast",
-      "Connected Players (Synchronized)",
-    ],
-    deploymentNote:
-      "Socket.io room architecture maintaining consistent game state across concurrent multiplayer sessions.",
-    xrayNodes: [
-      {
-        id: "client",
-        label: "React Game Client",
-        layer: "Client",
-        role: "Captures player moves, renders board state, and subscribes to Socket.io room events.",
-        whyItExists: "Provides instant visual feedback while delegating canonical state to the server.",
-        communicatesWith: "Maintains a persistent bidirectional WebSocket connection to Node.js.",
-        tech: ["React", "Tailwind CSS", "Socket.io Client"],
-        implementation: "Emits move intents and re-renders deterministically on server state broadcasts.",
-      },
-      {
-        id: "gateway",
-        label: "Node.js Socket Gateway",
-        layer: "Gateway",
-        role: "Handles room joins, player disconnects, and routes events to the proper room namespace.",
-        whyItExists: "Isolates concurrent games so room A events never leak into room B.",
-        communicatesWith: "Passes validated socket events to the Server State Machine.",
-        tech: ["Node.js", "Express", "Socket.io"],
-        implementation: "Uses Socket.io room IDs (`socket.join(roomId)`) for scoped broadcasts.",
-      },
-      {
-        id: "state",
-        label: "Server State Machine",
-        layer: "Worker / Logic",
-        role: "Validates turn order, move legality, and win/draw conditions.",
-        whyItExists: "Prevents race conditions and client-side tampering or state drift.",
-        communicatesWith: "Emits authoritative state snapshots back through Socket.io.",
-        tech: ["Node.js"],
-        implementation: "Rejects out-of-turn moves before broadcasting the next board state.",
-      },
-    ],
-    requestJourney: [
-      {
-        step: 1,
-        title: "Player Emits Move",
+        title: "Session Event Recorded",
         actor: "React Client",
-        payload: "socket.emit('makeMove', { roomId, cell })",
-        detail: "Player clicks a board cell; client sends intent over WebSocket.",
+        payload: "GET /api/price?id=trailpack-28l",
+        detail: "Client records product view velocity and queries the recommended bounded price.",
       },
       {
         step: 2,
-        title: "Room Routing",
-        actor: "Socket.io Gateway",
-        payload: "Room #A4F2 · Player 1",
-        detail: "Server identifies the player's room and active turn state.",
+        title: "Cache & Inventory Guardrail",
+        actor: "Express + ioredis",
+        payload: "Stock: 2 units · Bounded within [Floor, MRP]",
+        detail: "Backend checks stock scarcity and clamps price adjustments within configured MRP bounds.",
       },
       {
         step: 3,
-        title: "Authoritative Validation",
-        actor: "Server State Machine",
-        payload: "Turn valid · Cell empty · Update board",
-        detail: "State machine applies the move and checks win/draw conditions.",
-      },
-      {
-        step: 4,
-        title: "Room Broadcast",
-        actor: "Connected Clients",
-        payload: "io.to(roomId).emit('stateUpdate', board)",
-        detail: "All players in the room receive the identical updated board simultaneously.",
+        title: "Decision Logged & Rendered",
+        actor: "MongoDB → UI",
+        payload: "200 OK · Audit rule logged",
+        detail: "Frontend renders updated price alongside the triggered rule explanation.",
       },
     ],
     engineeringDecisions: [
       {
-        question: "Why Socket.io instead of HTTP polling?",
-        choice: "Bidirectional WebSockets via Socket.io",
-        rationale: "Multiplayer turn-based games require instant push updates to all room participants without polling overhead.",
-        alternatives: "Short-interval REST polling or raw WebSocket without room abstractions.",
-        limitationOrNext: "In-memory room state resets on server restart; v2 would persist active rooms in Redis.",
+        question: "Why keep ML inference in FastAPI separately from Express?",
+        choice: "Separate Python FastAPI microservice",
+        rationale: "PyTorch model execution runs natively in Python without blocking the Express event loop.",
+        alternatives: "Executing JavaScript heuristics solely inside Node.js.",
+        limitationOrNext: "Requires running both Node and Python services when full ML inference is enabled.",
       },
     ],
   },
   {
+    id: "ryyvora-ai",
+    slug: "ryyvora-ai",
+    name: "Ryyvora AI",
+    tagline: "Workforce Outcome Intelligence Platform (SIH 2026)",
+    description:
+      "Full-stack Next.js and Express platform built with Team Quantum Coders for Smart India Hackathon 2026 (PS SIH26135) to track vocational skilling outcomes and Skill Passports.",
+    problem:
+      "Vocational training institutes stop tracking students after course completion, leaving skill directorates without longitudinal employment or wage data.",
+    solution:
+      "Structured Next.js + Express + MongoDB + ioredis pipeline issuing verifiable Skill Passports and cohort analytics.",
+    features: [
+      "Full-stack monorepo with Next.js (`frontend/`) and Express 5 (`backend/`)",
+      "CSV batch parsing (`csv-parse`), document extraction (`mammoth`), and Cloudinary media uploads",
+      "Rate-limited Express API using `helmet`, `jsonwebtoken`, `zod`, and `ioredis`",
+      "Groq SDK workflows for skill matching and cohort summaries",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Zustand",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "Groq SDK",
+    ],
+    category: "ai-systems",
+    githubUrl: "https://github.com/TrikamDevasi/RyyvoraAi",
+    liveUrl: "https://ryyvora-ai.vercel.app/",
+    screenshots: [
+      {
+        src: "/projects/ryyvora-ai.jpg",
+        alt: "Ryyvora AI Workforce Outcome Intelligence homepage",
+        width: 1280,
+        height: 800,
+      },
+    ],
+    architecture: [
+      "Next.js App Router + Zustand",
+      "↓ Secured REST API",
+      "Express 5 + Helmet + JWT",
+      "↓ ioredis + Groq SDK",
+      "MongoDB + Cloudinary",
+    ],
+    status: "Live on Vercel",
+    featured: true,
+    tier: 1,
+    hackathonName: "Smart India Hackathon 2026 · SIH26135",
+    badgeText: "Live Production",
+    deploymentNote:
+      "Evolved with Team Quantum Coders (`TEAM_QUANTUM_CODERS-SU-`) into a full-stack Next.js + Express 5 + MongoDB + Redis system.",
+    xrayNodes: [
+      {
+        id: "client",
+        label: "Next.js + Zustand Client",
+        layer: "Client",
+        role: "Delivers role-based dashboards, Skill Passport verification views, and analytics.",
+        whyItExists: "Supports multi-stakeholder workflows (trainees, institutes, directorates).",
+        communicatesWith: "Consumes validated REST endpoints on Express 5.",
+        tech: ["Next.js", "React", "TypeScript", "Zustand", "Recharts"],
+        implementation: "Located in `frontend/` using React 19 and Next.js App Router.",
+      },
+      {
+        id: "backend",
+        label: "Express 5 + Security Middleware",
+        layer: "Gateway",
+        role: "Enforces JWT sessions, request validation (`zod`), security headers (`helmet`), and rate limiting.",
+        whyItExists: "Protects multi-role training records and verification hashes.",
+        communicatesWith: "Connects to MongoDB via Mongoose, ioredis, Cloudinary, and Groq SDK.",
+        tech: ["Express", "Mongoose", "ioredis", "Groq SDK", "Zod"],
+        implementation: "Implemented in `backend/` with CSV/DOCX ingestion routes.",
+      },
+    ],
+    requestJourney: [
+      {
+        step: 1,
+        title: "Verify Skill Passport",
+        actor: "Next.js Client",
+        payload: "GET /api/passports/verify/:hash",
+        detail: "Public verifier queries credential hash and trainee outcome record.",
+      },
+      {
+        step: 2,
+        title: "Cache Lookup & DB Verification",
+        actor: "Express + ioredis + MongoDB",
+        payload: "Passport record + NSQF alignment",
+        detail: "Backend checks Redis cache / MongoDB and returns signed metadata.",
+      },
+    ],
+    engineeringDecisions: [
+      {
+        question: "Why combine Mongoose with explicit Zod validation?",
+        choice: "Schema validation at HTTP boundary (`zod`) + DB layer (`mongoose`)",
+        rationale: "Rejects malformed CSV/form payloads before database writes or LLM calls.",
+        alternatives: "Relying solely on Mongoose errors.",
+        limitationOrNext: "Requires keeping frontend and backend TypeScript DTOs aligned.",
+      },
+    ],
+  },
+  {
+    id: "agenttrio",
+    slug: "agenttrio",
+    name: "AgentTrio",
+    tagline: "Multi-Agent Event Planner with Deterministic Validation Loop",
+    description:
+      "TypeScript multi-agent event planning system coordinating three distinct roles—Mastermind, Workhorse, and Devil's Advocate—with deterministic schedule & budget auditing.",
+    problem:
+      "Single-prompt LLM event plans commonly hallucinate overlapping schedules, arithmetic budget errors, and missing contingency steps.",
+    solution:
+      "Chained three specialized agent passes (`@google/genai`) through deterministic TypeScript math/clash validators and a Round 2 revision loop.",
+    features: [
+      "Three-role agent architecture: Mastermind, Workhorse, Devil's Advocate",
+      "Deterministic TypeScript clash and budget sum validators",
+      "Express backend + Supabase persistence + React UI",
+      "Interactive command palette & live agent workflow tracer",
+    ],
+    technologies: ["React", "TypeScript", "Express", "Google GenAI", "Supabase", "Tailwind CSS"],
+    category: "ai-systems",
+    githubUrl: "https://github.com/TrikamDevasi/AgentTrio",
+    liveUrl: "https://agenttrio.vercel.app/",
+    screenshots: [
+      {
+        src: "/projects/agenttrio.jpg",
+        alt: "AgentTrio multi-agent event planner workflow overview",
+        width: 1280,
+        height: 800,
+      },
+    ],
+    architecture: [
+      "React + TypeScript Client",
+      "↓ Express Orchestrator",
+      "Mastermind → Workhorse",
+      "↓ Deterministic Validator",
+      "Devil's Advocate Re-Audit → Supabase",
+    ],
+    status: "Live on Vercel",
+    featured: true,
+    tier: 1,
+    badgeText: "Live Production",
+    deploymentNote:
+      "Deployed on Vercel with Google GenAI orchestration, deterministic TS guardrails, and Supabase persistence.",
+    xrayNodes: [
+      {
+        id: "agents",
+        label: "3-Agent Pipeline + Validator",
+        layer: "Worker / Logic",
+        role: "Generates draft schedule/budget, audits clashes, and forces bounded Round 2 fixes.",
+        whyItExists: "Prevents unchecked single-shot AI arithmetic or timeline hallucinations.",
+        communicatesWith: "Stores verified plans in Supabase.",
+        tech: ["TypeScript", "Google GenAI", "Express", "Supabase"],
+        implementation: "Deterministic validation checks run between Workhorse output and Devil's Advocate review.",
+      },
+    ],
+    requestJourney: [
+      {
+        step: 1,
+        title: "Generate Draft Plan",
+        actor: "Mastermind + Workhorse",
+        payload: "Schedule blocks + budget breakdown",
+        detail: "Agents draft event timeline and itemized allocations.",
+      },
+      {
+        step: 2,
+        title: "Audit & Revise",
+        actor: "Devil's Advocate + Validator",
+        payload: "Zero timing clashes · Math verified",
+        detail: "Deterministic validator flags errors and triggers Round 2 correction before approval.",
+      },
+    ],
+    engineeringDecisions: [
+      {
+        question: "Why add deterministic validators alongside an LLM critic?",
+        choice: "Deterministic TypeScript checks + bounded re-audit loop",
+        rationale: "LLMs still miss arithmetic errors reliably caught by TypeScript assertions.",
+        alternatives: "Trusting raw LLM JSON output.",
+        limitationOrNext: "Multi-pass loops increase total generation latency vs. a single prompt.",
+      },
+    ],
+  },
+  {
+    id: "kanso-market",
+    slug: "kanso-market",
+    name: "Kanso Market",
+    tagline: "Full-Stack Next.js E-Commerce Storefront & Inventory Console",
+    description:
+      "Editorial Next.js App Router e-commerce platform backed by MongoDB/Mongoose, signed HS256 JWT HttpOnly cookies (`jose`), and atomic checkout stock decrements.",
+    problem:
+      "Basic storefront tutorials trust client-supplied cart totals and lack concurrency-safe inventory updates at checkout.",
+    solution:
+      "Server-authoritative checkout computing totals from MongoDB catalog prices with atomic `$gte` stock decrements and `jose` JWT sessions.",
+    features: [
+      "Signed HS256 JWT auth stored in `HttpOnly`, `SameSite=Lax` cookies via `jose`",
+      "Full-text search, category filtering, price bounds, and multi-criteria sorting",
+      "Atomic MongoDB `$gte` stock decrements and pending-order cancellation stock restore",
+      "Server-persisted wishlist and localStorage guest cart hydration (`useSyncExternalStore`)",
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "MongoDB", "Mongoose", "JWT (jose)", "Zod"],
+    category: "full-stack",
+    githubUrl: "https://github.com/TrikamDevasi/e-commerce-nextJs-",
+    liveUrl: "https://e-commerce-theta-one-51.vercel.app/",
+    screenshots: [
+      {
+        src: "/projects/kanso-market.jpg",
+        alt: "Kanso Market editorial e-commerce homepage",
+        width: 1280,
+        height: 800,
+      },
+    ],
+    architecture: [
+      "Next.js App Router UI",
+      "↓ Route Handlers + Zod",
+      "JWT (`jose`) HttpOnly Auth",
+      "↓ Authoritative Checkout",
+      "MongoDB + Atomic Stock Guards",
+    ],
+    status: "Live on Vercel",
+    featured: true,
+    tier: 2,
+    deploymentNote:
+      "Built with Next.js App Router, TypeScript, Tailwind CSS, Mongoose, jose, bcryptjs, and Zod.",
+    xrayNodes: [
+      {
+        id: "checkout",
+        label: "Server Checkout + Atomic Stock",
+        layer: "Database",
+        role: "Recalculates prices from DB and executes `$gte` stock decrements atomically.",
+        whyItExists: "Prevents overselling and client-side price tampering.",
+        communicatesWith: "Authenticated via `jose` HttpOnly JWT cookies.",
+        tech: ["Next.js", "MongoDB", "Mongoose", "Zod"],
+        implementation: "Rejects order creation if any item stock falls below requested quantity.",
+      },
+    ],
+    requestJourney: [
+      {
+        step: 1,
+        title: "Submit Order",
+        actor: "Checkout Form",
+        payload: "POST /api/orders (items, shipping)",
+        detail: "Client submits cart item IDs and quantities with session cookie.",
+      },
+      {
+        step: 2,
+        title: "Price Lookup & Atomic Decrement",
+        actor: "Route Handler + MongoDB",
+        payload: "Authoritative DB total · Stock decremented",
+        detail: "Server verifies prices and commits order atomically.",
+      },
+    ],
+    engineeringDecisions: [
+      {
+        question: "Why use `jose` HttpOnly cookies instead of `localStorage` JWTs?",
+        choice: "Signed HS256 JWT in `HttpOnly`, `SameSite=Lax` cookies",
+        rationale: "Mitigates XSS token theft and works seamlessly in Next.js Server Components.",
+        alternatives: "Client `localStorage` tokens.",
+        limitationOrNext: "Simulated checkout state for portfolio demonstration (no live payment gateway).",
+      },
+    ],
+  },
+  {
+    id: "chess-multiplayer",
+    slug: "chess-multiplayer",
+    name: "Chess Online Multiplayer",
+    tagline: "WebSocket Multiplayer Server with Server-Side Move Validation",
+    description:
+      "Real-time two-player chess application built on Node.js, Express, Socket.io, and `chess.js` with room IDs, full legal-move enforcement, and spectator mode.",
+    problem:
+      "Browser games that validate moves only on the client easily desync between tabs or permit illegal moves.",
+    solution:
+      "Centralized move validation using `chess.js` on the Node.js Socket.io server before broadcasting authoritative board state to each room.",
+    features: [
+      "Full chess rule enforcement via `chess.js` (castling, en passant, promotion)",
+      "Socket.io room IDs with spectator mode when a match is full",
+      "Check, checkmate, stalemate detection, and move history tracking",
+      "Documented with `API.md`, `SECURITY.md`, and `CONTRIBUTING.md`",
+    ],
+    technologies: ["Node.js", "Express", "Socket.io", "chess.js", "JavaScript"],
+    category: "realtime",
+    githubUrl: "https://github.com/TrikamDevasi/chess-multiplayer",
+    screenshots: [],
+    architecture: [
+      "Browser Chess UI",
+      "↓ Socket.io Room Events",
+      "Node.js + Express Server",
+      "↓ Server-Authoritative Rules",
+      "chess.js Validation & Room Broadcast",
+    ],
+    status: "Source Verified · Local Node Server",
+    featured: false,
+    tier: 2,
+    deploymentNote:
+      "Designed to run locally via `npm start` (`localhost:3000`); source, API docs, and room logic verified on GitHub.",
+    xrayNodes: [
+      {
+        id: "server",
+        label: "Socket.io + chess.js Server",
+        layer: "Worker / Logic",
+        role: "Validates every move intent against `chess.js` rules and manages room spectators.",
+        whyItExists: "Prevents illegal state mutations and keeps both boards strictly synchronized.",
+        communicatesWith: "Broadcasts canonical moves to players and spectators inside each room.",
+        tech: ["Node.js", "Express", "Socket.io", "chess.js"],
+        implementation: "Server rejects invalid moves and detects checkmate/stalemate transitions.",
+      },
+    ],
+    requestJourney: [
+      {
+        step: 1,
+        title: "Emit Move Intent",
+        actor: "Player Client",
+        payload: "Socket event { roomId, from, to }",
+        detail: "Client sends piece move intent over Socket.io.",
+      },
+      {
+        step: 2,
+        title: "Validate & Broadcast",
+        actor: "Node + chess.js",
+        payload: "Legal move verified → Room update",
+        detail: "Server updates FEN state and emits to room participants and spectators.",
+      },
+    ],
+    engineeringDecisions: [
+      {
+        question: "Why run `chess.js` on the Node.js server instead of only on the client?",
+        choice: "Server-authoritative `chess.js` validation",
+        rationale: "Single source of truth guarantees two browsers never disagree on legal moves or draws.",
+        alternatives: "Client-side validation only.",
+        limitationOrNext: "Rooms reside in server memory and reset when the Node process restarts.",
+      },
+    ],
+  },
+  {
+    id: "cinephiles-watch",
     slug: "cinephiles-watch",
     name: "Cinephiles Watch",
-    tagline: "Movie Discovery & Cinematic Exploration Web App",
-    category: "frontend",
-    tier: 2,
-    status: "Live Production · Render",
-    live: "https://cinephiles-watch-react-js.onrender.com/",
-    github: "https://github.com/TrikamDevasi/cinephiles-watch-react.js-.git",
-    figma: "https://www.figma.com/proto/ZRRy0ASHhexMkGPwNhUDQK/Untitled?page-id=0%3A1&team_id=1583156995664834349&node-id=1003-43&t=m9PW1ljhrDRXTmxL-1",
-    tech: ["React", "Tailwind CSS", "TMDB API", "React Router", "Figma"],
+    tagline: "Next.js Movie & TV Companion with MongoDB & Multi-AI Discovery",
     description:
-      "Feature-packed movie exploration platform integrating TMDB API to deliver fast movie discovery, category browsing, and trailer details.",
+      "Next.js 14 App Router media platform integrating TMDB discovery, HLS playback, MongoDB reviews, NextAuth sessions, Upstash Redis rate limiting, and AI recommendations.",
     problem:
-      "Finding movies by genre, rating, and trailer previews often requires navigating cluttered, slow media portals.",
-    intendedUsers: "Film enthusiasts browsing trending releases, ratings, and trailers.",
-    mainFunctionality:
-      "Debounced real-time TMDB search, genre/rating filtering, and responsive Figma-to-React interface.",
-    keyFeatures: [
-      "Debounced real-time search with instant query results",
-      "Dynamic genre and rating filtering across thousands of titles",
-      "Fully responsive mobile-friendly UI crafted from custom Figma designs",
-      "Live deployment hosted on Render",
+      "Movie discovery sites fragment watch-provider availability, community reviews, and personalized recommendations across slow pages.",
+    solution:
+      "Unified Next.js 14 App Router application with MongoDB models, NextAuth auth, Upstash Redis ratelimiting, and multi-provider AI endpoints.",
+    features: [
+      "Next.js 14 App Router (`app/`, `middleware.js`, `models/`) with NextAuth sessions",
+      "MongoDB + Mongoose persistence for community reviews and user watchlists",
+      "Upstash Redis rate limiting protecting AI breakdown & mood-wizard routes",
+      "HLS video streaming (`hls.js`) and Zustand state management",
     ],
-    xrayNodes: [
-      {
-        id: "ui",
-        label: "React + Figma Design System",
-        layer: "Client",
-        role: "Renders responsive movie grids, detail views, and debounced search bar.",
-        whyItExists: "Translates custom Figma layouts into fast reusable React components.",
-        communicatesWith: "Triggers debounced TMDB API fetches via React Router params.",
-        tech: ["React", "Tailwind CSS", "Figma"],
-        implementation: "Uses debounced search input to avoid redundant API calls per keystroke.",
-      },
-      {
-        id: "tmdb",
-        label: "TMDB REST Integration",
-        layer: "Network",
-        role: "Fetches movie metadata, posters, genres, and trailer keys.",
-        whyItExists: "Provides up-to-date catalog data without maintaining a custom media database.",
-        communicatesWith: "Returns JSON movie payloads to React state.",
-        tech: ["TMDB API", "React Router"],
-        implementation: "Handles loading states and missing poster fallbacks cleanly.",
-      },
-    ],
-    requestJourney: [
-      { step: 1, title: "User Types Query", actor: "Search Input", payload: "query = 'Interstellar'", detail: "Debounce timer waits before firing network request." },
-      { step: 2, title: "TMDB Fetch", actor: "TMDB API", payload: "GET /search/movie?query=...", detail: "Retrieves matching titles, ratings, and poster paths." },
-      { step: 3, title: "Grid Render", actor: "React UI", payload: "Filtered Movie Cards", detail: "Updates responsive grid with trailer and detail links." },
-    ],
-    engineeringDecisions: [
-      {
-        question: "Why debounce search queries?",
-        choice: "Input debouncing",
-        rationale: "Prevents firing an external TMDB request on every single keystroke and avoids out-of-order response races.",
-        alternatives: "Submit-only search button.",
-        limitationOrNext: "Next version would add client-side query caching with TanStack Query.",
-      },
-    ],
-  },
-  {
-    slug: "expense-manager",
-    name: "Expense Manager",
-    tagline: "Full-Stack Financial Dashboard & Budget Tracking Application",
+    technologies: ["Next.js", "MongoDB", "Mongoose", "NextAuth", "Upstash Redis", "Zustand", "HLS.js"],
     category: "full-stack",
-    tier: 2,
-    status: "Live Production · Netlify",
-    live: "https://expense-management-odoo.netlify.app/",
-    github: "https://github.com/Trikamcg/expense_management/tree/main/project",
-    tech: ["Node.js", "Express", "MongoDB", "JWT", "JavaScript", "CSS3"],
-    description:
-      "Secure budget management system with category-wise expenditure analytics, MongoDB persistence, and responsive transaction logging.",
-    problem:
-      "Tracking daily expenses across categories without aggregation makes monthly budgeting error-prone.",
-    intendedUsers: "Students and individuals tracking personal income and category spending.",
-    mainFunctionality:
-      "JWT-protected expense CRUD, MongoDB aggregation pipelines for category totals, and visual spending summaries.",
-    keyFeatures: [
-      "JWT authentication with protected RESTful API routes",
-      "MongoDB aggregation pipeline for category summaries and historical analysis",
-      "Interactive data visualizations for spending breakdown",
-      "Live production deployment on Netlify",
+    githubUrl: "https://github.com/TrikamDevasi/cinephiles-watch-react.js-",
+    screenshots: [],
+    architecture: [
+      "Next.js 14 App Router UI",
+      "↓ middleware.js + NextAuth",
+      "API Routes + Upstash Rate Limit",
+      "↓ Mongoose Models",
+      "MongoDB + TMDB / AI Providers",
     ],
+    status: "Demo Unavailable · Source on GitHub",
+    featured: false,
+    tier: 2,
+    deploymentNote:
+      "Live free-tier deployment timed out during verification; source code (`app/`, `models/`, `package.json`) is publicly available on GitHub.",
     xrayNodes: [
       {
-        id: "auth",
-        label: "JWT Auth Middleware",
+        id: "nextjs",
+        label: "Next.js 14 + Upstash Ratelimit",
         layer: "Middleware",
-        role: "Verifies bearer tokens before allowing access to user expense records.",
-        whyItExists: "Ensures each user can only read and mutate their own financial entries.",
-        communicatesWith: "Attaches decoded user ID to Express request context.",
-        tech: ["JWT", "Express"],
-        implementation: "Rejects unauthenticated or malformed tokens with 401 status.",
-      },
-      {
-        id: "agg",
-        label: "MongoDB Aggregation Pipeline",
-        layer: "Database",
-        role: "Groups transactions by category and date range on the database server.",
-        whyItExists: "Avoids transferring every raw transaction just to compute totals in the browser.",
-        communicatesWith: "Returns summarized category totals to Express controllers.",
-        tech: ["MongoDB", "Node.js"],
-        implementation: "Uses `$match` and `$group` stages scoped by authenticated userId.",
+        role: "Protects API routes with NextAuth session checks and Upstash sliding-window rate limits.",
+        whyItExists: "Prevents quota abuse on multi-provider AI endpoints (Groq, Gemini, OpenAI).",
+        communicatesWith: "Reads/writes user reviews and watchlists via Mongoose.",
+        tech: ["Next.js", "NextAuth", "Upstash Redis", "Mongoose"],
+        implementation: "Verified in `package.json`, `middleware.js`, and `models/`.",
       },
     ],
     requestJourney: [
-      { step: 1, title: "Log Expense", actor: "Dashboard Client", payload: "POST /api/expenses { amount, category }", detail: "User submits new expense with JWT header." },
-      { step: 2, title: "Token & Payload Check", actor: "Express Middleware", payload: "userId verified", detail: "Middleware validates token and numeric amount." },
-      { step: 3, title: "Persist & Aggregate", actor: "MongoDB", payload: "Insert + $group summary", detail: "Stores entry and returns updated category totals." },
+      {
+        step: 1,
+        title: "Middleware & Auth Guard",
+        actor: "NextAuth + middleware.js",
+        payload: "Session check",
+        detail: "Verifies authenticated user before mutating reviews or invoking AI wizards.",
+      },
+      {
+        step: 2,
+        title: "Rate-Limited Response",
+        actor: "Upstash Redis + MongoDB",
+        payload: "200 OK JSON",
+        detail: "Returns throttled AI breakdown or stored watchlist entries.",
+      },
     ],
     engineeringDecisions: [
       {
-        question: "Why compute category summaries in MongoDB aggregation?",
-        choice: "Database-side aggregation",
-        rationale: "Keeps API payloads small and offloads grouping math from the browser.",
-        alternatives: "Fetching all records and reducing in JavaScript.",
-        limitationOrNext: "Would add CSV export and recurring-expense rules in v2.",
-      },
-    ],
-  },
-  {
-    slug: "tic-tech-toe",
-    name: "Tic Tech Toe (E-Commerce)",
-    tagline: "Full-Stack Tech Storefront with PostgreSQL & Docker",
-    category: "full-stack",
-    tier: 2,
-    status: "Containerized Full-Stack · GitHub",
-    github: "https://github.com/TrikamDevasi/tic_tech_toe-ecommerce-website-.git",
-    tech: ["React", "PostgreSQL", "Express", "Docker", "Node.js"],
-    description:
-      "Comprehensive e-commerce application featuring product catalog indexing, cart operations, user authentication, and containerized Docker setup.",
-    problem:
-      "E-commerce carts, users, and orders have strict relational integrity requirements that break easily without foreign keys.",
-    intendedUsers: "Shoppers browsing tech products and developers running reproducible local stacks.",
-    mainFunctionality:
-      "Relational PostgreSQL schema for products/orders, Google OAuth 2.0 sign-in, and Docker Compose orchestration.",
-    keyFeatures: [
-      "Relational PostgreSQL database schema design for products and orders",
-      "Google OAuth 2.0 social sign-in integration",
-      "Docker Compose containerization for isolated development and deployment",
-      "Modular REST backend architecture with Express",
-    ],
-    xrayNodes: [
-      {
-        id: "docker",
-        label: "Docker Compose Stack",
-        layer: "Gateway",
-        role: "Orchestrates Express API and PostgreSQL containers with reproducible env setup.",
-        whyItExists: "Eliminates 'works on my machine' database version mismatches.",
-        communicatesWith: "Connects backend service to isolated PostgreSQL volume.",
-        tech: ["Docker", "Node.js"],
-        implementation: "Multi-service compose configuration for backend + database.",
-      },
-      {
-        id: "pg",
-        label: "PostgreSQL Relational Schema",
-        layer: "Database",
-        role: "Enforces foreign-key relationships between users, products, carts, and orders.",
-        whyItExists: "Financial/order data requires ACID transactions and relational consistency.",
-        communicatesWith: "Queried by Express REST controllers.",
-        tech: ["PostgreSQL"],
-        implementation: "Normalized tables for catalog items, cart line items, and orders.",
-      },
-    ],
-    requestJourney: [
-      { step: 1, title: "OAuth Sign-In", actor: "React + Google OAuth 2.0", payload: "OAuth Callback Token", detail: "User authenticates without managing a separate password." },
-      { step: 2, title: "Cart & Order Mutation", actor: "Express REST API", payload: "POST /api/orders", detail: "Validates stock and user session." },
-      { step: 3, title: "Relational Commit", actor: "PostgreSQL", payload: "Order + Line Items committed", detail: "Persists relational order records atomically." },
-    ],
-    engineeringDecisions: [
-      {
-        question: "Why PostgreSQL over MongoDB for Tic Tech Toe?",
-        choice: "PostgreSQL",
-        rationale: "Orders, line items, and user accounts have clear relational constraints where ACID guarantees matter.",
-        alternatives: "MongoDB with embedded order arrays.",
-        limitationOrNext: "Would add Stripe/Razorpay webhook verification for live checkout.",
-      },
-    ],
-  },
-  {
-    slug: "netflix-interface",
-    name: "Netflix Web Interface",
-    tagline: "UI Recreation with Dynamic Previews & TMDB Data",
-    category: "other",
-    tier: 3,
-    status: "Live Demo · Netlify",
-    github: "https://github.com/TrikamDevasi/netflix-clone",
-    live: "https://trikam-netflix-clone.netlify.app/",
-    tech: ["React", "Firebase", "TMDB API", "Tailwind CSS"],
-    description:
-      "Frontend recreation of the Netflix streaming interface focusing on cinematic layouts, trailer modals, and TMDB media feeds.",
-    problem: "Practicing complex horizontal carousel layouts, backdrop gradients, and auth state.",
-    intendedUsers: "Frontend showcase visitors.",
-    mainFunctionality: "Dynamic banner backdrops, category carousels, Firebase auth, and trailer modals.",
-    keyFeatures: [
-      "Dynamic banner backdrop and row-based movie carousels",
-      "Trailer preview integration and responsive video modals",
-      "State persistence with Firebase and React Hooks",
-    ],
-    xrayNodes: [
-      {
-        id: "ui",
-        label: "React Carousel & Modal UI",
-        layer: "Client",
-        role: "Renders horizontal media rows and trailer preview modals.",
-        whyItExists: "Demonstrates responsive media-heavy layout engineering.",
-        communicatesWith: "Fetches TMDB categories and syncs auth with Firebase.",
-        tech: ["React", "Tailwind CSS", "Firebase"],
-        implementation: "Custom row components parameterized by TMDB endpoint.",
-      },
-    ],
-    requestJourney: [
-      { step: 1, title: "Load Category Feeds", actor: "React Client", payload: "TMDB Genre Endpoints", detail: "Fetches trending and genre rows in parallel." },
-      { step: 2, title: "Open Trailer Modal", actor: "Modal Player", payload: "YouTube Trailer Key", detail: "Renders embedded preview on card click." },
-    ],
-    engineeringDecisions: [
-      {
-        question: "Why parameterize row components by TMDB endpoint?",
-        choice: "Reusable Row component",
-        rationale: "Avoids duplicating fetch and scroll logic across 6+ media categories.",
-        alternatives: "Separate components per genre.",
-        limitationOrNext: "Built as a UI recreation exercise; no video streaming backend.",
-      },
-    ],
-  },
-  {
-    slug: "amazon-storefront",
-    name: "Amazon Storefront UI",
-    tagline: "E-Commerce Shopping Cart & Checkout Interface",
-    category: "other",
-    tier: 3,
-    status: "Live Demo · Netlify",
-    github: "https://github.com/TrikamDevasi/amazon-clone",
-    live: "https://trikam-amazon-clone.netlify.app/",
-    tech: ["React", "Firebase", "Context API", "CSS Grid"],
-    description:
-      "Frontend store implementation simulating the Amazon shopping flow, user authentication state, and cart subtotal calculation.",
-    problem: "Managing global cart state and subtotal calculations cleanly across product grids and checkout.",
-    intendedUsers: "Frontend showcase visitors.",
-    mainFunctionality: "React Context API cart reducer, Firebase auth, and responsive product grid.",
-    keyFeatures: [
-      "Cart state management using React Context API",
-      "Firebase authentication and user profile session handling",
-      "Responsive product grid with pricing calculations",
-    ],
-    xrayNodes: [
-      {
-        id: "ctx",
-        label: "React Context Cart Reducer",
-        layer: "Client",
-        role: "Manages add/remove/quantity actions and computes live cart subtotals.",
-        whyItExists: "Keeps navbar badge and checkout summary synchronized without prop drilling.",
-        communicatesWith: "Dispatches actions from product cards and checkout page.",
-        tech: ["React", "Context API", "Firebase"],
-        implementation: "Reducer-backed Context provider wrapping storefront routes.",
-      },
-    ],
-    requestJourney: [
-      { step: 1, title: "Add to Cart", actor: "Product Card", payload: "ADD_TO_BASKET", detail: "Dispatches item to Context reducer." },
-      { step: 2, title: "Recalculate Subtotal", actor: "Cart Selector", payload: "Updated count & total", detail: "Updates header badge and checkout summary." },
-    ],
-    engineeringDecisions: [
-      {
-        question: "Why React Context + Reducer?",
-        choice: "Context API",
-        rationale: "Lightweight built-in state management sufficient for cart and auth without extra bundle overhead.",
-        alternatives: "Redux Toolkit.",
-        limitationOrNext: "Frontend simulation without live payment processing.",
+        question: "Why use Upstash Redis on Next.js API routes?",
+        choice: "HTTP-based Upstash Redis rate limiting",
+        rationale: "Works across stateless Next.js serverless invocations where in-memory maps fail.",
+        alternatives: "In-memory JS counters.",
+        limitationOrNext: "Public free-tier hosting deployment needs migration off sleeping dynos.",
       },
     ],
   },
 ];
+
+// Alias kept for existing X-Ray modal consumers
+export type EnrichedProject = VerifiedProject;
 
 export interface TechItem {
   name: string;
@@ -596,23 +618,21 @@ export interface TechItem {
 }
 
 export const VERIFIED_TECH_STACK: TechItem[] = [
-  { name: "HTML5 & CSS3", category: "Frontend", purpose: "Semantic markup, responsive layouts, CSS Grid & custom properties.", usedIn: ["Cinephiles Watch", "Expense Manager", "Portfolio"], example: "Grid-based editorial layouts & accessible landmarks." },
-  { name: "JavaScript (ES6+)", category: "Frontend", purpose: "Async/await flows, DOM events, debouncing, and client state.", usedIn: ["Expense Manager", "Cinephiles Watch", "All Web Projects"], example: "Debounced search & Fetch API error handling." },
-  { name: "React", category: "Frontend", purpose: "Component architecture, hooks, Context state, and SPA routing.", usedIn: ["Game Hub", "Cinephiles Watch", "Tic Tech Toe", "Portfolio"], example: "Reducer-backed state & custom React hooks." },
-  { name: "Next.js", category: "Frontend", purpose: "Production React framework for full-stack AI web apps.", usedIn: ["SkillSense AI"], example: "Interactive diagnostic assessment client." },
-  { name: "TypeScript", category: "Frontend", purpose: "Static type safety for API contracts, props, and data models.", usedIn: ["SkillSense AI", "Portfolio"], example: "Typed project schemas and strict component interfaces." },
-  { name: "Tailwind CSS", category: "Frontend", purpose: "Utility-first design tokens and responsive styling.", usedIn: ["SkillSense AI", "Game Hub", "Cinephiles Watch", "Portfolio"], example: "Design token theming & responsive breakpoints." },
-  { name: "Node.js", category: "Backend", purpose: "Non-blocking JavaScript runtime for REST gateways and WebSockets.", usedIn: ["SkillSense AI", "Game Hub", "Expense Manager", "Tic Tech Toe"], example: "Event-driven API & socket servers." },
-  { name: "Express.js", category: "Backend", purpose: "Middleware pipelines, JWT auth guards, and REST controllers.", usedIn: ["SkillSense AI", "Expense Manager", "Tic Tech Toe"], example: "Structured route handlers with validation middleware." },
-  { name: "Socket.io", category: "Backend", purpose: "Real-time bidirectional WebSocket rooms and state broadcasts.", usedIn: ["Game Hub"], example: "Room-scoped move validation & turn broadcasting." },
-  { name: "REST APIs", category: "Backend", purpose: "Resource-oriented HTTP endpoints with validation and status codes.", usedIn: ["SkillSense AI", "Expense Manager", "Cinephiles Watch"], example: "Clean JSON contracts and error responses." },
-  { name: "MongoDB", category: "Database", purpose: "Document persistence and server-side aggregation pipelines.", usedIn: ["SkillSense AI", "Expense Manager"], example: "$match/$group category expense summaries." },
-  { name: "PostgreSQL", category: "Database", purpose: "Relational schemas, foreign keys, and ACID transactions.", usedIn: ["Tic Tech Toe (E-Commerce)"], example: "Normalized users, products, and orders tables." },
-  { name: "Redis", category: "Database", purpose: "Async job queuing and message brokering.", usedIn: ["SkillSense AI"], example: "Decoupling slow LLM evaluation from HTTP requests." },
-  { name: "Git & GitHub", category: "Tools", purpose: "Version control, branching, and open-source collaboration.", usedIn: ["40+ Repositories"], example: "Feature commits and multi-repo management." },
-  { name: "Docker", category: "Tools", purpose: "Containerized multi-service local and deployment environments.", usedIn: ["Tic Tech Toe (E-Commerce)"], example: "Docker Compose for Express + PostgreSQL." },
-  { name: "Figma", category: "Tools", purpose: "UI/UX wireframing, component prototyping, and design handoff.", usedIn: ["Cinephiles Watch", "UI/UX Lab"], example: "Interactive prototypes translated into React." },
-  { name: "VS Code & Postman", category: "Tools", purpose: "Primary IDE workflow and REST endpoint testing.", usedIn: ["All Backend Projects"], example: "API contract verification before frontend integration." },
+  { name: "TypeScript", category: "Frontend", purpose: "Strict static typing across UI props, schemas, and backend contracts.", usedIn: ["PriceIQ", "Ryyvora AI", "AgentTrio", "Kanso Market", "Portfolio"], example: "Strictly typed API responses and data structures." },
+  { name: "JavaScript (ES6+)", category: "Frontend", purpose: "Async flows, REST/WebSocket event handling, and browser APIs.", usedIn: ["Chess Multiplayer", "Cinephiles Watch", "Portfolio"], example: "Socket.io room listeners and NextAuth route handlers." },
+  { name: "React", category: "Frontend", purpose: "Component composition, hooks, and interactive state synchronization.", usedIn: ["PriceIQ", "Ryyvora AI", "AgentTrio", "Kanso Market"], example: "Accessible modals, filters, and live telemetry views." },
+  { name: "Next.js", category: "Frontend", purpose: "App Router SSR/SSG, route handlers, metadata, and SEO.", usedIn: ["Ryyvora AI", "Kanso Market", "Cinephiles Watch", "Portfolio"], example: "Static/dynamic App Router routes + `/api/*` handlers." },
+  { name: "Tailwind CSS", category: "Frontend", purpose: "Design token styling and responsive breakpoints (`320px–1920px`).", usedIn: ["PriceIQ", "AgentTrio", "Kanso Market", "Portfolio"], example: "Espresso × Celadon × Sand light/dark design tokens." },
+  { name: "HTML5 & CSS3", category: "Frontend", purpose: "Semantic landmarks, keyboard accessibility, and WCAG AA contrast.", usedIn: ["All Web Projects"], example: "Semantic forms, landmarks, and CSS custom properties." },
+  { name: "Node.js", category: "Backend", purpose: "Event-driven JavaScript runtime for REST APIs and WebSocket servers.", usedIn: ["PriceIQ", "Ryyvora AI", "Chess Multiplayer"], example: "Concurrent Express gateways and room servers." },
+  { name: "Express.js", category: "Backend", purpose: "Middleware pipelines, Helmet/CORS guards, JWT auth, and REST routes.", usedIn: ["PriceIQ", "Ryyvora AI", "AgentTrio", "Chess Multiplayer"], example: "Rate-limited validation routers and OAuth callbacks." },
+  { name: "Socket.io", category: "Backend", purpose: "Room-scoped bidirectional WebSocket gameplay and state broadcasts.", usedIn: ["Chess Multiplayer"], example: "Authoritative `chess.js` move broadcasting and spectator rooms." },
+  { name: "REST APIs", category: "Backend", purpose: "Validated HTTP JSON endpoints with consistent status codes.", usedIn: ["PriceIQ", "Ryyvora AI", "Kanso Market", "Portfolio"], example: "Server-checked Zod/Mongoose mutations and error responses." },
+  { name: "MongoDB", category: "Database", purpose: "Document storage, Mongoose models, and atomic stock updates.", usedIn: ["PriceIQ", "Ryyvora AI", "Kanso Market", "Cinephiles Watch"], example: "Atomic `$gte` checkout stock decrements in Kanso Market." },
+  { name: "Redis", category: "Database", purpose: "Telemetry caching (`ioredis`) and serverless API rate limiting (Upstash).", usedIn: ["PriceIQ", "Ryyvora AI", "Cinephiles Watch"], example: "Fixed-window/sliding-window throttling on AI endpoints." },
+  { name: "Git & GitHub", category: "Tools", purpose: "Version control, documentation (`README`, `API.md`), and Vercel CI.", usedIn: ["GitHub (@TrikamDevasi)"], example: "Structured multi-service repos and automated Vercel deploys." },
+  { name: "Figma", category: "Tools", purpose: "Interface wireframing and design-to-code component systems.", usedIn: ["Cinephiles Watch", "Portfolio"], example: "Editorial typography scales translated into Tailwind tokens." },
+  { name: "Postman", category: "Tools", purpose: "REST contract inspection and request/response verification.", usedIn: ["Backend APIs"], example: "Testing validation errors and auth headers." },
 ];
 
 export interface IncidentReport {
@@ -634,83 +654,63 @@ export interface IncidentReport {
 export const INCIDENTS: IncidentReport[] = [
   {
     id: "inc-01",
-    code: "INC-001",
-    title: "HTTP Request Timeouts During Multi-Stage LLM Evaluation",
-    project: "SkillSense AI",
+    code: "CASE-001",
+    title: "Trusting Client Prices & Non-Atomic Stock Updates at Checkout",
+    project: "Kanso Market",
     severity: "HIGH",
-    date: "Jan 2026 · SU Hackathon",
+    date: "Dec 2026",
     problem:
-      "Submitting a technical diagnostic assessment blocked the HTTP POST handler while waiting for multi-stage OpenAI evaluation, risking gateway timeouts.",
+      "Allowing client-submitted totals or non-atomic stock decrements in checkout can cause negative inventory or tampered prices.",
     investigation:
-      "Measured response duration across multi-prompt evaluation chains and observed that waiting synchronously inside the Express route held the connection open for several seconds.",
+      "Reviewed checkout flow during Kanso Market design and checked concurrent stock update behavior in Mongoose.",
     rootCause:
-      "Tight coupling between the user-facing HTTP request lifecycle and long-running external LLM inference calls.",
+      "Reading stock first and saving a decremented value in two separate queries creates a race window under concurrent requests.",
     fix:
-      "Introduced a Redis message broker queue so the Express gateway enqueues the evaluation job and returns immediately, while a background worker processes the LLM pipeline and writes to MongoDB.",
+      "Computed totals server-side from catalog documents and executed conditional atomic `$gte` stock decrements per item.",
     lesson:
-      "Never tie user-facing HTTP latency to unpredictable third-party LLM inference times—decouple with a queue.",
-    beforeCode: `// Synchronous route (blocks until LLM finishes)\napp.post("/api/evaluate", async (req, res) => {\n  const report = await runMultiStageLLM(req.body);\n  await Report.create(report);\n  res.json(report);\n});`,
-    afterCode: `// Async queue decoupling with Redis\napp.post("/api/evaluate", async (req, res) => {\n  const jobId = await evalQueue.enqueue(req.body);\n  res.status(202).json({ jobId, status: "queued" });\n});`,
+      "Always treat the database as the single source of truth for prices and enforce stock invariants atomically.",
+    beforeCode: `// Vulnerable: separate read then write\nconst item = await Product.findById(id);\nif (item.stock >= qty) {\n  item.stock -= qty;\n  await item.save();\n}`,
+    afterCode: `// Atomic conditional decrement\nconst updated = await Product.findOneAndUpdate(\n  { _id: id, stock: { $gte: qty } },\n  { $inc: { stock: -qty } }\n);`,
   },
   {
     id: "inc-02",
-    code: "INC-002",
-    title: "Multiplayer Board State Desync Across Concurrent Players",
-    project: "Game Hub",
+    code: "CASE-002",
+    title: "Board State Desync in Browser Multiplayer Games",
+    project: "Chess Online Multiplayer",
     severity: "HIGH",
-    date: "2025",
+    date: "Feb 2026",
     problem:
-      "When two players clicked rapidly or had different network latencies, client-side board updates diverged from each other.",
+      "Client-validated board updates diverge when two browsers have different latency or emit invalid piece moves.",
     investigation:
-      "Traced Socket.io event logs across two browser tabs and noticed clients were updating local React state optimistically before validating turn order.",
+      "Audited room move propagation between Socket.io clients during Chess Online Multiplayer implementation.",
     rootCause:
-      "Clients treated local clicks as authoritative state instead of waiting for a single canonical state transition.",
+      "Letting individual clients execute move logic independently instead of enforcing canonical rules on the server.",
     fix:
-      "Moved turn validation and board mutation into a server-authoritative state machine inside the Node.js Socket.io room handler, broadcasting canonical snapshots to all room members.",
+      "Moved `chess.js` move validation inside the Node.js Socket.io room handler so only verified moves broadcast to players and spectators.",
     lesson:
-      "In multiplayer systems, clients should emit intents—only the server owns state transitions.",
-    beforeCode: `// Client mutates state optimistically\nconst handleMove = (cell) => {\n  setBoard(applyMove(board, cell));\n  socket.emit("move", { cell });\n};`,
-    afterCode: `// Client emits intent; server broadcasts canonical state\nconst handleMove = (cell) => {\n  socket.emit("makeMove", { roomId, cell });\n};\nsocket.on("stateUpdate", (nextBoard) => setBoard(nextBoard));`,
+      "Multiplayer clients should emit move intents; the server owns canonical rule enforcement.",
+    beforeCode: `// Client validates locally\nif (localChess.move(move)) {\n  socket.emit("board", localChess.fen());\n}`,
+    afterCode: `// Server validates with chess.js before broadcast\nsocket.on("move", ({ roomId, move }) => {\n  const valid = roomGame.move(move);\n  if (valid) io.to(roomId).emit("state", roomGame.fen());\n});`,
   },
   {
     id: "inc-03",
-    code: "INC-003",
-    title: "Direct Sub-Route Visits Returning 404 on Vercel Static Hosting",
-    project: "trikam-portfolio",
+    code: "CASE-003",
+    title: "Single-Prompt LLM Event Plans Producing Schedule Clashes",
+    project: "AgentTrio",
     severity: "MEDIUM",
-    date: "2026",
+    date: "Dec 2026",
     problem:
-      "Refreshing or directly visiting /projects or /about on Vercel returned a 404 because no physical HTML file existed at those paths.",
+      "Single-pass AI event plans often created overlapping time slots and category budgets that exceeded total funds.",
     investigation:
-      "Checked Vercel routing behavior for client-side React Router SPA routes versus static assets like robots.txt and profile images.",
+      "Inspected raw LLM JSON schedules against simple arithmetic and interval overlap checks.",
     rootCause:
-      "Static hosting serves exact file paths unless non-asset routes are rewritten to /index.html.",
+      "Delegating deterministic constraints (time arithmetic and budget sums) solely to probabilistic LLM generation.",
     fix:
-      "Configured regex-based rewrites in vercel.json that route application paths to /index.html while preserving static files, verification HTML, and sitemap.xml.",
+      "Separated planning into three agent roles backed by deterministic TypeScript clash/sum validators and a bounded Round 2 revision loop.",
     lesson:
-      "Client-side routers always need explicit server/CDN rewrite rules that exclude static assets.",
-    beforeCode: `// Missing rewrite rule:\n// GET /projects -> 404 Not Found on refresh`,
-    afterCode: `// vercel.json SPA rewrite\n{\n  "source": "/((?!google[a-zA-Z0-9]+\\\\.html|robots\\\\.txt|sitemap\\\\.xml|.*\\\\.[\\\\w]+$).*)",\n  "destination": "/index.html"\n}`,
-  },
-  {
-    id: "inc-04",
-    code: "INC-004",
-    title: "React Hook & AudioContext Initialization Guards",
-    project: "Portfolio Audio Engine",
-    severity: "MEDIUM",
-    date: "2026",
-    problem:
-      "Browser autoplay policies block Web Audio contexts created before a user gesture, and SSR/test environments lack window.AudioContext.",
-    investigation:
-      "Inspected Vitest jsdom test runs and browser console warnings around AudioContext lifecycle.",
-    rootCause:
-      "Assuming AudioContext exists globally and is unlocked without checking mute state or environment.",
-    fix:
-      "Guarded audio synthesis behind explicit user interaction handlers, environment checks, and persistent mute state verified by Vitest unit tests.",
-    lesson:
-      "Browser APIs like Web Audio must degrade gracefully in headless/test environments and respect user preferences.",
-    beforeCode: `const ctx = new AudioContext(); // Fails in jsdom / before gesture`,
-    afterCode: `if (typeof window === "undefined" || getAudioMuted()) return;\nconst AudioCtx = window.AudioContext;\nif (!AudioCtx) return;`,
+      "Pair generative AI steps with deterministic TypeScript validators whenever numeric or scheduling invariants matter.",
+    beforeCode: `// Unchecked single LLM call\nconst plan = await genai.generate(prompt);\nreturn res.json(plan);`,
+    afterCode: `// Agent pipeline + deterministic TS audit loop\nconst draft = await runWorkhorse(mastermindPlan);\nconst issues = auditScheduleAndBudget(draft);\nconst finalPlan = issues.length ? await revisePlan(draft, issues) : draft;`,
   },
 ];
 
@@ -723,39 +723,33 @@ export interface JournalEntry {
 
 export const JOURNAL_ENTRIES: JournalEntry[] = [
   {
-    date: "2026 · Q1",
-    tag: "HACKATHON",
-    title: "3rd Place Overall at SU Hackathon 2026",
-    detail: "Built SkillSense AI in 36 hours with Team Quantum Coders among 50+ teams using Next.js, Express, Redis queues, and OpenAI API.",
+    date: "Dec 2026",
+    tag: "PROJECT",
+    title: "Shipped Kanso Market & AgentTrio (TypeScript + Next.js)",
+    detail: "Built full-stack MongoDB storefront with `jose` HttpOnly JWTs and multi-agent event planner with deterministic TS validators.",
   },
   {
-    date: "2026",
+    date: "Sep 2026",
     tag: "HACKATHON",
-    title: "ArtPark CodeForge (IISc Bangalore) & FINAGENT (IIT Bombay)",
-    detail: "Prototyped AI onboarding and financial workflow agent concepts in national collegiate hackathons.",
+    title: "Ryyvora AI (SIH 2026) & PriceIQ (Tic-Tech-Toe PS3)",
+    detail: "Engineered Express + MongoDB + ioredis backends and PyTorch ML pricing integrations for hackathon problem statements.",
+  },
+  {
+    date: "Mar 2026",
+    tag: "HACKATHON",
+    title: "3rd Place Overall at SU Hackathon 2026",
+    detail: "Placed 3rd among 50+ teams with Team Quantum Coders (`TEAM_QUANTUM_CODERS-SU-`) at Sangam University, Bhilwara.",
+  },
+  {
+    date: "Early 2026",
+    tag: "PROJECT",
+    title: "Built Chess Online Multiplayer & Cinephiles Watch",
+    detail: "Implemented authoritative `Socket.io` + `chess.js` game rooms and Next.js 14 App Router + MongoDB media companion.",
   },
   {
     date: "2025 — 2029",
     tag: "LEARNING",
-    title: "Started B.Tech CSE at Swaminarayan University, Kalol",
-    detail: "Studying Data Structures & Algorithms, OOP in C++, DBMS, and Software Engineering fundamentals.",
-  },
-  {
-    date: "2024 — Present",
-    tag: "MILESTONE",
-    title: "250+ Algorithmic Problems Solved on LeetCode",
-    detail: "Focused on Arrays, Two Pointers, Trees, Dynamic Programming, and Graph Traversals in C++.",
-  },
-  {
-    date: "2024 — 2025",
-    tag: "PROJECT",
-    title: "Shipped Game Hub, Cinephiles Watch, Expense Manager & Tic Tech Toe",
-    detail: "Built and deployed real-time Socket.io rooms, TMDB React discovery, MongoDB aggregation dashboards, and Dockerized PostgreSQL e-commerce.",
-  },
-  {
-    date: "2023 — 2024",
-    tag: "LEARNING",
-    title: "Programming Foundations & Sololearn Certifications",
-    detail: "Completed foundational tracks in C++, Python Core, JavaScript, and HTML5/CSS3.",
+    title: "B.Tech CSE at Swaminarayan University, Kalol",
+    detail: "Studying Data Structures & Algorithms (`250+ LeetCode` in C++), OOP, DBMS, and Operating Systems.",
   },
 ];
