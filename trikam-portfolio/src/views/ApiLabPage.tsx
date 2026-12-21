@@ -192,7 +192,7 @@ const ApiLabPage = () => {
             {
               status: "ok",
               mode: "SANDBOX_DEMONSTRATION",
-              uptimeNote: "Local Vite Dev Fallback (Live Serverless on Vercel)",
+              uptimeNote: "Client Sandbox Fallback",
               verifiedProjects: VERIFIED_PROJECTS.length,
               timestamp: new Date().toISOString(),
             },
@@ -245,7 +245,22 @@ const ApiLabPage = () => {
         );
         recordHistory("GET", `/api/projects?category=${cat}`, 200, ms);
       } else if (targetEp.id === "project-detail") {
-        const slug = param.trim().toLowerCase();
+        const slug = param.trim().toLowerCase() || "skillsense-ai";
+        try {
+          const liveRes = await fetch(`/api/projects/${encodeURIComponent(slug)}`);
+          const contentType = liveRes.headers.get("content-type") || "";
+          if (contentType.includes("application/json")) {
+            const data = await liveRes.json();
+            const ms = Math.round(performance.now() - start);
+            setStatus(liveRes.status);
+            setDurationMs(ms);
+            setResponseJson(JSON.stringify(data, null, 2));
+            recordHistory("GET", `/api/projects/${slug}`, liveRes.status, ms);
+            return;
+          }
+        } catch {
+          // Fallback to local client sandbox
+        }
         const found = VERIFIED_PROJECTS.find((p) => p.slug === slug);
         const ms = Math.max(5, Math.round(performance.now() - start + 8));
         if (!found) {
@@ -283,11 +298,11 @@ const ApiLabPage = () => {
           recordHistory("GET", `/api/projects/${slug}`, 200, ms);
         }
       } else if (targetEp.id === "contact") {
-        const ms = Math.max(6, Math.round(performance.now() - start + 11));
         let parsed: Record<string, unknown>;
         try {
           parsed = JSON.parse(body);
         } catch {
+          const ms = Math.max(4, Math.round(performance.now() - start));
           setStatus(400);
           setDurationMs(ms);
           setResponseJson(JSON.stringify({ error: "Invalid JSON body" }, null, 2));
@@ -295,6 +310,26 @@ const ApiLabPage = () => {
           setLoading(false);
           return;
         }
+        try {
+          const liveRes = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(parsed),
+          });
+          const contentType = liveRes.headers.get("content-type") || "";
+          if (contentType.includes("application/json")) {
+            const data = await liveRes.json();
+            const ms = Math.round(performance.now() - start);
+            setStatus(liveRes.status);
+            setDurationMs(ms);
+            setResponseJson(JSON.stringify(data, null, 2));
+            recordHistory("POST", targetEp.path, liveRes.status, ms);
+            return;
+          }
+        } catch {
+          // Fallback to local client sandbox
+        }
+        const ms = Math.max(6, Math.round(performance.now() - start + 11));
         const name = String(parsed.name || "").trim();
         const email = String(parsed.email || "").trim();
         const message = String(parsed.message || "").trim();

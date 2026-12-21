@@ -73,9 +73,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider
         attribute="class"
-        defaultTheme="dark"
-        forcedTheme="dark"
-        enableSystem={false}
+        defaultTheme="light"
+        enableSystem
         storageKey="trikam-theme"
       >
         <TooltipProvider>

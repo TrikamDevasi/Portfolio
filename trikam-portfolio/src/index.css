@@ -3,11 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  :root,
-  .dark {
+  :root {
     color-scheme: light;
 
-    /* ── Espresso × Celadon × Sand (Swiss Editorial) ── */
+    /* ── Espresso × Celadon × Sand (Swiss Editorial Light) ── */
     --background:           38 36% 92%;     /* #F2ECE1 Warm Editorial Paper */
     --surface:              38 39% 85%;     /* #E8DDCA Sand */
     --surface-hover:        37 32% 81%;     /* #DDD1BD Warm Sand Hover */
@@ -59,6 +58,60 @@
     --shadow-hard-sm:       3px 3px 0 #29231F;
     --ease-sheet:           cubic-bezier(0.16, 1, 0.3, 1);
     --ease-flip:            cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    /* ── Espresso × Celadon × Sand (Editorial Dark) ────────── */
+    --background:           24 13% 10%;     /* #1D1916 Deep Espresso Canvas */
+    --surface:              24 12% 14%;     /* #27221E Warm Charcoal Espresso */
+    --surface-hover:        24 11% 18%;     /* #332C27 */
+    --surface-elevated:     24 11% 20%;     /* #38312C Elevated Espresso */
+    --surface-high:         24 10% 24%;     /* #443B35 */
+    --border:               24 10% 26%;     /* #49403A Warm Umber Hairline */
+    --border-hover:         37 16% 42%;     /* #7C7062 */
+    --foreground:           38 39% 90%;     /* #EFE7D8 Warm Sand Text */
+    --muted-foreground:     37 22% 72%;     /* #C7BAA7 Pale Beige Secondary */
+    --subtle-foreground:    37 16% 58%;     /* #A49784 WCAG AA safe subtle */
+    --disabled-foreground:  24 10% 40%;
+    --primary:              101 19% 68%;    /* #A8B9A0 Sage Celadon Accent */
+    --primary-foreground:   24 14% 12%;     /* #221D1A High-contrast Espresso on Celadon */
+    --primary-hover:        38 39% 85%;     /* #E8DDCA Warm Sand Hover */
+    --accent-soft:          rgba(168, 185, 160, 0.16);
+    --accent-border:        rgba(168, 185, 160, 0.38);
+
+    --card:                 var(--surface);
+    --card-foreground:      var(--foreground);
+    --popover:              var(--surface-elevated);
+    --popover-foreground:   var(--foreground);
+    --secondary:            var(--surface-elevated);
+    --secondary-foreground: var(--foreground);
+    --muted:                var(--surface);
+    --accent:               88 18% 32%;     /* #4F5D40 Deep Olive */
+    --accent-foreground:    38 39% 90%;
+    --destructive:          0 72% 58%;
+    --destructive-foreground: 24 14% 12%;
+    --input:                var(--border);
+    --ring:                 101 19% 68%;
+
+    /* ── Dark Notebook Index Tokens ────────────────────────── */
+    --menu-bg-top:          #1D1916;
+    --menu-bg-bottom:       #151210;
+    --menu-paper:           #27221E;
+    --menu-paper-2:         #332C27;
+    --menu-paper-3:         #3D3530;
+    --menu-ink:             #EFE7D8;
+    --menu-ink-2:           #C7BAA7;
+    --menu-muted:           #A49784;
+    --menu-hairline:        #49403A;
+    --menu-scrim:           rgba(12, 10, 9, 0.72);
+    --menu-sheet:           var(--menu-paper);
+    --menu-sheet-2:         var(--menu-paper-2);
+    --menu-rule:            rgba(239, 231, 216, 0.06);
+    --menu-margin-line:     rgba(168, 185, 160, 0.25);
+    --shadow-hard:          5px 5px 0 #A8B9A0;
+    --shadow-hard-sm:       3px 3px 0 #A8B9A0;
   }
 }
 

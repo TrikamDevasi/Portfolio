@@ -258,7 +258,7 @@ const ProjectsSection = () => {
                       <span className="text-xs font-mono font-bold uppercase tracking-widest text-muted-foreground block mb-3">
                         Web Applications &amp; Storefronts
                       </span>
-                      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {filteredProjects
                           .filter((p) => p.tier === 2)
                           .map((project, i) => (

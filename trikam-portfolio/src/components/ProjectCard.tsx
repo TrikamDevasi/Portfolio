@@ -100,9 +100,9 @@ const ProjectCard = ({ project, index, onOpenChamber }: ProjectCardProps) => {
         isFeatured ? "lg:flex-row gap-6 md:p-7" : ""
       }`}
     >
-      {/* Subtle warm editorial hover highlight inside card */}
+      {/* Subtle editorial hover tint aligned with palette */}
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(180,83,9,0.06),transparent_65%)] -z-0"
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.09),transparent_65%)] -z-0"
         aria-hidden="true"
       />
 
@@ -201,18 +201,27 @@ const ProjectCard = ({ project, index, onOpenChamber }: ProjectCardProps) => {
           </div>
         )}
 
-        {/* Description */}
+        {/* Problem Solved (Tier 2) or Description */}
+        {tier === 2 && project.problem && (
+          <p className="text-xs text-foreground/90 leading-relaxed mb-2.5 pl-3 border-l-2 border-primary">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-primary font-bold mr-1.5">
+              Problem:
+            </span>
+            {project.problem}
+          </p>
+        )}
+
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
           {project.description}
         </p>
 
-        {/* Key Engineering Highlights */}
-        {project.keyFeatures && project.keyFeatures.length > 0 && (
+        {/* Key Engineering Highlights (shown cleanly on Tier 1 & Tier 2, omitted on compact Tier 3) */}
+        {tier !== 3 && project.keyFeatures && project.keyFeatures.length > 0 && (
           <div className="mb-5 space-y-1.5 bg-surface-elevated p-3.5 rounded-lg border border-border">
             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-2">
               Engineering Highlights
             </span>
-            {project.keyFeatures.map((feat, idx) => (
+            {(tier === 2 ? project.keyFeatures.slice(0, 3) : project.keyFeatures).map((feat, idx) => (
               <div key={idx} className="flex items-start gap-2 text-xs text-muted-foreground leading-snug">
                 <CheckCircle size={12} className="text-primary mt-0.5 shrink-0" />
                 <span>{feat}</span>

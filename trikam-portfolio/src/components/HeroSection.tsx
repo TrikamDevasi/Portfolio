@@ -126,7 +126,7 @@ const HeroSection = () => {
 
             {/* Oversized Editorial Typography — rendered immediately for instant LCP */}
             <div className="overflow-hidden pb-3 mb-1 w-full">
-              <h1 className="char-blur-in text-[3.2rem] sm:text-[4.8rem] lg:text-[5.8rem] xl:text-[6.8rem] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
+              <h1 className="char-blur-in text-[clamp(2.5rem,11vw,6.8rem)] font-tight font-extrabold tracking-[-0.035em] text-foreground leading-[0.92] uppercase">
                 TRIKAM
                 <span className="block font-serif italic font-normal normal-case tracking-[-0.02em] text-primary sm:pl-10 lg:pl-14 mt-1">
                   Devasi.
@@ -206,67 +206,69 @@ const HeroSection = () => {
               </div>
             </motion.div>
 
-            {/* Three Interactive Exploration Paths + Utilities */}
+            {/* Primary & Secondary CTAs + Compact Utilities */}
             <motion.div
               {...getEntrance(0.38)}
-              className="flex flex-wrap items-center gap-3 mb-7"
+              className="flex flex-col sm:flex-row sm:items-center gap-4 mb-7 w-full"
             >
-              <MagneticButton distance={0.2} maxOffset={6}>
+              <div className="flex flex-wrap items-center gap-3">
+                <MagneticButton distance={0.2} maxOffset={6}>
+                  <Link
+                    href="/projects"
+                    onClick={() => playClickSound(1000, 0.03)}
+                    className="btn-primary group"
+                  >
+                    <span>Explore Projects</span>
+                    <ArrowUpRight
+                      size={15}
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </Link>
+                </MagneticButton>
+
+                <MagneticButton distance={0.2} maxOffset={6}>
+                  <Link
+                    href="/contact"
+                    onClick={() => playClickSound(1000, 0.03)}
+                    className="btn-secondary group"
+                  >
+                    <span>Contact Me</span>
+                  </Link>
+                </MagneticButton>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 sm:pl-2 sm:border-l sm:border-border">
                 <Link
-                  href="/projects"
-                  onClick={() => playClickSound(1000, 0.03)}
-                  className="btn-primary group"
+                  href="/about#skills"
+                  onClick={() => playClickSound(950, 0.03)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all"
                 >
-                  <span>Explore My Work</span>
-                  <ArrowUpRight
-                    size={15}
-                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  <Cpu size={12} className="text-primary" />
+                  <span>Skills</span>
                 </Link>
-              </MagneticButton>
 
-              <MagneticButton distance={0.2} maxOffset={6}>
-                <Link
-                  href="/workspace"
-                  onClick={() => playClickSound(1000, 0.03)}
-                  className="btn-secondary group"
+                <button
+                  type="button"
+                  onClick={() => {
+                    playClickSound(1000, 0.04);
+                    setIsResumeOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all cursor-pointer"
                 >
-                  <Cpu size={14} className="text-primary" />
-                  <span>Inspect My Skills</span>
-                </Link>
-              </MagneticButton>
+                  <FileText size={12} />
+                  <span>Resume</span>
+                </button>
 
-              <MagneticButton distance={0.2} maxOffset={6}>
-                <Link
-                  href="/contact"
-                  onClick={() => playClickSound(1000, 0.03)}
-                  className="btn-secondary group"
+                <button
+                  type="button"
+                  onClick={handleOpenTerminal}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+                  title="Launch Interactive Terminal (~)"
                 >
-                  <span>Let&apos;s Connect</span>
-                </Link>
-              </MagneticButton>
-
-              <button
-                type="button"
-                onClick={() => {
-                  playClickSound(1000, 0.04);
-                  setIsResumeOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all cursor-pointer"
-              >
-                <FileText size={13} />
-                <span>Resume</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleOpenTerminal}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground font-mono text-[11px] uppercase tracking-wider transition-all cursor-pointer"
-                title="Launch Interactive Terminal (~)"
-              >
-                <Terminal size={13} className="text-primary" />
-                <span>CLI</span>
-              </button>
+                  <Terminal size={12} className="text-primary" />
+                  <span>CLI</span>
+                </button>
+              </div>
             </motion.div>
 
             {/* Editorial Social Ledger */}

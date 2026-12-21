@@ -80,7 +80,14 @@ const ContactSection = () => {
     e.preventDefault();
     // Honeypot spam guard
     if (form.website.trim().length > 0) return;
-    if (form.message.trim().length < 10) return;
+    if (form.name.trim().length < 2) {
+      toast.error("Please enter your name (at least 2 characters).");
+      return;
+    }
+    if (form.message.trim().length < 10) {
+      toast.error("Please enter a message of at least 10 characters.");
+      return;
+    }
 
     // Client-side rate limit (15s cooldown)
     const now = Date.now();
@@ -93,12 +100,30 @@ const ContactSection = () => {
     setStatus("loading");
 
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "";
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "";
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "";
+      // Server-side validation & IP rate-limit check via Next.js Route Handler
+      const apiRes = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          subject: form.subject || "Portfolio Inquiry",
+          message: form.message,
+          website: form.website,
+        }),
+      });
+
+      if (!apiRes.ok) {
+        const errData = await apiRes.json().catch(() => ({}));
+        throw new Error(errData.message || errData.error || "Validation failed.");
+      }
+
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
 
       if (!serviceId || !templateId || !publicKey) {
-        throw new Error("Email service is not configured.");
+        throw new Error("Email delivery service keys are missing.");
       }
 
       await emailjs.sendForm(serviceId, templateId, formRef.current!, publicKey);
@@ -108,7 +133,7 @@ const ContactSection = () => {
       setForm({ name: "", email: "", subject: "", message: "", website: "" });
       setTimeout(() => setStatus("idle"), 6000);
     } catch (error) {
-      console.error("EmailJS Error:", error);
+      console.error("Contact submission error:", error);
       setStatus("error");
       setTimeout(() => setStatus("idle"), 5000);
     }
@@ -152,6 +177,7 @@ const ContactSection = () => {
                   </a>
                 </div>
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
                   title="Copy email to clipboard"
@@ -237,12 +263,12 @@ const ContactSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
-                className="mb-6 p-4 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center gap-3 text-rose-400 text-sm"
+                className="mb-6 p-4 rounded-lg bg-destructive/10 border border-destructive/40 flex items-center gap-3 text-destructive text-sm"
               >
                 <AlertCircle size={16} className="shrink-0" />
                 <span>
                   Failed to send. Email me directly at{" "}
-                  <a href="mailto:trikam.devasi.cg@gmail.com" className="underline font-semibold text-rose-300">
+                  <a href="mailto:trikam.devasi.cg@gmail.com" className="underline font-semibold text-foreground hover:text-primary">
                     trikam.devasi.cg@gmail.com
                   </a>
                 </span>
@@ -275,7 +301,7 @@ const ContactSection = () => {
                 disabled={status === "loading"}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-lg bg-surface border border-border text-foreground placeholder:text-subtle-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-200 disabled:opacity-50 text-sm"
+                className="w-full px-4 py-2.5 rounded-lg bg-surface border border-border text-foreground placeholder:text-subtle-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-hard-sm transition-all duration-200 disabled:opacity-50 text-sm"
               />
             </div>
 
@@ -292,7 +318,7 @@ const ContactSection = () => {
                 disabled={status === "loading"}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-lg bg-surface border border-border text-foreground placeholder:text-subtle-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-200 disabled:opacity-50 text-sm"
+                className="w-full px-4 py-2.5 rounded-lg bg-surface border border-border text-foreground placeholder:text-subtle-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-hard-sm transition-all duration-200 disabled:opacity-50 text-sm"
               />
             </div>
 

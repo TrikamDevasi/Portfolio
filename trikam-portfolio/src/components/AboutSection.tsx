@@ -79,25 +79,25 @@ const AboutSection = () => {
             </div>
 
             <div>
-              <h4 className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
+              <h3 className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
                 What I Build
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Full-stack web applications, real-time WebSocket platforms, and AI-assisted software.
               </p>
             </div>
             <div className="border-t border-border/60 pt-4">
-              <h4 className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
+              <h3 className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
                 Currently Learning
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Advanced Data Structures &amp; Algorithms in C++, distributed caching, and containerized deployments.
               </p>
             </div>
             <div className="border-t border-border/60 pt-4">
-              <h4 className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
+              <h3 className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
                 Education
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 B.Tech CSE (2025–2029) at Swaminarayan University, Kalol.
               </p>

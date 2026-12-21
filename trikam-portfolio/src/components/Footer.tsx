@@ -112,7 +112,7 @@ const Footer = () => {
             © {new Date().getFullYear()} Trikam Devasi. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground font-mono">
-            React · TypeScript · Tailwind CSS · Vercel
+            Next.js · TypeScript · Tailwind CSS · Vercel
           </p>
         </div>
       </div>

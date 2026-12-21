@@ -15,6 +15,7 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import { playClickSound, toggleAudioMute, getAudioMuted } from "@/lib/audio";
 import { toast } from "sonner";
 
@@ -221,6 +222,9 @@ const Navbar = () => {
             >
               <Terminal size={14} />
             </button>
+
+            {/* Theme Toggle (Sand Light <-> Espresso Dark) */}
+            <ThemeToggle />
 
             {/* Audio Toggle */}
             <button

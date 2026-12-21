@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import SectionWrapper from "./SectionWrapper";
-import { Code2, Server, Database, Cpu, ArrowUpRight, Sparkles } from "lucide-react";
+import { Code2, Server, Database, ArrowUpRight, Sparkles } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { playClickSound } from "@/lib/audio";
 
@@ -17,51 +18,59 @@ interface SkillDomain {
 const skillDomains: SkillDomain[] = [
   {
     id: "01",
-    title: "Frontend Architecture",
-    subtitle: "Responsive client interfaces, component state, and fluid interaction systems",
+    title: "Languages & Core CS",
+    subtitle: "Foundational languages for systems logic, data structures, and web engineering",
     icon: Code2,
-    skills: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "Framer Motion", "HTML5 & CSS3"],
+    skills: ["TypeScript", "JavaScript (ES6+)", "C++ (OOP & Algorithms)", "HTML5 & CSS3"],
   },
   {
     id: "02",
-    title: "Backend & Real-Time Engines",
-    subtitle: "Modular REST gateways, WebSocket room pipelines, and server-side state machines",
-    icon: Server,
-    skills: ["Node.js", "Express.js", "Socket.io", "RESTful APIs", "JWT Authentication", "C++ (OOP & Algorithms)"],
+    title: "Frontend Development",
+    subtitle: "Component architectures, App Router SSR/SSG, and responsive UI styling",
+    icon: Code2,
+    skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
   },
   {
     id: "03",
-    title: "Databases & Caching",
-    subtitle: "Document stores, relational schemas, and low-latency cache architectures",
-    icon: Database,
-    skills: ["MongoDB & Mongoose", "PostgreSQL", "Redis (Pub/Sub & Caching)", "Aggregation Pipelines"],
+    title: "Backend & Real-Time",
+    subtitle: "RESTful API gateways, WebSocket state rooms, and token-based authentication",
+    icon: Server,
+    skills: ["Node.js", "Express.js", "Socket.io", "REST APIs", "JWT Authentication"],
   },
   {
     id: "04",
-    title: "DevOps & AI Integrations",
-    subtitle: "Containerized environments, LLM prompt engineering, and automated testing",
-    icon: Cpu,
-    skills: ["Docker (Compose)", "Git & GitHub", "Postman", "OpenAI API", "Google Gemini API", "Vercel & Netlify"],
+    title: "Databases & Developer Tools",
+    subtitle: "Document and relational persistence, async queues, containers, and design handoff",
+    icon: Database,
+    skills: ["MongoDB", "PostgreSQL", "Redis", "Docker", "Git & GitHub", "Figma", "Postman"],
   },
 ];
 
 const SKILL_USAGE: Record<string, { project: string; note: string }> = {
-  "React.js": { project: "Game Hub · Cinephiles Watch", note: "Component-driven UIs, custom hooks, and responsive state synchronization." },
-  "Next.js": { project: "SkillSense AI", note: "SSR/App Router client architecture for AI diagnostic assessments." },
-  "TypeScript": { project: "SkillSense AI · Portfolio", note: "Strict static typing across API contracts and UI components." },
-  "Node.js": { project: "SkillSense AI · Game Hub · Expense Manager", note: "Event-driven REST APIs and WebSocket server gateways." },
-  "Express.js": { project: "SkillSense AI · Tic Tech Toe", note: "Modular middleware, JWT auth guards, and structured route controllers." },
-  "Socket.io": { project: "Game Hub", note: "Room-based matchmaking and sub-50ms authoritative state broadcasts." },
-  "Redis (Pub/Sub & Caching)": { project: "SkillSense AI", note: "Async background job queuing preventing timeouts during LLM evaluation." },
-  "MongoDB & Mongoose": { project: "SkillSense AI · Expense Manager", note: "Schema validation and aggregation pipelines for analytics." },
-  "PostgreSQL": { project: "Tic Tech Toe (E-Commerce)", note: "Relational product catalog, cart, and order persistence." },
-  "Docker (Compose)": { project: "Tic Tech Toe (E-Commerce)", note: "Isolated multi-container backend and PostgreSQL environments." },
-  "OpenAI API": { project: "SkillSense AI", note: "Structured JSON schema prompt engineering for automated skill scoring." },
-  "C++ (OOP & Algorithms)": { project: "250+ LeetCode Solved", note: "Dynamic programming, graphs, trees, and competitive problem solving." },
+  "React": { project: "Game Hub · Cinephiles Watch · Tic Tech Toe", note: "Component-driven UIs, custom hooks, and Context reducer state." },
+  "Next.js": { project: "SkillSense AI · Portfolio", note: "App Router SSR/SSG pages and API route handlers." },
+  "TypeScript": { project: "SkillSense AI · Portfolio", note: "Strict static typing across API contracts, data models, and UI components." },
+  "JavaScript (ES6+)": { project: "Expense Manager · Cinephiles Watch", note: "Async/await data flows, debounced search, and REST error handling." },
+  "HTML5 & CSS3": { project: "All Web Applications", note: "Semantic landmarks, CSS Grid/Flexbox, and WCAG AA contrast tokens." },
+  "Tailwind CSS": { project: "SkillSense AI · Game Hub · Portfolio", note: "Consistent design token theming and responsive breakpoints." },
+  "Framer Motion": { project: "Portfolio", note: "Reduced-motion-aware interactive transitions and spring micro-interactions." },
+  "Node.js": { project: "SkillSense AI · Game Hub · Expense Manager", note: "Event-driven REST APIs, workers, and WebSocket servers." },
+  "Express.js": { project: "SkillSense AI · Expense Manager · Tic Tech Toe", note: "Modular middleware, JWT auth guards, and validated REST controllers." },
+  "Socket.io": { project: "Game Hub", note: "Room-based matchmaking and authoritative turn-state broadcasts." },
+  "REST APIs": { project: "SkillSense AI · Expense Manager · Cinephiles Watch", note: "Structured HTTP endpoints with status validation and error responses." },
+  "JWT Authentication": { project: "SkillSense AI · Expense Manager", note: "Stateless bearer token verification for protected routes." },
+  "Redis": { project: "SkillSense AI", note: "Async background job queuing preventing HTTP request timeouts during LLM evaluation." },
+  "MongoDB": { project: "SkillSense AI · Expense Manager", note: "Document storage and server-side aggregation pipelines for category analytics." },
+  "PostgreSQL": { project: "Tic Tech Toe (E-Commerce)", note: "Relational product catalog, cart, and ACID order persistence." },
+  "Docker": { project: "Tic Tech Toe (E-Commerce)", note: "Docker Compose multi-container backend and PostgreSQL environments." },
+  "Git & GitHub": { project: "40+ Public Repositories", note: "Branching, pull requests, and static deployments via GitHub Pages & Vercel." },
+  "Figma": { project: "Cinephiles Watch · Portfolio", note: "Wireframing and interactive prototypes translated into responsive React views." },
+  "Postman": { project: "All Backend Services", note: "Endpoint contract verification and payload testing before UI integration." },
+  "C++ (OOP & Algorithms)": { project: "250+ LeetCode Solved", note: "Dynamic programming, graphs, trees, and algorithmic problem solving." },
 };
 
 const SkillsSection = () => {
-  const [selectedSkill, setSelectedSkill] = useState<string>("Redis (Pub/Sub & Caching)");
+  const [selectedSkill, setSelectedSkill] = useState<string>("Redis");
 
   const usage = SKILL_USAGE[selectedSkill] || {
     project: "Full-Stack Production Builds",
@@ -99,14 +108,14 @@ const SkillsSection = () => {
               <p className="text-xs sm:text-sm text-muted-foreground">{usage.note}</p>
             </div>
 
-            <a
-              href="#projects"
+            <Link
+              href="/projects"
               onClick={() => playClickSound(950, 0.03)}
               className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-border bg-surface-elevated font-mono text-[11px] uppercase tracking-wider text-foreground hover:border-foreground transition-colors"
             >
               <span>See Projects</span>
               <ArrowUpRight size={13} />
-            </a>
+            </Link>
           </motion.div>
         </AnimatePresence>
       </div>

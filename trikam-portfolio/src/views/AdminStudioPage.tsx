@@ -47,10 +47,10 @@ const AdminStudioPage = () => {
                 Static Deployment Notice — No Backend Database Connected
               </p>
               <p className="text-foreground/90 leading-relaxed">
-                This portfolio is currently deployed as a static Vite SPA on Vercel without a
-                server-side database or authentication provider. In accordance with security best
-                practices, there are no hardcoded admin passwords or simulated database writes.
-                Use this studio to inspect the verified data schemas or export JSON snapshots.
+                This portfolio runs on Next.js 14 App Router on Vercel without an attached persistent
+                database or authentication provider. In accordance with security best practices,
+                there are no hardcoded admin passwords or simulated database writes. Use this studio
+                to inspect the verified data schemas or export JSON snapshots.
               </p>
             </div>
           </div>
@@ -82,15 +82,15 @@ const AdminStudioPage = () => {
           </div>
 
           {/* JSON Schema Inspector */}
-          <div className="rounded-xl border border-border bg-[#0D0D0D] overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-surface-elevated font-mono text-xs text-foreground">
+          <div className="rounded-xl border border-border bg-surface-elevated overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-surface font-mono text-xs text-foreground">
               <span className="flex items-center gap-2">
                 <FileCode2 size={14} className="text-primary" />
                 src/data/portfolioData.ts → {collection}
               </span>
               <span className="text-muted-foreground">READ-ONLY</span>
             </div>
-            <pre className="p-4 text-xs font-mono text-[#F6F3EE]/90 overflow-x-auto max-h-[460px] leading-relaxed">
+            <pre className="p-4 text-xs font-mono text-foreground overflow-x-auto max-h-[460px] leading-relaxed">
               {JSON.stringify(dataMap[collection], null, 2)}
             </pre>
           </div>
