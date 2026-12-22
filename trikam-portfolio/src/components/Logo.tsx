@@ -1,42 +1,30 @@
 "use client";
 
-import React from 'react';
+import React from "react";
 
 interface LogoProps {
   className?: string;
-  size?: 'sm' | 'md' | 'lg';
 }
 
-const Logo: React.FC<LogoProps> = ({ className = "", size = "md" }) => {
-  const sizes = {
-    sm: "text-lg",
-    md: "text-2xl",
-    lg: "text-4xl"
-  };
-
-  const containerSizes = {
-    sm: "h-8 w-8",
-    md: "h-10 w-10",
-    lg: "h-14 w-14"
-  };
-
+const Logo: React.FC<LogoProps> = ({ className = "" }) => {
   return (
-    <div className={`flex items-center gap-2 cursor-pointer ${className}`}>
-      <div
-        className={`${containerSizes[size]} relative flex items-center justify-center rounded-lg bg-surface-elevated border border-border hover:border-border-hover transition-colors duration-200 overflow-hidden`}
+    <span className={`group inline-flex items-center gap-2.5 select-none ${className}`}>
+      <span
+        aria-hidden="true"
+        className="relative inline-flex h-8 w-8 items-center justify-center rounded-md bg-primary/12 border border-primary/35 group-hover:border-primary/70 group-hover:bg-primary/18 transition-colors duration-200"
       >
-        <span className={`${sizes[size]} font-bold tracking-tight text-foreground`}>
+        <span className="font-tight text-[13px] font-extrabold tracking-tighter text-foreground">
           T
         </span>
-        <span className={`${sizes[size]} font-bold tracking-tight text-primary -ml-0.5`}>
+        <span className="font-tight text-[13px] font-extrabold tracking-tighter text-primary -ml-[1px]">
           D
         </span>
-      </div>
-      
-      <span className="font-semibold tracking-tight text-foreground/90 hover:text-foreground transition-colors hidden sm:inline-block">
-        Trikam<span className="text-muted-foreground">.</span>Devasi
       </span>
-    </div>
+
+      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground/90 group-hover:text-foreground transition-colors whitespace-nowrap">
+        TRIKAM DEVASI
+      </span>
+    </span>
   );
 };
 

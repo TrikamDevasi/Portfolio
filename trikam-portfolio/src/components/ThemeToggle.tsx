@@ -11,7 +11,7 @@ const ThemeToggle = () => {
   useEffect(() => setMounted(true), []);
 
   const isDark = mounted && resolvedTheme === "dark";
-  const label = isDark ? "Switch to Sand light theme" : "Switch to Espresso dark theme";
+  const label = isDark ? "Switch to light theme" : "Switch to dark theme";
 
   const handleToggle = () => {
     const root = document.documentElement;
@@ -26,9 +26,11 @@ const ThemeToggle = () => {
       onClick={handleToggle}
       aria-label={label}
       title={label}
-      className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-surface-elevated text-muted-foreground hover:text-foreground hover:border-foreground transition-all cursor-pointer shrink-0"
+      className="group relative inline-flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-surface-elevated/70 transition-colors duration-150 cursor-pointer shrink-0"
     >
-      {isDark ? <Sun size={14} className="text-primary" /> : <Moon size={14} />}
+      <span className="transition-transform duration-200 group-hover:scale-105">
+        {isDark ? <Sun size={15} className="text-primary" /> : <Moon size={15} />}
+      </span>
     </button>
   );
 };
