@@ -10,14 +10,15 @@ interface SectionWrapperProps {
 
 const sectionNumberMap: Record<string, string> = {
   about: "01 / ABOUT",
-  skills: "02 / CAPABILITIES",
-  projects: "03 / SELECTED PROJECTS",
-  hackathons: "04 / COMPETITIVE SPRINTS",
-  achievements: "05 / MILESTONES",
-  certifications: "06 / CREDENTIALS",
-  figma: "07 / UI & UX LAB",
-  github: "08 / GITHUB",
-  contact: "09 / CONTACT",
+  projects: "02 / FEATURED PROJECTS",
+  skills: "03 / SKILLS",
+  journey: "04 / DEVELOPMENT JOURNEY",
+  github: "05 / GITHUB ACTIVITY",
+  contact: "06 / CONTACT",
+  hackathons: "MILESTONES / HACKATHONS",
+  achievements: "MILESTONES",
+  certifications: "CREDENTIALS",
+  figma: "UI & UX LAB",
 };
 
 const SectionWrapper = ({ id, title, subtitle, children, sectionIndex }: SectionWrapperProps) => {

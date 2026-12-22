@@ -42,7 +42,7 @@ export interface VerifiedProject {
   solution: string;
   features: string[];
   technologies: string[];
-  category: "full-stack" | "ai-systems" | "realtime";
+  category: "full-stack" | "ai-systems" | "realtime" | "mobile";
   githubUrl: string;
   liveUrl?: string;
   screenshots: ProjectScreenshot[];
@@ -53,6 +53,8 @@ export interface VerifiedProject {
   badgeText?: string;
   hackathonName?: string;
   deploymentNote?: string;
+  challenges?: string;
+  whatILearned?: string;
   xrayNodes: ProjectArchitectureNode[];
   requestJourney: RequestJourneyStage[];
   engineeringDecisions: EngineeringDecision[];
@@ -138,6 +140,10 @@ export const VERIFIED_PROJECTS: VerifiedProject[] = [
     badgeText: "Live Production",
     deploymentNote:
       "React + TypeScript frontend (`frontend/`), Node/Express/Redis/MongoDB backend (`backend/`), and FastAPI ML scoring service (`ml-service/`).",
+    challenges:
+      "Coordinating real-time telemetry updates between the Express API, ioredis cache, and the separate FastAPI PyTorch scoring service without introducing race conditions.",
+    whatILearned:
+      "How to isolate ML inference latency behind an explicit service boundary while keeping deterministic pricing guardrails synchronously enforced on the Node API.",
     xrayNodes: [
       {
         id: "client",
@@ -255,6 +261,10 @@ export const VERIFIED_PROJECTS: VerifiedProject[] = [
     badgeText: "Live Production",
     deploymentNote:
       "Evolved with Team Quantum Coders (`TEAM_QUANTUM_CODERS-SU-`) into a full-stack Next.js + Express 5 + MongoDB + Redis system.",
+    challenges:
+      "Validating bulk CSV trainee ingestion cleanly and enforcing role-based separation between institute uploads and public credential verification.",
+    whatILearned:
+      "Combining route-level Zod schema checks with MongoDB Mongoose models, Helmet security headers, and rate limiting in an Express 5 codebase.",
     xrayNodes: [
       {
         id: "client",
@@ -345,6 +355,10 @@ export const VERIFIED_PROJECTS: VerifiedProject[] = [
     badgeText: "Live Production",
     deploymentNote:
       "Deployed on Vercel with Google GenAI orchestration, deterministic TS guardrails, and Supabase persistence.",
+    challenges:
+      "Preventing LLM schedule overlaps and miscalculated line-item budgets when events contain conflicting constraints.",
+    whatILearned:
+      "Structured multi-pass AI orchestration becomes significantly more reliable when paired with deterministic TypeScript assertion checks.",
     xrayNodes: [
       {
         id: "agents",
@@ -424,6 +438,10 @@ export const VERIFIED_PROJECTS: VerifiedProject[] = [
     tier: 2,
     deploymentNote:
       "Built with Next.js App Router, TypeScript, Tailwind CSS, Mongoose, jose, bcryptjs, and Zod.",
+    challenges:
+      "Ensuring cart guest-to-user state sync and preventing concurrent checkout requests from overselling limited inventory.",
+    whatILearned:
+      "Server-computed order totals combined with atomic conditional `$gte` MongoDB updates eliminate client price tampering and negative stock bugs.",
     xrayNodes: [
       {
         id: "checkout",
@@ -495,6 +513,10 @@ export const VERIFIED_PROJECTS: VerifiedProject[] = [
     tier: 2,
     deploymentNote:
       "Designed to run locally via `npm start` (`localhost:3000`); source, API docs, and room logic verified on GitHub.",
+    challenges:
+      "Preventing client tabs from diverging on illegal moves, en passant, or castling edge cases under network delay.",
+    whatILearned:
+      "Keep WebSocket clients thin—emit move intents and let the Node.js + `chess.js` server broadcast authoritative board state.",
     xrayNodes: [
       {
         id: "server",
@@ -566,6 +588,10 @@ export const VERIFIED_PROJECTS: VerifiedProject[] = [
     tier: 2,
     deploymentNote:
       "Live free-tier deployment timed out during verification; source code (`app/`, `models/`, `package.json`) is publicly available on GitHub.",
+    challenges:
+      "Managing third-party TMDB latency and protecting AI route handlers on free serverless hosting tiers.",
+    whatILearned:
+      "Why serverless route throttling requires HTTP-backed rate limiters (Upstash Redis) rather than in-memory JS maps.",
     xrayNodes: [
       {
         id: "nextjs",
@@ -604,6 +630,186 @@ export const VERIFIED_PROJECTS: VerifiedProject[] = [
       },
     ],
   },
+  {
+    id: "naturepulse",
+    slug: "naturepulse",
+    name: "NaturePulse",
+    tagline: "AI-Powered Nature Relationship & Environmental Reporting Platform",
+    description:
+      "Dual-app ORGENHACKS 2026 prototype uniting a React 19 + Vite + Supabase + Gemini frontend with the Green Watch Express + MongoDB civic reporting backend.",
+    problem:
+      "Urban residents rarely notice or document local biodiversity, while automated ID tools often hallucinate exact species names or leak sensitive GPS coordinates.",
+    solution:
+      "Built an honest, hedged Gemini visual identification flow paired with journal logging and an authenticated Green Watch REST API for civic reporting.",
+    features: [
+      "Hedged Gemini vision flow that avoids inventing unsupported species classifications",
+      "React 19 + Vite 7 + Tailwind CSS 4 + Supabase Auth/Postgres client (`frontend/`)",
+      "Express + MongoDB + JWT + Cloudinary Green Watch API (`backend/`) with Helmet & rate limits",
+      "Curated habitat explorer, nature journal, and civic issue resolution tracking",
+    ],
+    technologies: [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Supabase",
+      "Google Gemini",
+    ],
+    category: "ai-systems",
+    githubUrl: "https://github.com/TrikamDevasi/HACKATHON--2-",
+    screenshots: [],
+    architecture: [
+      "React 19 + Vite 7 UI",
+      "↓ Supabase Auth + Gemini API",
+      "Green Watch Express API",
+      "↓ Helmet · CORS · Rate Limit",
+      "MongoDB + Cloudinary",
+    ],
+    status: "Hackathon Prototype · Deploy Pending",
+    featured: false,
+    tier: 2,
+    hackathonName: "ORGENHACKS 2026",
+    deploymentNote:
+      "Verified source monorepo (`frontend/` React 19 + Vite 7 + Supabase and `backend/` Express + MongoDB + Cloudinary); hosted deployment links are marked coming soon.",
+    challenges:
+      "Coordinating Supabase Postgres auth/storage alongside a separate Express + MongoDB civic reporting API while keeping media upload limits safe.",
+    whatILearned:
+      "Designing hedged AI responses so uncertain model confidence is surfaced transparently to users rather than masked with guesses.",
+    xrayNodes: [
+      {
+        id: "np-frontend",
+        label: "NaturePulse React 19 Client",
+        layer: "Client",
+        role: "Handles Nature Lens photo captures, journal entries, and habitat exploration.",
+        whyItExists: "Provides an interactive workflow for logging everyday observations.",
+        communicatesWith: "Supabase Postgres/Auth and Gemini API + Green Watch REST endpoints.",
+        tech: ["React 19", "Vite 7", "Tailwind CSS 4", "Supabase"],
+        implementation: "Located in `frontend/src/` with dedicated pages, contexts, and services.",
+      },
+      {
+        id: "np-backend",
+        label: "Green Watch Express API",
+        layer: "Gateway",
+        role: "Manages environmental incident submissions, Cloudinary image uploads (<=5MB), and JWT role checks.",
+        whyItExists: "Separates moderation and civic reporting workflows cleanly from client state.",
+        communicatesWith: "Persists reports in MongoDB via Mongoose.",
+        tech: ["Express", "MongoDB", "Cloudinary", "Helmet"],
+        implementation: "Located in `backend/src/` with controllers, validators, and rate limiting.",
+      },
+    ],
+    requestJourney: [
+      {
+        step: 1,
+        title: "Capture & Analyze Observation",
+        actor: "NaturePulse UI",
+        payload: "POST /api/lens (photo payload)",
+        detail: "User captures a plant or bird photo for hedged Gemini identification.",
+      },
+      {
+        step: 2,
+        title: "Log Community Report",
+        actor: "Green Watch API",
+        payload: "Express Validator → Cloudinary → MongoDB",
+        detail: "Optional civic environmental issue is validated and persisted with role-guarded status.",
+      },
+    ],
+    engineeringDecisions: [
+      {
+        question: "Why enforce hedged Gemini prompts instead of forced species taxonomy?",
+        choice: "Explicit confidence-hedged identification",
+        rationale: "Unverified wildlife tools erode trust by fabricating exact species from blurry mobile photos.",
+        alternatives: "Single forced taxonomy label output.",
+        limitationOrNext: "Public frontend/backend hosting links remain pending final environment setup.",
+      },
+    ],
+  },
+  {
+    id: "smartfieldsurvey",
+    slug: "smartfieldsurvey",
+    name: "SmartFieldSurvey",
+    tagline: "Offline-Capable React Native & Expo Field Data Collection App",
+    description:
+      "Cross-platform mobile field-survey application built with Expo SDK 54, Expo Router 6, and React Native 0.81 combining camera capture, GPS tagging, contacts linking, and clipboard utilities.",
+    problem:
+      "Manual paper field forms separate captured photos, GPS coordinates, and surveyor contacts across disconnected tools.",
+    solution:
+      "Built a unified Expo Router mobile workspace integrating camera, location, contacts, and clipboard native APIs cleanly under Drawer and Bottom Tab navigation.",
+    features: [
+      "Expo Router (`~6.0.24`) file-based Drawer + Bottom Tab navigation architecture",
+      "Native photo capture (`expo-camera`) and GPS coordinate tagging (`expo-location`)",
+      "Device address book contact linking (`expo-contacts`) and quick copy utilities (`expo-clipboard`)",
+      "Structured survey dashboard, creation flow, and searchable history preview",
+    ],
+    technologies: ["React Native", "Expo", "Expo Router", "JavaScript", "React"],
+    category: "mobile",
+    githubUrl: "https://github.com/TrikamDevasi/react-native_assignment",
+    screenshots: [],
+    architecture: [
+      "Expo Router Tabs & Drawer UI",
+      "↓ Expo SDK ~54 Native Bridge",
+      "Camera · Location · Contacts",
+      "↓ Local Survey State",
+      "History & Preview Screens",
+    ],
+    status: "Mobile App · Expo Go Source",
+    featured: false,
+    tier: 2,
+    deploymentNote:
+      "Verified on `master` branch (`package.json`, `app/(tabs)`, `camera.jsx`, `location.jsx`, `contacts.jsx`, `survey-preview.jsx`); runs locally via `npx expo start`.",
+    challenges:
+      "Handling device runtime permission prompts cleanly across camera, GPS location, and contacts within file-based Expo Router nested navigators.",
+    whatILearned:
+      "Structuring mobile navigation hierarchies (`_layout.jsx`, Drawer + Tabs) and bridging native Expo hardware APIs in React Native.",
+    xrayNodes: [
+      {
+        id: "rn-nav",
+        label: "Expo Router Dual Navigation",
+        layer: "Client",
+        role: "Coordinates Bottom Tabs (Dashboard, New Survey, History, Profile) and Drawer utilities.",
+        whyItExists: "Keeps core field entry reachable in one tap while isolating device settings.",
+        communicatesWith: "Triggers native hardware modules across Expo SDK screens.",
+        tech: ["Expo Router", "React Navigation Drawer", "Reanimated"],
+        implementation: "Defined in `app/_layout.jsx` and `app/(tabs)/`.",
+      },
+      {
+        id: "rn-native",
+        label: "Native Device SDK Modules",
+        layer: "Worker / Logic",
+        role: "Captures field photos (`expo-camera`), coordinates (`expo-location`), and contacts.",
+        whyItExists: "Unifies field evidence inside each survey entry.",
+        communicatesWith: "Populates `survey-preview.jsx` reports directly.",
+        tech: ["expo-camera", "expo-location", "expo-contacts", "expo-clipboard"],
+        implementation: "Implemented across `app/camera.jsx`, `location.jsx`, `contacts.jsx`, and `clipboard.jsx`.",
+      },
+    ],
+    requestJourney: [
+      {
+        step: 1,
+        title: "Attach Location & Photo",
+        actor: "Expo Native Modules",
+        payload: "GPS { lat, lng } + Photo URI",
+        detail: "Permission-checked Expo Location and Camera hooks capture field metadata.",
+      },
+      {
+        step: 2,
+        title: "Preview Field Report",
+        actor: "Survey Preview Screen",
+        payload: "Combined survey entry ready for export/copy",
+        detail: "Renders unified report card with linked contact and clipboard copy action.",
+      },
+    ],
+    engineeringDecisions: [
+      {
+        question: "Why adopt Expo Router with both Tabs and Drawer navigators?",
+        choice: "Managed Expo SDK 54 + Expo Router file-based routing",
+        rationale: "Mirrors Next.js file routing mental model while exposing camera, location, and contacts APIs cleanly.",
+        alternatives: "Bare React Native CLI setup.",
+        limitationOrNext: "Designed as an academic mobile engineering build (`Expo Go` / local run) rather than a cloud-synced multi-tenant app.",
+      },
+    ],
+  },
 ];
 
 // Alias kept for existing X-Ray modal consumers
@@ -617,20 +823,48 @@ export interface TechItem {
   example: string;
 }
 
+export interface SkillProficiencyTier {
+  level: "Strong Practical Experience" | "Comfortable Using" | "Currently Learning";
+  summary: string;
+  items: string[];
+}
+
+export const SKILL_PROFICIENCY_TIERS: SkillProficiencyTier[] = [
+  {
+    level: "Strong Practical Experience",
+    summary: "Used repeatedly across complete full-stack builds, hackathons, and deployed applications.",
+    items: ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "Express.js", "MongoDB", "Git", "GitHub"],
+  },
+  {
+    level: "Comfortable Using",
+    summary: "Applied across recent TypeScript projects, App Router apps, algorithmic practice, and UI handoff.",
+    items: ["TypeScript", "Next.js", "Tailwind CSS", "C++", "Figma", "Postman", "VS Code"],
+  },
+  {
+    level: "Currently Learning",
+    summary: "Actively deepening knowledge through mobile prototypes, SQL coursework, systems C, and caching patterns.",
+    items: ["React Native", "PostgreSQL", "C", "Redis"],
+  },
+];
+
 export const VERIFIED_TECH_STACK: TechItem[] = [
   { name: "TypeScript", category: "Frontend", purpose: "Strict static typing across UI props, schemas, and backend contracts.", usedIn: ["PriceIQ", "Ryyvora AI", "AgentTrio", "Kanso Market", "Portfolio"], example: "Strictly typed API responses and data structures." },
-  { name: "JavaScript (ES6+)", category: "Frontend", purpose: "Async flows, REST/WebSocket event handling, and browser APIs.", usedIn: ["Chess Multiplayer", "Cinephiles Watch", "Portfolio"], example: "Socket.io room listeners and NextAuth route handlers." },
-  { name: "React", category: "Frontend", purpose: "Component composition, hooks, and interactive state synchronization.", usedIn: ["PriceIQ", "Ryyvora AI", "AgentTrio", "Kanso Market"], example: "Accessible modals, filters, and live telemetry views." },
+  { name: "JavaScript (ES6+)", category: "Frontend", purpose: "Async flows, REST/WebSocket event handling, and browser APIs.", usedIn: ["NaturePulse", "SmartFieldSurvey", "Chess Multiplayer", "Cinephiles Watch"], example: "Socket.io room listeners and NextAuth route handlers." },
+  { name: "React", category: "Frontend", purpose: "Component composition, hooks, and interactive state synchronization.", usedIn: ["PriceIQ", "Ryyvora AI", "AgentTrio", "NaturePulse", "Kanso Market"], example: "Accessible modals, filters, and live telemetry views." },
   { name: "Next.js", category: "Frontend", purpose: "App Router SSR/SSG, route handlers, metadata, and SEO.", usedIn: ["Ryyvora AI", "Kanso Market", "Cinephiles Watch", "Portfolio"], example: "Static/dynamic App Router routes + `/api/*` handlers." },
-  { name: "Tailwind CSS", category: "Frontend", purpose: "Design token styling and responsive breakpoints (`320px–1920px`).", usedIn: ["PriceIQ", "AgentTrio", "Kanso Market", "Portfolio"], example: "Espresso × Celadon × Sand light/dark design tokens." },
+  { name: "React Native", category: "Frontend", purpose: "Cross-platform mobile apps with Expo Router and device hardware SDKs.", usedIn: ["SmartFieldSurvey", "CineTrip"], example: "Expo Camera, Location, Contacts, and Drawer navigation." },
+  { name: "C / C++", category: "Frontend", purpose: "Foundational systems memory model (C) and DSA problem solving (C++).", usedIn: ["250+ LeetCode Solved", "CS Coursework"], example: "Graphs, DP, trees, and STL problem solving in C++." },
+  { name: "Tailwind CSS", category: "Frontend", purpose: "Design token styling and responsive breakpoints (`320px–1920px`).", usedIn: ["PriceIQ", "AgentTrio", "NaturePulse", "Kanso Market", "Portfolio"], example: "Espresso × Celadon × Sand light/dark design tokens." },
   { name: "HTML5 & CSS3", category: "Frontend", purpose: "Semantic landmarks, keyboard accessibility, and WCAG AA contrast.", usedIn: ["All Web Projects"], example: "Semantic forms, landmarks, and CSS custom properties." },
-  { name: "Node.js", category: "Backend", purpose: "Event-driven JavaScript runtime for REST APIs and WebSocket servers.", usedIn: ["PriceIQ", "Ryyvora AI", "Chess Multiplayer"], example: "Concurrent Express gateways and room servers." },
-  { name: "Express.js", category: "Backend", purpose: "Middleware pipelines, Helmet/CORS guards, JWT auth, and REST routes.", usedIn: ["PriceIQ", "Ryyvora AI", "AgentTrio", "Chess Multiplayer"], example: "Rate-limited validation routers and OAuth callbacks." },
+  { name: "Node.js", category: "Backend", purpose: "Event-driven JavaScript runtime for REST APIs and WebSocket servers.", usedIn: ["PriceIQ", "Ryyvora AI", "NaturePulse", "Chess Multiplayer"], example: "Concurrent Express gateways and room servers." },
+  { name: "Express.js", category: "Backend", purpose: "Middleware pipelines, Helmet/CORS guards, JWT auth, and REST routes.", usedIn: ["PriceIQ", "Ryyvora AI", "AgentTrio", "NaturePulse", "Chess Multiplayer"], example: "Rate-limited validation routers and OAuth callbacks." },
   { name: "Socket.io", category: "Backend", purpose: "Room-scoped bidirectional WebSocket gameplay and state broadcasts.", usedIn: ["Chess Multiplayer"], example: "Authoritative `chess.js` move broadcasting and spectator rooms." },
-  { name: "REST APIs", category: "Backend", purpose: "Validated HTTP JSON endpoints with consistent status codes.", usedIn: ["PriceIQ", "Ryyvora AI", "Kanso Market", "Portfolio"], example: "Server-checked Zod/Mongoose mutations and error responses." },
-  { name: "MongoDB", category: "Database", purpose: "Document storage, Mongoose models, and atomic stock updates.", usedIn: ["PriceIQ", "Ryyvora AI", "Kanso Market", "Cinephiles Watch"], example: "Atomic `$gte` checkout stock decrements in Kanso Market." },
+  { name: "REST APIs", category: "Backend", purpose: "Validated HTTP JSON endpoints with consistent status codes.", usedIn: ["PriceIQ", "Ryyvora AI", "NaturePulse", "Kanso Market"], example: "Server-checked Zod/Mongoose mutations and error responses." },
+  { name: "MongoDB", category: "Database", purpose: "Document storage, Mongoose models, and atomic stock updates.", usedIn: ["PriceIQ", "Ryyvora AI", "NaturePulse", "Kanso Market", "Cinephiles Watch"], example: "Atomic `$gte` checkout stock decrements in Kanso Market." },
+  { name: "PostgreSQL", category: "Database", purpose: "Relational data modeling and managed Postgres via Supabase.", usedIn: ["AgentTrio", "NaturePulse", "DBMS Coursework"], example: "Structured relational persistence and SQL queries." },
   { name: "Redis", category: "Database", purpose: "Telemetry caching (`ioredis`) and serverless API rate limiting (Upstash).", usedIn: ["PriceIQ", "Ryyvora AI", "Cinephiles Watch"], example: "Fixed-window/sliding-window throttling on AI endpoints." },
   { name: "Git & GitHub", category: "Tools", purpose: "Version control, documentation (`README`, `API.md`), and Vercel CI.", usedIn: ["GitHub (@TrikamDevasi)"], example: "Structured multi-service repos and automated Vercel deploys." },
+  { name: "VS Code", category: "Tools", purpose: "Primary development IDE with TypeScript diagnostics, ESLint, and Git integration.", usedIn: ["All Projects"], example: "Type-safe Next.js, Node.js, and Expo workflows." },
   { name: "Figma", category: "Tools", purpose: "Interface wireframing and design-to-code component systems.", usedIn: ["Cinephiles Watch", "Portfolio"], example: "Editorial typography scales translated into Tailwind tokens." },
   { name: "Postman", category: "Tools", purpose: "REST contract inspection and request/response verification.", usedIn: ["Backend APIs"], example: "Testing validation errors and auth headers." },
 ];

@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { VERIFIED_PROJECTS } from "../data/portfolioData";
+import { VERIFIED_PROJECTS, SKILL_PROFICIENCY_TIERS } from "../data/portfolioData";
 
 describe("Verified Portfolio Project Suite & Data Integrity", () => {
   it("should have valid names, categories, and technology stacks for every project", () => {
-    expect(VERIFIED_PROJECTS.length).toBeGreaterThanOrEqual(5);
+    expect(VERIFIED_PROJECTS.length).toBeGreaterThanOrEqual(8);
     VERIFIED_PROJECTS.forEach((project) => {
       expect(project.name.trim().length).toBeGreaterThan(0);
       expect(project.slug.trim().length).toBeGreaterThan(0);
@@ -13,7 +13,7 @@ describe("Verified Portfolio Project Suite & Data Integrity", () => {
     });
   });
 
-  it("should NOT contain placeholder, example, or known broken 404 clone URLs", () => {
+  it("should NOT contain placeholder, example, ReserveX template, or broken 404 URLs", () => {
     VERIFIED_PROJECTS.forEach((project) => {
       const urls = [project.githubUrl, project.liveUrl].filter(Boolean) as string[];
       expect(urls.length).toBeGreaterThan(0);
@@ -23,6 +23,7 @@ describe("Verified Portfolio Project Suite & Data Integrity", () => {
         expect(url).not.toContain("skillsense-ai-seven");
         expect(url).not.toContain("netflix-clone");
         expect(url).not.toContain("amazon-clone");
+        expect(url).not.toContain("reserve-x-omega");
         expect(url.startsWith("https://")).toBe(true);
       });
     });
@@ -38,14 +39,25 @@ describe("Verified Portfolio Project Suite & Data Integrity", () => {
     });
   });
 
-  it("should correctly filter projects by category", () => {
+  it("should correctly filter projects by category including NaturePulse and SmartFieldSurvey", () => {
     const fullStackProjects = VERIFIED_PROJECTS.filter((p) => p.category === "full-stack");
     const aiProjects = VERIFIED_PROJECTS.filter((p) => p.category === "ai-systems");
     const realtimeProjects = VERIFIED_PROJECTS.filter((p) => p.category === "realtime");
+    const mobileProjects = VERIFIED_PROJECTS.filter((p) => p.category === "mobile");
 
     expect(fullStackProjects.map((p) => p.slug)).toContain("priceiq");
     expect(aiProjects.map((p) => p.slug)).toContain("ryyvora-ai");
+    expect(aiProjects.map((p) => p.slug)).toContain("naturepulse");
     expect(realtimeProjects.map((p) => p.slug)).toContain("chess-multiplayer");
+    expect(mobileProjects.map((p) => p.slug)).toContain("smartfieldsurvey");
+  });
+
+  it("should define authentic learning/comfortable/practical experience tiers without percentages", () => {
+    expect(SKILL_PROFICIENCY_TIERS.map((t) => t.level)).toEqual([
+      "Strong Practical Experience",
+      "Comfortable Using",
+      "Currently Learning",
+    ]);
   });
 });
 

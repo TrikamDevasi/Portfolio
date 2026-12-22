@@ -142,6 +142,12 @@ html.theme-transitioning *::after {
     max-width: 100%;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   h1, h2, h3, h4 {
     font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
     color: hsl(var(--foreground));

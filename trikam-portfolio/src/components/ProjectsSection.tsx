@@ -12,11 +12,12 @@ const categories = [
   { id: "full-stack", label: "Full-Stack" },
   { id: "ai-systems", label: "AI Systems" },
   { id: "realtime", label: "Real-Time" },
+  { id: "mobile", label: "Mobile (Expo)" },
 ] as const;
 
 type CategoryId = (typeof categories)[number]["id"];
 
-const POPULAR_TECHS = ["Next.js", "React", "TypeScript", "Node.js", "Express", "MongoDB", "Redis", "Socket.io"];
+const POPULAR_TECHS = ["Next.js", "React", "React Native", "TypeScript", "Node.js", "Express", "MongoDB", "Redis", "Socket.io"];
 
 const ProjectsSection = () => {
   const [activeFilter, setActiveFilter] = useState<CategoryId>("all");

@@ -61,7 +61,10 @@ const HeroSection = () => {
   const currentMode = FOCUS_MODES.find((m) => m.id === activeFocus) || FOCUS_MODES[0];
 
   return (
-    <section className="relative pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16 px-6 md:px-12 overflow-hidden">
+    <section
+      id="hero"
+      className="relative scroll-mt-20 pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16 px-6 md:px-12 overflow-hidden"
+    >
       {/* Subtle Architectural Paper Grid */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
         <div className="absolute inset-0 [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:48px_48px] text-foreground/[0.04] [mask-image:radial-gradient(ellipse_85%_70%_at_50%_35%,#000_65%,transparent_100%)]" />
@@ -309,47 +312,6 @@ const HeroSection = () => {
 
       {/* Verified Metrics Strip */}
       <HeroStatsStrip />
-
-      {/* Live Project Highlights Strip */}
-      <div className="w-full max-w-[1400px] mx-auto mt-6">
-        <div className="flex items-center rounded-xl border border-border bg-surface/90 overflow-hidden">
-          <div className="shrink-0 px-4 py-3 bg-surface-elevated border-r border-border font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-primary flex items-center gap-2 z-10">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
-            <span className="hidden sm:inline">RECENT BUILDS</span>
-            <span className="sm:hidden">LIVE</span>
-          </div>
-
-          <div className="relative flex-1 overflow-hidden py-3">
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-surface to-transparent z-10" />
-            <div className="groww-ticker-track font-mono text-xs text-muted-foreground">
-              {[0, 1].map((dup) => (
-                <div key={dup} className="inline-flex items-center">
-                  <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
-                    PriceIQ · React + Express + Redis + FastAPI/PyTorch
-                  </Link>
-                  <span className="text-primary" aria-hidden="true">·</span>
-                  <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
-                    Ryyvora AI · Next.js + Express 5 + MongoDB (SIH 2026)
-                  </Link>
-                  <span className="text-primary" aria-hidden="true">·</span>
-                  <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
-                    AgentTrio · 3-Agent TypeScript Event Planner
-                  </Link>
-                  <span className="text-primary" aria-hidden="true">·</span>
-                  <Link href="/projects" className="groww-ticker-link hover:text-foreground px-4">
-                    Kanso Market · Next.js + jose HttpOnly Auth + MongoDB
-                  </Link>
-                  <span className="text-primary" aria-hidden="true">·</span>
-                  <Link href="/hackathons" className="groww-ticker-link hover:text-foreground px-4">
-                    SU Hackathon 2026 · 3rd Place Overall (50+ Teams)
-                  </Link>
-                  <span className="text-primary" aria-hidden="true">·</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
 
       {isResumeOpen && (
         <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />

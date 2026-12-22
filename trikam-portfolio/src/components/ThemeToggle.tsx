@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
-import { playClickSound } from "@/lib/audio";
 
 const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
@@ -15,7 +14,6 @@ const ThemeToggle = () => {
   const label = isDark ? "Switch to Sand light theme" : "Switch to Espresso dark theme";
 
   const handleToggle = () => {
-    playClickSound(1100, 0.03);
     const root = document.documentElement;
     root.classList.add("theme-transitioning");
     setTheme(isDark ? "light" : "dark");

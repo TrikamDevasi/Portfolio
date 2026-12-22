@@ -466,6 +466,31 @@ const ProjectChamberModal = ({
                 transition={{ duration: 0.2 }}
                 className="space-y-4"
               >
+                {(project.challenges || project.whatILearned) && (
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {project.challenges && (
+                      <div className="p-5 rounded-xl bg-surface-elevated border border-border space-y-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary font-bold block">
+                          Engineering Challenge
+                        </span>
+                        <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                          {project.challenges}
+                        </p>
+                      </div>
+                    )}
+                    {project.whatILearned && (
+                      <div className="p-5 rounded-xl bg-surface-elevated border border-border space-y-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary font-bold block">
+                          What I Learned
+                        </span>
+                        <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                          {project.whatILearned}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {project.engineeringDecisions.map((dec, idx) => (
                   <div
                     key={idx}

@@ -8,7 +8,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import MobileDock from "@/components/MobileDock";
 import BackToTop from "@/components/BackToTop";
 
 const CommandPalette = dynamic(() => import("@/components/CommandPalette"), { ssr: false });
@@ -74,7 +73,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
           </main>
 
           <Footer />
-          <MobileDock />
           <BackToTop />
 
           {mountPalette && (

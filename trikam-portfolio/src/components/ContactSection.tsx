@@ -20,10 +20,8 @@ import {
   Check,
 } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
-import MagneticButton from "./MagneticButton";
 import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
-import { playClickSound } from "@/lib/audio";
 
 const socials = [
   { icon: Github, href: "https://github.com/TrikamDevasi", label: "GitHub" },
@@ -59,7 +57,6 @@ const ContactSection = () => {
   const lastSubmitRef = useRef<number>(0);
 
   const handleCopyEmail = () => {
-    playClickSound(1100, 0.04);
     navigator.clipboard.writeText("trikam.devasi.cg@gmail.com");
     setCopied(true);
     toast.success("Email copied to clipboard!", {
@@ -69,7 +66,6 @@ const ContactSection = () => {
   };
 
   const handleApplyPreset = (presetText: string) => {
-    playClickSound(950, 0.03);
     setForm((prev) => ({
       ...prev,
       message: presetText,
@@ -96,7 +92,6 @@ const ContactSection = () => {
       return;
     }
 
-    playClickSound(1000, 0.04);
     setStatus("loading");
 
     try {
@@ -361,30 +356,28 @@ const ContactSection = () => {
               />
             </div>
 
-            <MagneticButton distance={0.2} maxOffset={6} className="w-full">
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                aria-label="Send message"
-                className={`w-full px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-sm ${
-                  status === "loading"
-                    ? "bg-primary/50 text-primary-foreground cursor-not-allowed"
-                    : "bg-primary text-primary-foreground hover:bg-primary-hover active:scale-[0.98]"
-                }`}
-              >
-                {status === "loading" ? (
-                  <>
-                    <Loader2 size={15} className="animate-spin" />
-                    Sending…
-                  </>
-                ) : (
-                  <>
-                    <Send size={15} />
-                    Send Message
-                  </>
-                )}
-              </button>
-            </MagneticButton>
+            <button
+              type="submit"
+              disabled={status === "loading"}
+              aria-label="Send message"
+              className={`w-full px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer ${
+                status === "loading"
+                  ? "bg-primary/50 text-primary-foreground cursor-not-allowed"
+                  : "bg-primary text-primary-foreground hover:bg-primary-hover active:scale-[0.98]"
+              }`}
+            >
+              {status === "loading" ? (
+                <>
+                  <Loader2 size={15} className="animate-spin" />
+                  Sending…
+                </>
+              ) : (
+                <>
+                  <Send size={15} />
+                  Send Message
+                </>
+              )}
+            </button>
           </form>
         </div>
       </div>

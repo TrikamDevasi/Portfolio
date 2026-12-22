@@ -12,6 +12,7 @@ import HackathonsPage from "../views/HackathonsPage";
 import CertificationsPage from "../views/CertificationsPage";
 import GithubPage from "../views/GithubPage";
 import ContactPage from "../views/ContactPage";
+import Navbar from "../components/Navbar";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
@@ -53,6 +54,13 @@ describe("All Next.js View Components Render Cleanly", () => {
     it(`renders ${name} without errors`, () => {
       render(element);
       expect(screen.getAllByText(headingRegex).length).toBeGreaterThan(0);
+    });
+  });
+
+  it("renders required sticky navigation items (Home, About, Projects, Skills, Journey, Contact)", () => {
+    render(<Navbar />);
+    ["Home", "About", "Projects", "Skills", "Journey", "Contact"].forEach((label) => {
+      expect(screen.getByText(label)).toBeInTheDocument();
     });
   });
 });

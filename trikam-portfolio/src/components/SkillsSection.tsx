@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import SectionWrapper from "./SectionWrapper";
-import { Code2, Server, Database, ArrowUpRight, Sparkles } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { playClickSound } from "@/lib/audio";
+import { Code2, Server, Database, Wrench, ArrowUpRight, Layers } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { SKILL_PROFICIENCY_TIERS } from "@/data/portfolioData";
 
 interface SkillDomain {
   id: string;
@@ -18,84 +18,129 @@ interface SkillDomain {
 const skillDomains: SkillDomain[] = [
   {
     id: "01",
-    title: "Languages & Core CS",
-    subtitle: "Foundational languages for systems logic, data structures, and web engineering",
+    title: "Programming Languages",
+    subtitle: "Core languages used across coursework, algorithms, and full-stack software",
     icon: Code2,
-    skills: ["TypeScript", "JavaScript (ES6+)", "C++ (OOP & Algorithms)", "HTML5 & CSS3"],
+    skills: ["C", "C++", "JavaScript", "TypeScript"],
   },
   {
     id: "02",
-    title: "Frontend Development",
-    subtitle: "Component architectures, App Router SSR/SSG, and responsive UI styling",
+    title: "Frontend & Mobile",
+    subtitle: "Responsive interfaces, React Server Components, and Expo mobile navigation",
     icon: Code2,
-    skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+    skills: ["HTML5", "CSS3", "React", "Next.js", "React Native", "Tailwind CSS"],
   },
   {
     id: "03",
-    title: "Backend & Real-Time",
-    subtitle: "RESTful API gateways, WebSocket state rooms, and token-based authentication",
+    title: "Backend & Databases",
+    subtitle: "REST APIs, WebSocket servers, document stores, and relational schemas",
     icon: Server,
-    skills: ["Node.js", "Express.js", "Socket.io", "REST APIs", "JWT Authentication"],
+    skills: ["Node.js", "Express.js", "MongoDB", "PostgreSQL", "Redis", "Socket.io"],
   },
   {
     id: "04",
-    title: "Databases & Developer Tools",
-    subtitle: "Document and relational persistence, async queues, containers, and design handoff",
-    icon: Database,
-    skills: ["MongoDB", "PostgreSQL", "Redis", "Git & GitHub", "Figma", "Postman"],
+    title: "Developer Tools",
+    subtitle: "Version control, API verification, wireframing, and daily editor workflows",
+    icon: Wrench,
+    skills: ["Git", "GitHub", "VS Code", "Figma", "Postman"],
   },
 ];
 
 const SKILL_USAGE: Record<string, { project: string; note: string }> = {
-  "React": { project: "PriceIQ · Ryyvora AI · AgentTrio · Kanso Market", note: "Component-driven UIs, hooks, Zustand, and state synchronization." },
-  "Next.js": { project: "Ryyvora AI · Kanso Market · Cinephiles Watch · Portfolio", note: "App Router SSR/SSG pages, route handlers, and metadata optimization." },
-  "TypeScript": { project: "PriceIQ · Ryyvora AI · AgentTrio · Kanso Market · Portfolio", note: "Strict static typing across API contracts, validators, and UI components." },
-  "JavaScript (ES6+)": { project: "Chess Multiplayer · Cinephiles Watch", note: "Async/await data flows, Socket.io listeners, and API route handlers." },
-  "HTML5 & CSS3": { project: "All Web Applications", note: "Semantic landmarks, CSS Grid/Flexbox, and WCAG AA contrast tokens." },
-  "Tailwind CSS": { project: "PriceIQ · AgentTrio · Kanso Market · Portfolio", note: "Consistent design token theming and responsive breakpoints." },
-  "Framer Motion": { project: "Portfolio · Ryyvora AI · Cinephiles Watch", note: "Reduced-motion-aware interactive transitions." },
-  "Node.js": { project: "PriceIQ · Ryyvora AI · Chess Multiplayer", note: "Event-driven REST APIs and WebSocket room servers." },
-  "Express.js": { project: "PriceIQ · Ryyvora AI · AgentTrio · Chess Multiplayer", note: "Modular middleware, Helmet/Passport guards, and REST controllers." },
-  "Socket.io": { project: "Chess Online Multiplayer", note: "Room-based matchmaking, spectator support, and server move validation." },
-  "REST APIs": { project: "PriceIQ · Ryyvora AI · Kanso Market · Portfolio", note: "Validated HTTP JSON contracts with status codes and Zod checks." },
-  "JWT Authentication": { project: "Kanso Market · Ryyvora AI · PriceIQ", note: "`jose` HttpOnly JWT cookies and Express middleware verification." },
-  "Redis": { project: "PriceIQ · Ryyvora AI · Cinephiles Watch", note: "`ioredis` caching and Upstash sliding-window API rate limiting." },
-  "MongoDB": { project: "PriceIQ · Ryyvora AI · Kanso Market · Cinephiles Watch", note: "Mongoose schemas and atomic `$gte` checkout stock decrements." },
-  "PostgreSQL": { project: "Coursework & Supabase (AgentTrio)", note: "Relational tables, foreign keys, and SQL queries." },
-  "Git & GitHub": { project: "github.com/TrikamDevasi", note: "Branching, repository documentation, and automated Vercel deploys." },
-  "Figma": { project: "Cinephiles Watch · Portfolio", note: "Interface wireframing translated into Tailwind components." },
-  "Postman": { project: "Backend REST Services", note: "Endpoint contract verification and payload testing." },
-  "C++ (OOP & Algorithms)": { project: "250+ LeetCode Solved", note: "Dynamic programming, graphs, trees, and algorithmic problem solving." },
+  "HTML5": { project: "All Web Applications", note: "Semantic document landmarks, accessible forms, and SEO structure." },
+  "CSS3": { project: "Portfolio · Kanso Market · NaturePulse", note: "Responsive Flexbox/Grid layouts and CSS custom property themes." },
+  "JavaScript": { project: "NaturePulse · SmartFieldSurvey · Chess Multiplayer", note: "Async/await flows, Express route handlers, and Socket.io rooms." },
+  "TypeScript": { project: "PriceIQ · Ryyvora AI · AgentTrio · Kanso Market", note: "Strict static typing across UI components and backend contracts." },
+  "React": { project: "PriceIQ · Ryyvora AI · AgentTrio · NaturePulse", note: "Component architecture, custom hooks, and state synchronization." },
+  "Next.js": { project: "Ryyvora AI · Kanso Market · Cinephiles Watch · Portfolio", note: "App Router SSR/SSG, metadata optimization, and API route handlers." },
+  "React Native": { project: "SmartFieldSurvey · CineTrip", note: "Currently learning — Expo Router navigation with camera and location APIs." },
+  "Tailwind CSS": { project: "PriceIQ · AgentTrio · NaturePulse · Portfolio", note: "Consistent light/dark design tokens and responsive utilities." },
+  "C": { project: "CS Foundations", note: "Currently learning systems fundamentals, pointers, and memory models." },
+  "C++": { project: "250+ LeetCode Solved", note: "Data structures, algorithms, graphs, trees, and STL problem solving." },
+  "Node.js": { project: "PriceIQ · Ryyvora AI · NaturePulse · Chess Multiplayer", note: "Event-driven REST APIs and real-time room backends." },
+  "Express.js": { project: "PriceIQ · Ryyvora AI · AgentTrio · NaturePulse", note: "Middleware validation, security headers, JWT auth, and routing." },
+  "Socket.io": { project: "Chess Online Multiplayer", note: "Room-scoped bidirectional gameplay synced with server-side `chess.js`." },
+  "MongoDB": { project: "PriceIQ · Ryyvora AI · Kanso Market · NaturePulse", note: "Mongoose schemas and atomic `$gte` stock decrements." },
+  "PostgreSQL": { project: "AgentTrio / NaturePulse (Supabase) · DBMS", note: "Currently learning relational schemas, joins, and SQL constraints." },
+  "Redis": { project: "PriceIQ · Ryyvora AI · Cinephiles Watch", note: "Currently learning caching (`ioredis`) and serverless rate limiting." },
+  "Git": { project: "All Repositories", note: "Branching workflows, commit hygiene, and clean project history." },
+  "GitHub": { project: "github.com/TrikamDevasi", note: "Public source hosting, documentation, and Vercel CI deploys." },
+  "VS Code": { project: "Daily Development Environment", note: "TypeScript language diagnostics, ESLint, and Git integration." },
+  "Figma": { project: "Cinephiles Watch · Portfolio", note: "Interface wireframes translated into reusable Tailwind components." },
+  "Postman": { project: "Backend REST APIs", note: "Request payload verification and HTTP status inspection." },
 };
 
 const SkillsSection = () => {
-  const [selectedSkill, setSelectedSkill] = useState<string>("Redis");
+  const [selectedSkill, setSelectedSkill] = useState<string>("TypeScript");
+  const shouldReduceMotion = useReducedMotion();
 
   const usage = SKILL_USAGE[selectedSkill] || {
-    project: "Full-Stack Production Builds",
-    note: `Actively applied across Trikam's deployed web applications and hackathon prototypes.`,
+    project: "Full-Stack Projects",
+    note: "Applied across verifiable academic and hackathon repositories.",
   };
 
   return (
     <SectionWrapper
       id="skills"
-      title="Technical Capabilities"
-      subtitle="Click any technology pill to inspect where it is applied in production"
+      title="Technical Skills"
+      subtitle="Categorized capabilities grouped honestly by experience stage—without artificial percentages"
     >
-      {/* Interactive Applied-In-Production Bar */}
-      <div className="max-w-5xl mx-auto mb-8 p-4 sm:p-5 rounded-xl bg-surface border border-border shadow-hard-sm">
+      {/* Experience Stage Tiers (Learning / Comfortable / Strong Practical Experience) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-[1400px] mx-auto mb-10">
+        {SKILL_PROFICIENCY_TIERS.map((tier, idx) => (
+          <div
+            key={tier.level}
+            className="editorial-card p-6 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-2.5 pb-2.5 border-b border-border">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                  TIER 0{idx + 1}
+                </span>
+                <Database size={14} className="text-muted-foreground" />
+              </div>
+              <h3 className="text-base font-tight font-bold text-foreground mb-1.5">
+                {tier.level}
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+                {tier.summary}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/50">
+              {tier.items.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setSelectedSkill(item)}
+                  className={`text-[11px] font-mono px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
+                    selectedSkill === item
+                      ? "bg-foreground text-background border-foreground font-semibold"
+                      : "bg-surface-elevated border-border text-foreground/90 hover:border-foreground"
+                  }`}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Selected Technology Proof Inspector */}
+      <div className="max-w-[1400px] mx-auto mb-8 p-4 sm:p-5 rounded-xl bg-surface border border-border shadow-hard-sm">
         <AnimatePresence mode="wait">
           <motion.div
             key={selectedSkill}
-            initial={{ opacity: 0, y: 4 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18 }}
+            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.16 }}
             className="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <Sparkles size={13} className="text-primary" />
+              <div className="flex flex-wrap items-center gap-2">
+                <Layers size={13} className="text-primary" />
                 <span className="font-mono text-xs font-bold text-primary uppercase tracking-wider">
                   {selectedSkill}
                 </span>
@@ -108,19 +153,18 @@ const SkillsSection = () => {
             </div>
 
             <Link
-              href="/projects"
-              onClick={() => playClickSound(950, 0.03)}
+              href="/#projects"
               className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-border bg-surface-elevated font-mono text-[11px] uppercase tracking-wider text-foreground hover:border-foreground transition-colors"
             >
-              <span>See Projects</span>
+              <span>Inspect Projects</span>
               <ArrowUpRight size={13} />
             </Link>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* 2x2 Capability Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      {/* 2x2 Category Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1400px] mx-auto">
         {skillDomains.map((domain) => (
           <div
             key={domain.title}
@@ -154,10 +198,7 @@ const SkillsSection = () => {
                   <button
                     key={skill}
                     type="button"
-                    onClick={() => {
-                      playClickSound(1050, 0.03);
-                      setSelectedSkill(skill);
-                    }}
+                    onClick={() => setSelectedSkill(skill)}
                     className={`skill-badge cursor-pointer ${
                       isSelected
                         ? "!bg-foreground !text-background !border-foreground shadow-hard-sm font-bold"

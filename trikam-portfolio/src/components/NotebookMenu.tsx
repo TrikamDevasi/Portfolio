@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, FileText, Terminal, X } from "lucide-react";
-import { playClickSound } from "@/lib/audio";
 
 interface NotebookNavItem {
   num: string;
@@ -130,7 +129,6 @@ const NotebookMenu = ({
   }, [isOpen, activeSection, onClose]);
 
   const handleSelect = (item: NotebookNavItem) => {
-    playClickSound(980, 0.035);
     onClose();
     setTimeout(() => {
       onNavigate(item.id, item.href);
@@ -217,10 +215,7 @@ const NotebookMenu = ({
 
                 <button
                   type="button"
-                  onClick={() => {
-                    playClickSound(900, 0.03);
-                    onClose();
-                  }}
+                  onClick={onClose}
                   aria-label="Close site index"
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--menu-hairline)] bg-[var(--menu-paper-2)] text-[var(--menu-ink)] font-mono text-[11px] tracking-wider uppercase hover:border-[var(--menu-ink)] transition-all cursor-pointer"
                 >
@@ -361,7 +356,6 @@ const NotebookMenu = ({
                   <button
                     type="button"
                     onClick={() => {
-                      playClickSound(1000, 0.03);
                       onClose();
                       onOpenResume();
                     }}
@@ -373,7 +367,6 @@ const NotebookMenu = ({
                   <button
                     type="button"
                     onClick={() => {
-                      playClickSound(600, 0.04);
                       onClose();
                       onOpenTerminal();
                     }}

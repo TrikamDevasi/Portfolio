@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Github, Linkedin, Youtube, Twitter, Code2, Mail, ArrowUpRight } from "lucide-react";
-import { playClickSound } from "@/lib/audio";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/TrikamDevasi", label: "GitHub" },
@@ -50,7 +49,7 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="pt-14 pb-24 lg:pb-10 px-6 md:px-12 bg-surface border-t border-border relative z-10">
+    <footer className="pt-14 pb-10 px-6 md:px-12 bg-surface border-t border-border relative z-10">
       <div className="w-full mx-auto max-w-[1400px]">
         {/* Oversized Editorial Masthead */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-8 border-b border-border">
